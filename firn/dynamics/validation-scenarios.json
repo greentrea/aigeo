@@ -1,0 +1,81 @@
+{
+  "description": "Executable diagnostic scenarios, not observed or calibrated forecasts",
+  "gridResolutionMetres": 50,
+  "flowParameters": {
+    "glenA": 2.4e-24,
+    "density": 900,
+    "gravity": 9.81,
+    "secondsPerYear": 31556926,
+    "cfl": 0.18,
+    "maxStepYears": 0.1,
+    "marginThickness": 5
+  },
+  "results": [
+    {
+      "scenario": "unchanged",
+      "controls": {
+        "temperature": 0,
+        "snow": 1
+      },
+      "yearsRequested": 50,
+      "seconds": 3.732253412,
+      "advancedBelowELACells": 0,
+      "year": 50,
+      "volumeM3": 217175142.41357207,
+      "initialVolumeM3": 253048913.28125027,
+      "areaM2": 3347500,
+      "initialAreaM2": 4782500,
+      "reachChangeM": -1773.9938977211714,
+      "accumulatedM3": 44685539.159304015,
+      "ablatedM3": 80559310.02692777,
+      "budgetErrorM3": -0.000054448843002319336,
+      "maxSurfaceSpeed": 21.223257654994253,
+      "steps": 2739,
+      "boundary": null
+    },
+    {
+      "scenario": "cooler-snowier",
+      "controls": {
+        "temperature": -2,
+        "snow": 1.5
+      },
+      "yearsRequested": 50,
+      "seconds": 18.048929335,
+      "advancedBelowELACells": 5,
+      "year": 47,
+      "volumeM3": 870137163.4560733,
+      "initialVolumeM3": 253048913.28125027,
+      "areaM2": 8012500,
+      "initialAreaM2": 4782500,
+      "reachChangeM": 285.0980356745422,
+      "accumulatedM3": 617161306.2720693,
+      "ablatedM3": 73056.09798122702,
+      "budgetErrorM3": 0.0007349377701757476,
+      "maxSurfaceSpeed": 369.03378373239735,
+      "steps": 14128,
+      "boundary": "The advancing ice reached the numerical domain edge."
+    },
+    {
+      "scenario": "warmer",
+      "controls": {
+        "temperature": 2,
+        "snow": 1
+      },
+      "yearsRequested": 50,
+      "seconds": 1.9629936220000017,
+      "advancedBelowELACells": 0,
+      "year": 50,
+      "volumeM3": 18344087.829156402,
+      "initialVolumeM3": 253048913.28125027,
+      "areaM2": 742500,
+      "initialAreaM2": 4782500,
+      "reachChangeM": -2804.750452917535,
+      "accumulatedM3": 1000944.2752148188,
+      "ablatedM3": 235705769.7272182,
+      "budgetErrorM3": -0.00009047985076904297,
+      "maxSurfaceSpeed": 9.725794853437684,
+      "steps": 877,
+      "boundary": null
+    }
+  ]
+}

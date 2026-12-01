@@ -1,0 +1,30 @@
+{
+  "preparedAt": "2026-11-27T22:59:57.662339+00:00",
+  "status": "selected metadata products refreshed and adopted from verified staging",
+  "inputReleases": {
+    "fog": "2026-02-10",
+    "amce": "2026-02-10",
+    "glathida": "3.1.0",
+    "glambie": "2024-07",
+    "wgi": "2012-02",
+    "iceBodies": "R2020"
+  },
+  "groups": [
+    {
+      "id": "imagery",
+      "status": "rebuilt and validated in staging",
+      "verifiedAt": "2026-11-27T22:51:43.232873+00:00",
+      "advertisedMosaicStates": 99,
+      "latestMosaicYear": 2025,
+      "acquisitionDates": "Live point metadata, independent of mosaic year"
+    },
+    {
+      "id": "photos",
+      "status": "metadata refreshed; source-hosted URLs only",
+      "updated": 106,
+      "manualSourcesRetained": 3,
+      "failures": []
+    }
+  ],
+  "scope": "Prepared-source updates here cover imagery capabilities and photograph metadata. Other source products retain their published pinned snapshots. Source availability checks are separate from data changes."
+}

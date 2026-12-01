@@ -1,0 +1,52 @@
+# WGMS snapshot data format
+
+`python scripts/ingest.py` downloads and ingests the complete 2026-02-10 FoG and AMCE published archives with the Python standard library. The original ZIP files remain in `research/source/`; downloaded binaries should not be committed. Original schemas and field descriptions are served at `/aigeo/firn/data/schema.json`.
+
+The full source glacier catalogue is packed into `/aigeo/firn/data/catalogue.json.gz`: `fields` lists column names and `rows` contains aligned arrays. Data are versioned snapshots, not the unversioned live ArcGIS catalogue.
+
+Each glacier record has `id`, `name`, `country`, `lat`, `lon`, `region`, `first`, `last`, `types`, `latestMB`, `latestMBYear`, `latestAMCE`, `latestAMCEYear`, `area`. `amceOutlineCount` gives the number of linked modelled outline series. `latestAMCE` is deliberately null for multiple-outline glaciers, avoiding an arbitrary overview statistic. `area` is the latest available **state observation area in m²**, not a timeless estimate; individual dated state rows supply its date. If none is available, the catalogue field is null. `first` and `last` cover all available observation and AMCE series; a longer catalogue extent need not mean a continuous measurement series. `types` names every available source table. `latestMB` is the latest reported annual balance in **m w.e.** and `latestAMCE` is the latest modelled mass change in **m w.e.**; those quantities must never share an unlabeled legend.
+
+Load `/aigeo/firn/data/series/${Math.floor(id / 1000)}.json.gz` on selection. The returned structure is `{version, doi, strings, glaciers}`. Within `glaciers[id]`, `glacier` preserves original glacier metadata including explicit RGI/GLIMS/WGI crosswalks and literature. Every observation table is an array of objects with the official field names and numeric/boolean values parsed according to the official schema; only redundant country/glacier-name/glacier-id columns are omitted. Blank fields are omitted; no numeric sentinel or zero replacement is used. Text longer than 50 characters is interned as `{$s: index}`, referring to the same shard's `strings` list. Recursively decode these markers before displaying rows. `scripts/data-loader.ts` supplies a complete browser decoder and gzip loader which detects gzip magic, accommodating hosts that automatically decompress.
+
+All references, remarks, methods, uncertainty columns and original observation dates remain available. Front variations retain `series_id`; the UI must not concatenate unrelated reconstruction series. Multi-year geodetic changes remain interval totals and must not be rendered as invented annual observations.
+
+AMCE is separately named `amce`, not mixed into measured `mass_balance`. One AMCE record contains `outline_id`, `region`, `area_km2`, `years`, `values`, `uncertainties`, `join`. AMCE metadata's explicit `glacier_id` joins to FoG `glacier.id`. Several AMCE outlines can refer to one glacier, and therefore all separate outline series remain separate; no unweighted averaging or name/proximity matching is applied. Years and uncertainty values align by array index. Null values represent source gaps. The README in the published AMCE archive defines hydrological years: 1 October in the Northern Hemisphere, 1 April in the Southern Hemisphere, 1 January for tropical region TRP, labelled by the ending calendar year.
+
+`/aigeo/firn/data/amce-aggregates.json` preserves global and regional source time series including 1-sigma uncertainty. `/aigeo/firn/data/person.json` and `/aigeo/firn/data/agency.json` preserve source attribution tables. `/aigeo/firn/data/ingestion-report.json` records exact counts, source archive SHA-256 hashes, orphan rows, temporal extents and output sizes. Rows without a valid linked glacier are counted as orphans, never assigned to invented locations.
+
+## Additional WGMS products
+
+Run `python scripts/ingest_additional.py` after the core ingestion. This downloads the published GlaMBIE 2024-07 archive and GlaThiDa 3.1.0 archive. Then run `python scripts/build_coverage.py` to rebuild the source coverage register.
+
+- `/aigeo/firn/data/glambie-summary.json`: all 19 regional hydrological-year and calendar-year final series, plus global calendar-year solution. Original fields include interval `start_dates`/`end_dates` in fractional years, `combined_mwe` and error in m w.e., `combined_gt` and error in Gt, and `glacier_area` in km². Do not confuse these regional consensus series with glacier-specific measurements.
+- `/aigeo/firn/data/glambie.json.gz`: every one of the 296 original input/result CSV tables (25,095 rows), keyed by original archive path; accompanying source readme and methods included.
+- `/aigeo/firn/data/glathida-surveys.json`: all 5,141 original survey summaries, source methods, references, mean and maximum thickness, uncertainty, original capture-date strings, and exact identifier matching results. `byWgms` maps FoG glacier IDs to a list of GlaThiDa survey IDs. Exact matches use the explicitly labelled source database identifier and published FoG crosswalks. 4,088 surveys match uniquely to 2,288 FoG glaciers; 1,050 remain unmatched; 3 have multiple exact crosswalk candidates and remain ambiguous. No name/proximity matching is applied.
+- `/aigeo/firn/data/thickness/${Math.floor(surveyId / 100)}.json.gz`: complete 3,854,279 individual thickness points, packed as `{version, fields, rows}`. Filter decoded rows by `GlaThiDa_ID` for the selected survey. Coordinates are EPSG:4326. Thickness is in metres; it is a measurement through the ice, not a surface elevation. Unknown source date components use `99`; retain their precision rather than inventing a full date.
+- `/aigeo/firn/data/glathida-bands.json`: all 412 elevation-band thickness records; `/aigeo/firn/data/glathida-schema.json` contains the original full field descriptions and constraints.
+- `/aigeo/firn/data/unlinked.json.gz`: 3,423 change rows, 1,589 change-band rows, and 1 event lacking a valid FoG glacier foreign key, preserved with their original source identifiers/coordinates. These are deliberately not attached to an invented glacier.
+
+The source archives are reproducible intermediates, not necessary for browser runtime. Exclude `research/source`, `research/stage`, and `research/thickness-stage` from version control. The total delivered compressed data are around 141 MB with no static file above 7 MB. Only the 3.4 MB global catalogue and the selected on-demand buckets need to be fetched. Source archive checksums are recorded in the ingestion report.
+
+## Historical World Glacier Inventory (WGI)
+
+`python scripts/ingest_wgi.py` ingests the full NSIDC G01130 Version 1 February 2012 CSV archive, then verifies its **132,890 source records** against an independent GLIMS WFS `resultType=hits` count. Run `python scripts/build_coverage.py` afterward to update the register.
+
+- `/aigeo/firn/data/wgi.json.gz` preserves all **50 source fields**, packed as `{namespace:'WGI',fields,rows,...metadata}`. Blank cells become null; identifiers and subcodes stay strings, including leading zeroes. The source file uses Latin-1 text, losslessly decoded and written as UTF-8 JSON; its original SHA-256 is retained.
+- `/aigeo/firn/data/wgi-points.json.gz` is a small optional globe-layer catalogue with fields `wgi_glacier_id`, `glacier_name`, `political_unit`, `lat`, `lon`, `photo_year`, `topo_year`, `total_area`. Coordinates are EPSG:4326; area is **km²**, unlike FoG state areas in m².
+- `/aigeo/firn/data/wgi-meta.json` supplies count reconciliation, citation, original contributor requirements, source hash, units, temporal interpretations and source year frequencies.
+
+WGI is a historical inventory, primarily from aerial photographs and maps, with provider-documented coverage 1900–2003. It is **not a modern glacier inventory or a continuous monitoring series**. The source has **132,699 distinct WGI identifiers**, with 190 repeated-ID groups and 191 additional records, mostly reflecting different inventory epochs. Preserve all records and use the source row index as the rendering object ID; never silently deduplicate WGI IDs.
+
+Keep the two time references independent: **`photo_year` for area/length, `topo_year` for elevation**, following the official user guide. For example, Aletsch `CH4N01336026` records area **86.76 km²** from **1973 photography**, while its elevation parameters use **1969 topographic mapping**. Neither epoch should become a photograph capture date for a separate gallery image or a date for today's glacier terrain. Null years remain unknown.
+
+Source country/territory codes, including historic `SU` and `ZR`, remain unchanged. Some `mean_depth` values were estimated from thickness-area relationships; do not treat WGI depths as uniformly direct measurements or substitute them for GlaThiDa measured thickness points. `snow_line_date` retains source YYYYMMDD strings with unknown digits encoded as 9.
+
+Citation: WGMS and National Snow and Ice Data Center (comps.). 1999, updated 2012. *World Glacier Inventory, Version 1*. NSIDC. [10.7265/N5/NSIDC-WGI-2012-02](https://doi.org/10.7265/N5/NSIDC-WGI-2012-02). Accessed 24 November 2026. Original source: `https://noaadata.apps.nsidc.org/NOAA/G01130/wgi_feb2012.csv`. [Official user guide](https://nsidc.org/sites/default/files/g01130-v001-userguide_1_0.pdf).
+
+## Lossless packed arrays
+
+Published ice-body chunks and GlaThiDa point buckets use `ICEPK01\n`, a four-byte little-endian JSON-header size, the header, then byte-shuffled numeric buffers. Header descriptors record Float64/UInt32 type, length, byte offset and size. NaN restores source nulls. Other source fields remain JSON. GlaThiDa columns restore the original row order through `$packedRows`. The frontend parses both ordinary JSON and this format; raw-gzip and host-decompressed responses are supported.
+
+Reproduction: `scripts/pack_icebody.py`, `scripts/pack_thickness.py`; browser parser: `src/packed-mesh.ts`. Original JSON chunks/buckets remain in source, and tests compare every decoded mesh and all3,854,279 point rows against them. Source-only file references in delivery manifests are checkout paths; provider DOIs identify the original datasets.
+
+`$pairedXYZ` stores one x column, one y column and separate surface/bed z columns. The decoder rebuilds the original top vertices followed by corresponding bed vertices, after verifying all four column lengths. This node is used only where source top/bed x/y values are exactly equal.

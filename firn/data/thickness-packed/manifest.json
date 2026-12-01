@@ -1,0 +1,425 @@
+{
+  "encoding": "ice-array-pack-v1",
+  "rows": 3854279,
+  "allFieldsAndRowsRoundTripExactly": true,
+  "sourceBytes": 46492799,
+  "deliveryBytes": 44830261,
+  "files": [
+    {
+      "url": "/aigeo/firn/data/thickness-packed/0.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/0.json.gz",
+      "rows": 64,
+      "bytes": 1490,
+      "sha256": "9078e088c4f959a8935fc0811680b5d8eff02a942a4ee1c02beab064b110514e",
+      "sourceSha256": "a5a4380206a13f65e1650752a86b090dfcea7367222afa24685e86f1c508ad7a"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/19.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/19.json.gz",
+      "rows": 8838,
+      "bytes": 113835,
+      "sha256": "2e726988403ce5ac6988fa2074d8eedf29d8aebd60cd7a348355cac9238df009",
+      "sourceSha256": "eff25f7fba44b458ea19eb9910a3d12a7f81ffa0a8d1d30212c4ec08c3333eab"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/20.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/20.json.gz",
+      "rows": 53802,
+      "bytes": 652597,
+      "sha256": "ccb0661caa05141bba8173601e5ed1009b85b2406996d59fdf7ff36905f72d73",
+      "sourceSha256": "906d22136543c15ef6583900f29e37d54f821028c3947b27d0fde79d9b5d7eb8"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/21.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/21.json.gz",
+      "rows": 662594,
+      "bytes": 6921555,
+      "sha256": "ff40a100ffcfa90951499f993306812e89afcbfb2ea3973b37381566ad9d0f9b",
+      "sourceSha256": "e5b1aac50e12f9682859a4f7e34ae51662b54be419f6c6068602bc4af87634c2"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/22.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/22.json.gz",
+      "rows": 165582,
+      "bytes": 2045215,
+      "sha256": "0e45fbb285b29544f7dfe0a8cb50711409de1d8cd1c9c3d608fedff369aa40f8",
+      "sourceSha256": "0ff2231097d46028e703a741f03bdcc490061ad6a8291bfc1a91a8c408b6c878"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/23.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/23.json.gz",
+      "rows": 299784,
+      "bytes": 3418752,
+      "sha256": "34e3b80892448c72097042d31227f07648f5503bdb143a7e299c6a1dc057f70c",
+      "sourceSha256": "6991ca2250345150e6c8088b3915095ad4377d082cf41dfa7570672874c49edb"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/24.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/24.json.gz",
+      "rows": 262250,
+      "bytes": 3155845,
+      "sha256": "1dccecd35412d8432f5b74e4534202eef3d789d8783661abec658a10859d3ae7",
+      "sourceSha256": "6108914a6893fcca0a0e3d38d050b1ddfef76325371c41d45f07e27665613a32"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/25.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/25.json.gz",
+      "rows": 102864,
+      "bytes": 1110676,
+      "sha256": "2001ed38c0cab078260f74a0b056712df5293e779813baba2a9bf6f472d35803",
+      "sourceSha256": "276f3cfc416fec75fb3452c70d2193b21abb7d426c9c4c7fcad308bd178d8175"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/26.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/26.json.gz",
+      "rows": 70608,
+      "bytes": 873064,
+      "sha256": "f4914fb5fb75183a8a9311e820e7021f11bb93ad716084758de61a45d743c9ec",
+      "sourceSha256": "81189380bf66141dd9d3084efd1cd81a6fbee9d89fcb96f0b12f73cac844817a"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/27.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/27.json.gz",
+      "rows": 22020,
+      "bytes": 315337,
+      "sha256": "e2e680e46edf4c2343512a1528677104dbe393d29deae8a9b844c7ba5a168cc4",
+      "sourceSha256": "8f15b59cbe3680eac7dda48f56126da0dc11d65ff279fd50c82649fe6c2320e7"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/28.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/28.json.gz",
+      "rows": 29439,
+      "bytes": 400503,
+      "sha256": "8f066f5d15f5f338aa66cb57cc1adc85488676f3cce933b46693b435bac9d0fb",
+      "sourceSha256": "2c2f262feeef82ab6d12ba0ca39c64c787a8713a799c5997753a22893cfb091d"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/29.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/29.json.gz",
+      "rows": 6335,
+      "bytes": 90190,
+      "sha256": "a9caa421e664190d42d3aae9eb9ca3dc845878fb6d61aa1588b9dda148734c7b",
+      "sourceSha256": "49304305da748c2dda4ea6cb64fb282314794dda9891ea3672ee32f4e1414266"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/3.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/3.json.gz",
+      "rows": 5955,
+      "bytes": 70420,
+      "sha256": "067cc6557e7f07ade23828d5fccf4e429701de0ca72a2b918cd30bc64f32d9e4",
+      "sourceSha256": "cd27720da8262bd351e0ce70eadd99bee225e1df2bd073834ce0fdf988c4a5d9"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/30.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/30.json.gz",
+      "rows": 25848,
+      "bytes": 344103,
+      "sha256": "3b12f031df9eba5de828eb077503d355e6f421445cf665d8cc37f27fe82fa339",
+      "sourceSha256": "f9f10913c857d25e1905fd043ce16196fe1607117b552cb19394294c5c62a778"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/31.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/31.json.gz",
+      "rows": 7863,
+      "bytes": 109677,
+      "sha256": "42a34950ba517313ca2182b4f48aead4f834e20318ccdc9cbceb2762a6ec2199",
+      "sourceSha256": "38fce15b3c67039ec350a36f874eff670770da7e2dcab826e92b6699ba3d31f4"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/32.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/32.json.gz",
+      "rows": 11219,
+      "bytes": 155106,
+      "sha256": "31bb602cf80d718558b307470ec215b387b41bc2e37fc877f122def19d23aff0",
+      "sourceSha256": "2bfde460f16583b64e0f96f66d8d0469edb6747f437f28908c860c6ce76fa346"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/33.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/33.json.gz",
+      "rows": 21873,
+      "bytes": 294895,
+      "sha256": "a0fd70066708c9ab1d059ae51c3d8b613bfb0cf972e2404de6c496405c3bb801",
+      "sourceSha256": "fd0bf80822b148cdef2d9fa858fa01cc74c1d4a4818f0f07161cc27c3c06032f"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/34.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/34.json.gz",
+      "rows": 47425,
+      "bytes": 610372,
+      "sha256": "2cf72ab5d97c59d280a5530bb7c21a44cbd170dadf7946d4802448a7122bfe39",
+      "sourceSha256": "fda0b78171b853f651c98bf07d1ac315f68885652819c390525cabbb6d7ec094"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/35.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/35.json.gz",
+      "rows": 14817,
+      "bytes": 199319,
+      "sha256": "3b32d6d61ebe4b2cf2d68ada659bc404c6d15e5bad7ea3a33fe9fdb8322afa7e",
+      "sourceSha256": "4af5b920d096b3d61c3bed039c592ad95f5b80b9d9ab8afcecd1e89f6af409b9"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/36.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/36.json.gz",
+      "rows": 23891,
+      "bytes": 323362,
+      "sha256": "4aa7425675ebddb6d93ea3edee3d32f1e2fa0c937a1c180fffa8d855013cf8be",
+      "sourceSha256": "8dce4bbfaa4155007f0aa8ba3d7c39e674b1d2f765536727a22501796e806210"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/37.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/37.json.gz",
+      "rows": 66614,
+      "bytes": 818239,
+      "sha256": "90b714aecdcfc6373b109b0fc8dc6ff09f8e933721feecbffbeac39e4d71e81e",
+      "sourceSha256": "4f11318bba112c6c409d32e78b4a2bdbd0319d402fa555adb9ad61d288b4ab9f"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/38.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/38.json.gz",
+      "rows": 8412,
+      "bytes": 117079,
+      "sha256": "59f64da378920e334d5ef9065433312fe4d9e3e113398412a49e8a3d10d0b505",
+      "sourceSha256": "49da3cbcce6abc406374bed6b8bf90de08071bd9acf98adbdb4fcc9891511efb"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/39.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/39.json.gz",
+      "rows": 28863,
+      "bytes": 379174,
+      "sha256": "3756be9e5d2db0afb0eca5ecb8fb5ab0b9ebb4666713f2c251bbfbde284f4b94",
+      "sourceSha256": "49480d0782b6b85795973a0b3df2958ebf942170dc597d656d9a113f4ab2bbf9"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/4.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/4.json.gz",
+      "rows": 10557,
+      "bytes": 84614,
+      "sha256": "1c821e74a380a6aed19c5ad779ee8063fd523a533303e6d4ab4a497bb6931b29",
+      "sourceSha256": "2f9536d225b8da474a74164a89463bcc1422c857d2070ca285230a44ae694eb9"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/40.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/40.json.gz",
+      "rows": 8228,
+      "bytes": 113226,
+      "sha256": "4483401916f32dbf92623292e24eb00e90f83d836541a785f3a0b1366a8541ca",
+      "sourceSha256": "73619d1fe556a11ba75c6ef0cbc9f4a8597f2418dbcb989b01a5a76b8704c1a9"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/41.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/41.json.gz",
+      "rows": 74850,
+      "bytes": 956934,
+      "sha256": "e48044b1fb226346090d4ef482826556a7dbaca95db89887df485326245efbb2",
+      "sourceSha256": "38009207fda2bc271e34ae6fa81d7a18834e587acfbf55070bf51eaf80c99233"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/42.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/42.json.gz",
+      "rows": 71045,
+      "bytes": 904143,
+      "sha256": "959434e6b2f71bcb1ac7c7ec9e67eff65308feef1e21a68c28b8b73afcec5548",
+      "sourceSha256": "b83ea7cb4fb581131c3987d9a26161e02d1121d691bfd7969319ca0e14f01171"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/43.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/43.json.gz",
+      "rows": 9797,
+      "bytes": 135478,
+      "sha256": "fa0da775ac37a7f36fdbddccff06a97a10445993193f487e874686ba88ef51c7",
+      "sourceSha256": "d8c7d0454afcc04b24af363ea42800b5cbe3a351fa1bad99ac6fc864fa9c8a41"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/44.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/44.json.gz",
+      "rows": 48277,
+      "bytes": 637844,
+      "sha256": "4912664734dca4545f6f58cb1d69a183c76dddfe4ef332dfb43bfef8b36ef080",
+      "sourceSha256": "ae60fd228d4d16561b88b182ab65aa586734f4d1cebce939a6966d62b9aa8687"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/45.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/45.json.gz",
+      "rows": 25491,
+      "bytes": 321698,
+      "sha256": "4c049219750ab8776e484acd47fe4dc8c5688ceec8e5937291bb23fac9f678b6",
+      "sourceSha256": "05af4cad08c2515189def1914fb20a319cc77f02c7ac44c1706e7f543474e2b3"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/46.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/46.json.gz",
+      "rows": 70161,
+      "bytes": 856660,
+      "sha256": "ef0798c7383c46c2f1a5bc7dbf2f9d16725a9dab294e75a7f63b5784b8feb722",
+      "sourceSha256": "c613d4114bc9a8dacef40f37a936cfbc88a398d20a6bf41e6ba96732f3ac52b3"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/47.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/47.json.gz",
+      "rows": 89908,
+      "bytes": 1106284,
+      "sha256": "04723521395b2df257788a807d0166222b978c39103190e6fe8d28f00fe66a36",
+      "sourceSha256": "7d6f8627cadabdcbb77c581cc4648bb2fa0aba34d6c3c4304120217147828fc2"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/48.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/48.json.gz",
+      "rows": 68368,
+      "bytes": 775241,
+      "sha256": "75afa292c3c9b3291e85874c2ed82c67c50ad4c5be623c352aadc01ea43e5fc8",
+      "sourceSha256": "bbb0050baead53634284a7c96c24ed621f6242129f39a7bce60d40f77cc21bd6"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/49.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/49.json.gz",
+      "rows": 54840,
+      "bytes": 650890,
+      "sha256": "fb169d6b5e04f41defe3bd9f5494b05889cad8a3e1a4f5fa82bce6d6915202c5",
+      "sourceSha256": "f34cb46ca4720cf2b845611fa0e73ec8a693149f4965f3eb330399229db7b77b"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/5.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/5.json.gz",
+      "rows": 2526,
+      "bytes": 32576,
+      "sha256": "0e6da204bd8da8d39f43c397b3340c30e30b6eae01ea0d3dd4b136c6dc1c062b",
+      "sourceSha256": "0b406056d20bce1bb72ec794cf2afafcd93d24a83e21cda9cf8b5f553d8eb862"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/50.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/50.json.gz",
+      "rows": 55593,
+      "bytes": 670969,
+      "sha256": "a66739358665f9dd052224be37c6f813651172288c32e7a9d7581c55bcd3fd83",
+      "sourceSha256": "62b6799e7989e221639e6f1adc60e42724c00ac96c536c41eea101674852246e"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/51.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/51.json.gz",
+      "rows": 120977,
+      "bytes": 1433228,
+      "sha256": "5cea11ea18cc9bf2d5fcf6c0d0119cfc6e2673b797333c67ad8d7f597990d259",
+      "sourceSha256": "72dfb26e7aff78916dfdabbca44d06d224269f02199ab3cd89ecb587aaa95174"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/52.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/52.json.gz",
+      "rows": 181635,
+      "bytes": 1884260,
+      "sha256": "ae727b8a05cb9624e3c7a2748e183ee03360cfae3a57a7b26d676576f2028f77",
+      "sourceSha256": "318369c43b9ff0dd607bf4cc5f7fd4ad015f0d08ade192c8c67b1ad64d93acba"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/53.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/53.json.gz",
+      "rows": 115685,
+      "bytes": 1371128,
+      "sha256": "89cb5c6bbf8ffa183e5df046da1d29d3984344b9e5951ee24e0ff33b8e5b3043",
+      "sourceSha256": "a263e1cf0915b8f08d916e473bf971fe7f9ee5b540ecd0f146dffb8e7860ce12"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/54.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/54.json.gz",
+      "rows": 115250,
+      "bytes": 1395160,
+      "sha256": "eb3d539ca36a0bf16468b323231c689c2b7c9e6da04f62af725b6008e38550de",
+      "sourceSha256": "5b51f9a1474e1d822f00fd0853f661936066235dc2f78786842946f3f62d5e30"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/55.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/55.json.gz",
+      "rows": 67665,
+      "bytes": 807744,
+      "sha256": "0d364110bbd8d69ed440e26aed86dc5e9d0af8ad62b64938d4ea554cb93f49a8",
+      "sourceSha256": "8bc121cda5d68bf32a4b634f6cde01055342e519c39c9749053a1f969c449cae"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/56.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/56.json.gz",
+      "rows": 50080,
+      "bytes": 622976,
+      "sha256": "e241cf6fd2a0c1f072c2024c862d6109efa1d2c175ebf904ce22d97bb1931122",
+      "sourceSha256": "0dab7f08f6f10e3bb42f93503a1dcb54e79d7955265466376f0d1176672615e0"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/57.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/57.json.gz",
+      "rows": 48474,
+      "bytes": 565362,
+      "sha256": "a6ddc82f63b14b606256d757b54f28454a9c303312e2d3503cdfb6c4150aeea7",
+      "sourceSha256": "1136281603a0972e3c57d262c0b679cec50395b4676d06ae2d2215bfc447144c"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/58.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/58.json.gz",
+      "rows": 55012,
+      "bytes": 616285,
+      "sha256": "6770708bdeec09a5ddd1700d8c0b3a3c632618100028424c2f9c68cc6b722035",
+      "sourceSha256": "b33297aa836977c4704dea9609c966a6341aa7f069abdbb438e3bbd2200ca5cc"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/59.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/59.json.gz",
+      "rows": 12385,
+      "bytes": 157042,
+      "sha256": "a094da0789ac5e81919fc24b790e8757858772a81e7b1cee749ba6e00fd7b360",
+      "sourceSha256": "8b56612855f476b03f10f6b379962e8fbec961856f4e193cb32407b5188a6eb8"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/60.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/60.json.gz",
+      "rows": 79137,
+      "bytes": 843567,
+      "sha256": "ec16ce87993d060c364f6b83768dda6dfd6a85e13a7d94931a65820bc54003b2",
+      "sourceSha256": "9495b50a9e8ea80fa1a3849fd21aa5554a8ed3e7714f0724bd68d9c250fbf264"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/61.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/61.json.gz",
+      "rows": 23070,
+      "bytes": 283704,
+      "sha256": "1da42d449721e44e969c0f10f2645708dbd2a64d0c74fdb22b839bac86a1c7b3",
+      "sourceSha256": "1a483c4b6ae72474fc628651e11cb2db642eb0ddb331621ef711ab2c20d22bc4"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/62.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/62.json.gz",
+      "rows": 42919,
+      "bytes": 530812,
+      "sha256": "4be09cc80372f3be95ed84f148b20d98497bfd155276ed5a50e518d4618cf285",
+      "sourceSha256": "5f2758c7bcb71b4582b307761a93c42bdfeb561b64f1ea249d59ed13d1ed0399"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/63.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/63.json.gz",
+      "rows": 115547,
+      "bytes": 1333681,
+      "sha256": "6c97d828e280c5f41a796f8aae34d2d0982f2715b9a5642f8ac9ed4f809f93ce",
+      "sourceSha256": "c07de49bc2c950000cab41295146d056486c4644b76485650b73268552bf44c0"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/64.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/64.json.gz",
+      "rows": 136233,
+      "bytes": 1519865,
+      "sha256": "ca06c6d467b71badfb628895ef5744a20f7d65c83ae21876271791defd8a06d3",
+      "sourceSha256": "4e0cecf2ca7c8e55ec6099767ba233b43b7a1c268f0e7c2fc112d7cd6563c06f"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/65.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/65.json.gz",
+      "rows": 100067,
+      "bytes": 1156166,
+      "sha256": "adb736ed0ef6db1d65b2cc332525df2bf7b3c5d332a5e040d4e5d67020956e48",
+      "sourceSha256": "7aa00d6fcd6362e914da08ee23d5c0ba7f8aebbf592ee5a6141ece16a2c7da6b"
+    },
+    {
+      "url": "/aigeo/firn/data/thickness-packed/66.bin.gz",
+      "sourceUrl": "/aigeo/firn/data/thickness/66.json.gz",
+      "rows": 53542,
+      "bytes": 541919,
+      "sha256": "e7334f1b28a61ce1fa352bb12a114955e717d4b7c4ea9ff3a5e661cb747d1c64",
+      "sourceSha256": "013894970e622bf76c886cdd5f82a1f56b66db6bc3bed479a3d69a3f3847976a"
+    }
+  ]
+}

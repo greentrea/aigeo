@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "preparedAt": "2026-11-27",
+  "release": {
+    "fog": "2026-02-10",
+    "amce": "2026-02-10",
+    "glathida": "3.1.0",
+    "glambie": "2024-07",
+    "wgi": "2012-02",
+    "iceBodies": "R2020"
+  },
+  "groups": [
+    {
+      "id": "live",
+      "title": "Basemaps, terrain & live map services",
+      "mode": "live",
+      "source": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer?f=pjson",
+      "explanation": "Tiles and live monitoring locations are requested from providers. Reload replaces the app’s metadata/layer caches; it does not create a historical terrain surface.",
+      "commands": [],
+      "products": [
+        "live-fog-service",
+        "live-postgres",
+        "terrain",
+        "terrain-client-functions"
+      ],
+      "checkUrls": [
+        "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer?f=pjson",
+        "https://elevation3d.arcgis.com/arcgis/rest/services/WorldElevation3D/Terrain3D/ImageServer?f=pjson",
+        "https://services1.arcgis.com/S1CsUOA0hPmVW39L/arcgis/rest/services/wgms-fog/FeatureServer/0?f=pjson",
+        "https://www.glims.org/geoserver/GLIMS/wms?service=WMS&request=GetCapabilities"
+      ]
+    },
+    {
+      "id": "wgms",
+      "title": "WGMS monitoring & mass-change estimates",
+      "mode": "snapshot",
+      "source": "https://wgms.ch/data_databaseversions/",
+      "explanation": "Versioned FoG/AMCE observations. Check release pages, update the pinned release when required, ingest and validate before publishing.",
+      "commands": [
+        [
+          "python",
+          "scripts/ingest.py"
+        ],
+        [
+          "python",
+          "scripts/build_fast_data.py"
+        ]
+      ],
+      "products": [
+        "fog-glacier",
+        "fog-state",
+        "fog-state_band",
+        "fog-change",
+        "fog-change_band",
+        "fog-front_variation",
+        "fog-mass_balance",
+        "fog-mass_balance_band",
+        "fog-mass_balance_point",
+        "fog-event",
+        "fog-person",
+        "fog-agency",
+        "amce",
+        "amce-grid"
+      ]
+    },
+    {
+      "id": "additional",
+      "title": "Thickness surveys & global mass comparison",
+      "mode": "snapshot",
+      "source": "https://wgms.ch/datasets/",
+      "explanation": "GlaThiDa and GlaMBIE keep their own pinned releases and identifiers. A new release needs its supported source/schema reviewed.",
+      "commands": [
+        [
+          "python",
+          "scripts/ingest_additional.py"
+        ],
+        [
+          "python",
+          "scripts/pack_thickness.py"
+        ]
+      ],
+      "products": [
+        "glambie",
+        "glathida"
+      ],
+      "depends": [
+        "wgms"
+      ]
+    },
+    {
+      "id": "wgi",
+      "title": "Historical World Glacier Inventory",
+      "mode": "snapshot",
+      "source": "https://nsidc.org/data/g01130/versions/1",
+      "explanation": "Re-download/rebuild the pinned historical inventory; it is not a present-day outline dataset.",
+      "commands": [
+        [
+          "python",
+          "scripts/ingest_wgi.py"
+        ]
+      ],
+      "products": [
+        "wgi"
+      ]
+    },
+    {
+      "id": "imagery",
+      "title": "Swissimage & World Imagery Wayback",
+      "mode": "snapshot + live",
+      "source": "https://wmts.geo.admin.ch/1.0.0/WMTSCapabilities.xml",
+      "explanation": "Refresh verified Swiss mosaic states and the complete Wayback release snapshot. Runtime availability follows the map centre. Capture dates remain separate from archive publication dates.",
+      "commands": [
+        [
+          "python",
+          "scripts/refresh_imagery.py"
+        ],
+        [
+          "python",
+          "scripts/refresh_wayback.py"
+        ]
+      ],
+      "products": [
+        "imagery",
+        "esri-wayback"
+      ],
+      "checkUrls": [
+        "https://wmts.geo.admin.ch/1.0.0/WMTSCapabilities.xml",
+        "https://s3-us-west-2.amazonaws.com/config.maptiles.arcgis.com/waybackconfig.json"
+      ]
+    },
+    {
+      "id": "outlines",
+      "title": "GLIMS dated glacier outlines",
+      "mode": "snapshot + live",
+      "source": "https://www.glims.org/geoserver/GLIMS/wfs?service=WFS&version=1.0.0&request=GetCapabilities",
+      "explanation": "Refresh the bundled Rhone snapshot; other exact-identifier histories are requested on selection. Real source dates still bound the outline control.",
+      "commands": [
+        [
+          "python",
+          "scripts/terrain_glims_outlines.py"
+        ]
+      ],
+      "products": [
+        "glims-outlines"
+      ]
+    },
+    {
+      "id": "photos",
+      "title": "Photograph URLs & rights metadata",
+      "mode": "reviewed URLs",
+      "source": "https://commons.wikimedia.org/w/api.php?action=query&format=json&meta=siteinfo",
+      "explanation": "Refresh Commons URLs/credits for reviewed glacier associations and official WGMS photo associations. New images require explicit WGMS identity, capture precision and rights. Original image files stay at their source.",
+      "commands": [
+        [
+          "python",
+          "scripts/refresh_photos.py"
+        ],
+        [
+          "python",
+          "research/photos/wgms_photo_index.py"
+        ]
+      ],
+      "products": [
+        "photo-collections"
+      ],
+      "checkUrls": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&meta=siteinfo",
+        "https://nsidc.org/data/glacier_photo/",
+        "https://services1.arcgis.com/S1CsUOA0hPmVW39L/arcgis/rest/services/wgms-fog/FeatureServer/0/query?where=PhotoLink%20IS%20NOT%20NULL&returnCountOnly=true&f=json"
+      ]
+    },
+    {
+      "id": "scenarios",
+      "title": "Swiss future scenarios",
+      "mode": "model snapshot",
+      "source": "https://doi.glamos.ch/scenarios/",
+      "explanation": "Re-extract all four SSPs, national totals, glacier links and original footprints. No invented future thickness.",
+      "commands": [
+        [
+          "python",
+          "scripts/ingest_projections.py"
+        ]
+      ],
+      "products": [
+        "glamos-scenarios"
+      ]
+    },
+    {
+      "id": "bodies",
+      "title": "Reference glacier ice bodies",
+      "mode": "fixed reference + rebuild",
+      "source": "https://doi.org/10.3929/ethz-b-000434697",
+      "explanation": "Re-fetch the pinned paired rasters, rebuild and audit all native closed bodies. R2020 is a release date, not a new surface observation.",
+      "commands": [
+        [
+          "python",
+          "scripts/fetch_icebody_sources.py",
+          "--cache",
+          "{cache}/icebody"
+        ],
+        [
+          "python",
+          "scripts/build_icebody.py",
+          "--inputs",
+          "{cache}/icebody/inputs.json"
+        ],
+        [
+          "python",
+          "scripts/verify_icebody.py"
+        ],
+        [
+          "python",
+          "scripts/pack_icebody.py"
+        ]
+      ],
+      "products": [
+        "swiss-ice-bodies"
+      ],
+      "checkUrls": [
+        "https://doi.org/10.3929/ethz-b-000434697",
+        "https://www.research-collection.ethz.ch/server/api/core/bitstreams/e46074ea-01aa-4dde-b0bc-c6d9e3aa50e1"
+      ]
+    },
+    {
+      "id": "dynamics",
+      "title": "Learning-model terrain, water & solver inputs",
+      "mode": "derived snapshot",
+      "source": "https://data.geo.admin.ch/api/stac/v1/collections/ch.swisstopo.swissalti3d",
+      "explanation": "Requires paired ice inputs. Refresh valley source/water snapshots, co-register terrain, conserve input ice volume and re-run model diagnostics. Reference years stay explicit.",
+      "depends": [
+        "bodies",
+        "wgms"
+      ],
+      "commands": [
+        [
+          "python",
+          "scripts/prepare_gries_dynamics.py",
+          "--inputs",
+          "{cache}/icebody/inputs.json",
+          "--cache",
+          "{cache}/dynamics",
+          "--refresh-input-snapshot"
+        ],
+        [
+          "node",
+          "scripts/check_dynamics.mjs"
+        ]
+      ],
+      "products": [
+        "gries-learning",
+        "gries-valley-terrain",
+        "copernicus-gries-context",
+        "gries-water-mask"
+      ]
+    }
+  ],
+  "checksBeforePromotion": [
+    "Original identifiers, periods, missing values and units",
+    "All source groups accounted for; failed checks remain failures",
+    "Full automated tests and strict production build",
+    "Delivery size guard; original mesh precision retained"
+  ],
+  "maintainerCommand": "npm run data:update -- --apply --groups all",
+  "checkCommand": "npm run data:update -- --check",
+  "photoImportCommand": "python scripts/refresh_photos.py --import-metadata /path/to/reviewed-photo-links.json"
+}

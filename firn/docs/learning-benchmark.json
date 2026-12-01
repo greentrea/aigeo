@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-30",
+  "runtime": "v24.22.3",
+  "case": "Gries 19,600-cell grid, 100 repeated frames per sample, median of 7 samples; unchanged occupancy",
+  "previousConnectivityMsPerFrame": 3.1808468499999982,
+  "cachedConnectivityMsPerFrame": 0.09966903999999886,
+  "speedup": 31.914091376821073,
+  "quality": "Same Float64 positions, colours, source IDs, top/bed/wall faces. Connectivity rebuilt when occupied cells change. CPU microbenchmark only; not a network or GPU frame-rate claim."
+}

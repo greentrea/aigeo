@@ -1,0 +1,73 @@
+{
+  "auditDate": "2026-11-25",
+  "products": [
+    {
+      "id": "photo-collections",
+      "name": "WGMS / NSIDC glacier photographs",
+      "version": "Per-image dates and rights",
+      "url": "https://nsidc.org/data/glacier_photo/",
+      "doi": null,
+      "spatial": "Uneven global coverage",
+      "temporal": "Mid-1800s to present, varying by glacier",
+      "status": "integrated where verified",
+      "details": "73 curated external original-image references, including60 additional Swiss photographs, plus536 WGMS archive associations. Image-specific capture precision, credit, licence and source page retained. No photograph binaries copied or hosted.",
+      "rows": null,
+      "licence": "Citation required; see provider terms",
+      "retrieved": "2026-11-24"
+    },
+    {
+      "id": "imagery",
+      "name": "Satellite / aerial imagery",
+      "version": "Per asset or mosaic time-state",
+      "url": "https://www.swisstopo.admin.ch/en/swissimage-the-digital-colour-orthophotomosaic",
+      "doi": null,
+      "spatial": "Global context; detailed Swiss examples",
+      "temporal": "Per tile/mosaic; actual acquisition metadata retained separately",
+      "status": "integrated where supported",
+      "details": "SWISSIMAGE numeric mosaic states1926–2025 except1928. Missing1928 uses1927 with the actual requested state visible. Global World Imagery remains a composite. Centre-point metadata reports acquisition, resolution, source footprint and provider; passive tile ledger records exact requests. Neither a mosaic year nor cache release is a capture date.",
+      "rows": null,
+      "licence": "Citation required; see provider terms",
+      "retrieved": "2026-11-24"
+    },
+    {
+      "id": "terrain",
+      "name": "Contextual elevation · World Terrain 3D",
+      "version": "Unversioned contextual service",
+      "url": "https://elevation3d.arcgis.com/arcgis/rest/services/WorldElevation3D/Terrain3D/ImageServer",
+      "doi": null,
+      "spatial": "Global context",
+      "temporal": "Multi-date surface; acquisition varies",
+      "status": "integrated",
+      "details": "Contextual elevation remains independent of selected measurement year. The former Rhone surface-analysis interface has been replaced by closed glacier ice bodies. See Swiss Glacier Thickness R2020 entry for source surface, bed, thickness and per-pixel epochs.",
+      "rows": null,
+      "licence": "Citation required; see provider terms",
+      "retrieved": "2026-11-24"
+    },
+    {
+      "id": "swiss-ice-bodies",
+      "name": "Swiss Glacier Thickness R2020 · closed ice bodies",
+      "version": "Release2020 · retrieved2026-11-25",
+      "doi": "https://doi.org/10.3929/ethz-b-000434697",
+      "spatial": "Six Swiss glaciers",
+      "temporal": "Native inventory epochs2008–2017; per-pixel ranges retained",
+      "status": "integrated",
+      "details": "Native10m surface, thickness and modelledbed. Six closed meshes,69chunks,6,710,708triangles. Full geometry preserved; independent decoded manifold/volume/thickness audit.",
+      "rows": 6,
+      "licence": "CC BY4.0; Grab etal. /ETHZurich /GLAMOS; ©swisstopo",
+      "retrieved": "2026-11-25"
+    },
+    {
+      "id": "glamos-scenarios",
+      "name": "GLAMOS / GloGEM · Swiss scenarios",
+      "version": "Website snapshot2026-11-25; source response hashes retained",
+      "url": "https://doi.glamos.ch/scenarios/",
+      "spatial": "1,400SGI catalogue entries;1,385 exported glacier datasets",
+      "temporal": "2020–2100 ·2-year source steps; nationalCSV also2010–2018",
+      "status": "partial",
+      "details": "FourSSPs; officialnationaltotals and publishednativefootprints.15glacierexportsunavailable.266conservativeinferredWGMSlinks,with evidence. No futurethicknesssurfaceisprovided; no inventedvolumetricmorph.",
+      "rows": 1385,
+      "licence": "CC BY4.0; GLAMOS /VAWETHZurich; BEYONDICE byDavidClara",
+      "retrieved": "2026-11-25"
+    }
+  ]
+}

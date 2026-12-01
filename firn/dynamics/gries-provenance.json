@@ -1,0 +1,745 @@
+{
+  "generatedAt": "2026-11-27T13:02:34.760444+00:00",
+  "wgmsId": 359,
+  "sgiId": "B45-04",
+  "referenceYear": 2017,
+  "crs": "EPSG:2056",
+  "heightDatum": "Swiss source LN02; cross-border EGM2008 gaps locally offset-registered, not formally datum-transformed",
+  "resolutionMetres": 50,
+  "nativeSourceResolutionMetres": 10,
+  "boundsLv95": [
+    2665500,
+    1140500,
+    2672500,
+    1147500
+  ],
+  "partialSourceBorderIceCells": 0,
+  "originalVolumeM3": 253048913.28125,
+  "modelVolumeM3": 253048913.28124994,
+  "relativeVolumeError": -2.3554594249192975e-16,
+  "sourceFiles": {
+    "thickness": {
+      "name": "B45-04_IceThickness.tif",
+      "sha256": "e3cfac36ba142f8b6a1071511f9644e9c3aa2f8eaa1367d20dbbcfd543d07abe"
+    },
+    "bed": {
+      "name": "B45-04_GlacierBed.tif",
+      "sha256": "7848813386d43d0ff642cddec813a12b88e6c2d17d09de308a90954b97bc86c7"
+    },
+    "surface": {
+      "name": "B45-04_SwissALTI3D_r2019.tif",
+      "sha256": "ba4ea082ea61c8df3f63b88d2d65af809460cdd5c420203721caaef831db146c"
+    }
+  },
+  "iceSource": {
+    "title": "Swiss Glacier Thickness \u2013 Release 2020",
+    "doi": "10.3929/ethz-b-000434697",
+    "url": "https://doi.org/10.3929/ethz-b-000434697",
+    "publicationDoi": "10.1017/jog.2021.55",
+    "citation": "Grab et al. (2021), Ice thickness distribution of all Swiss glaciers based on extended ground-penetrating radar data and glaciological modeling.",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Grab et al. / ETH Zurich / GLAMOS; surface elevations based on \u00a9 swisstopo",
+    "reference": "Inventory epochs recorded per pixel; not a present-day glacier body and not the publication year2020.",
+    "modelMethods": [
+      "GlaTE",
+      "ITVEO"
+    ],
+    "archives": {
+      "thickness": {
+        "id": "e46074ea-01aa-4dde-b0bc-c6d9e3aa50e1",
+        "name": "04_IceThickness_SGI.zip",
+        "bytes": 122281200,
+        "md5": "dc0748c426f07157a61b1e47053e6269"
+      },
+      "bed": {
+        "id": "91676987-d124-44b8-98d0-89b942174252",
+        "name": "07_GlacierBed_SGI.zip",
+        "bytes": 122213996,
+        "md5": "d887deda439979c6c4d1ac54f5202070"
+      },
+      "surface": {
+        "id": "c9b84186-3111-44be-85e9-4cb0e7b355c4",
+        "name": "08_SurfaceElevation_SGI.zip",
+        "bytes": 122091182,
+        "md5": "6fe5d6afaa99b446fd05bf7f4ca85886"
+      },
+      "inventoryYear": {
+        "id": "6762934c-a124-4595-b69d-5d5a31390504",
+        "name": "06_InventoryYears_SGI.zip",
+        "bytes": 726873302,
+        "md5": "45581789408921bc1e4efa9b5b307d94"
+      },
+      "uncertainty": {
+        "id": "38416da2-c392-40c0-808f-3740f008aa91",
+        "name": "05_IceThicknessUncertainty_SGI.zip",
+        "bytes": 245102648,
+        "md5": "007cc444b2a1f78cd15fcfa37ed14687"
+      }
+    },
+    "extraction": "Exact selected ZIP members via HTTP byte ranges; every member verified against its published ZIP CRC32. Whole archive MD5 is metadata, not independently reverified by selective extraction."
+  },
+  "valleyTerrain": {
+    "provider": "swisstopo",
+    "product": "swissALTI3D",
+    "edition": 2019,
+    "acquisitionDate": "Not established by STAC edition year",
+    "sourceUrl": "https://www.swisstopo.admin.ch/en/height-model-swissalti3d",
+    "queryUrl": "https://data.geo.admin.ch/api/stac/v1/collections/ch.swisstopo.swissalti3d/items?bbox=8.29053146990028%2C46.41193853448925%2C8.382659889883676%2C46.475624199177034&datetime=2019-01-01T00%3A00%3A00Z%2F2019-12-31T23%3A59%3A59Z&limit=100",
+    "licence": "Free use, attribution required: \u00a9 swisstopo",
+    "tiles": [
+      {
+        "item": "swissalti3d_2019_2665-1140",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:32:17.187675Z",
+          "updated": "2025-01-16T12:16:18.176075Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2665-1140/swissalti3d_2019_2665-1140_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2665-1140_2_2056_5728.tif",
+        "sha256": "1fe53a5332937b703c8c1f75b3f999debbbf6d303f820b932a81987afde541ed",
+        "bytes": 999416
+      },
+      {
+        "item": "swissalti3d_2019_2665-1141",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:35:12.086669Z",
+          "updated": "2025-01-16T12:31:17.832547Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2665-1141/swissalti3d_2019_2665-1141_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2665-1141_2_2056_5728.tif",
+        "sha256": "014a1a6940424631d583312c550d0c3c4bf70421cf267357953f20b3c1660f45",
+        "bytes": 1207371
+      },
+      {
+        "item": "swissalti3d_2019_2665-1142",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:38:06.508588Z",
+          "updated": "2025-01-16T12:46:09.051498Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2665-1142/swissalti3d_2019_2665-1142_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2665-1142_2_2056_5728.tif",
+        "sha256": "8f0db03fd9ade75ce78143df04f455fc027ff6f1fe43ec47acf2cfc89986366b",
+        "bytes": 1195676
+      },
+      {
+        "item": "swissalti3d_2019_2665-1143",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:35:17.735320Z",
+          "updated": "2025-01-16T13:01:08.849195Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2665-1143/swissalti3d_2019_2665-1143_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2665-1143_2_2056_5728.tif",
+        "sha256": "410b958dbd50c84bcb566c1a6dc04f66a1a3e2969f7025f40d66da135388ab5c",
+        "bytes": 1161710
+      },
+      {
+        "item": "swissalti3d_2019_2665-1144",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:38:02.990238Z",
+          "updated": "2025-01-16T13:16:10.582776Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2665-1144/swissalti3d_2019_2665-1144_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2665-1144_2_2056_5728.tif",
+        "sha256": "d3cc8c6ea659973a27ee3853d5dc2674780f3d5250e1559fd66a6a830ad7307c",
+        "bytes": 1037546
+      },
+      {
+        "item": "swissalti3d_2019_2665-1145",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:41:05.721667Z",
+          "updated": "2025-01-16T13:31:12.737815Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2665-1145/swissalti3d_2019_2665-1145_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2665-1145_2_2056_5728.tif",
+        "sha256": "56c68bb0dce30f629ff4027f68da590f8fa06a8638b11fa4943fe997ee896438",
+        "bytes": 1152425
+      },
+      {
+        "item": "swissalti3d_2019_2665-1146",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:43:47.894600Z",
+          "updated": "2025-01-16T13:46:14.082464Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2665-1146/swissalti3d_2019_2665-1146_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2665-1146_2_2056_5728.tif",
+        "sha256": "90e80d12f2d97d4e423f4e2fb5b208cdbe2e1117b79b99b14f651d1391b7b176",
+        "bytes": 1208235
+      },
+      {
+        "item": "swissalti3d_2019_2665-1147",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:40:54.463660Z",
+          "updated": "2025-01-16T14:00:20.458181Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2665-1147/swissalti3d_2019_2665-1147_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2665-1147_2_2056_5728.tif",
+        "sha256": "5b4a2f5a99f3600a5091683f99dd6c2f018e366b60892a9624de7cfcf4842256",
+        "bytes": 1227035
+      },
+      {
+        "item": "swissalti3d_2019_2666-1140",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:32:19.160069Z",
+          "updated": "2025-01-16T12:16:18.994701Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2666-1140/swissalti3d_2019_2666-1140_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2666-1140_2_2056_5728.tif",
+        "sha256": "67b10b4cd839aceed02c169f037aecc997cd2e02105fb530835c2c4913d063b0",
+        "bytes": 111309
+      },
+      {
+        "item": "swissalti3d_2019_2666-1141",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:35:14.039545Z",
+          "updated": "2025-01-16T12:31:18.638980Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2666-1141/swissalti3d_2019_2666-1141_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2666-1141_2_2056_5728.tif",
+        "sha256": "959c3afc32630c5855d40bd496da5fc17ab44df586c268fb28a08969b41534ce",
+        "bytes": 661360
+      },
+      {
+        "item": "swissalti3d_2019_2666-1142",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:38:08.391252Z",
+          "updated": "2025-01-16T12:46:09.929664Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2666-1142/swissalti3d_2019_2666-1142_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2666-1142_2_2056_5728.tif",
+        "sha256": "1080a6852d48c8a222410e98d2a47593955bad1418e3eb0c09f728302118f801",
+        "bytes": 1192716
+      },
+      {
+        "item": "swissalti3d_2019_2666-1143",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:35:19.591361Z",
+          "updated": "2025-01-16T13:01:09.585346Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2666-1143/swissalti3d_2019_2666-1143_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2666-1143_2_2056_5728.tif",
+        "sha256": "31365365805aa48d0d0472c9278a187531dc70931f29a7298d17abe7ad0bf1f9",
+        "bytes": 1138987
+      },
+      {
+        "item": "swissalti3d_2019_2666-1144",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:38:04.832041Z",
+          "updated": "2025-01-16T13:16:11.359000Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2666-1144/swissalti3d_2019_2666-1144_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2666-1144_2_2056_5728.tif",
+        "sha256": "936abbb1564267c34e6234433cabae426a6b735a16d484ef5a18667d152115f4",
+        "bytes": 1109323
+      },
+      {
+        "item": "swissalti3d_2019_2666-1145",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:41:08.068135Z",
+          "updated": "2025-01-16T13:31:13.796743Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2666-1145/swissalti3d_2019_2666-1145_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2666-1145_2_2056_5728.tif",
+        "sha256": "1c92127623c1beac03c14258ce214fa3633c410dfdca575f1b7650bc1bf9828f",
+        "bytes": 1160332
+      },
+      {
+        "item": "swissalti3d_2019_2666-1146",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:43:49.293975Z",
+          "updated": "2025-01-16T13:46:14.896780Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2666-1146/swissalti3d_2019_2666-1146_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2666-1146_2_2056_5728.tif",
+        "sha256": "21d0ff0abf46056169da8ff55e0823b676663d5ddcd6bf287fc3968045ab7eb8",
+        "bytes": 1214279
+      },
+      {
+        "item": "swissalti3d_2019_2666-1147",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:40:56.274099Z",
+          "updated": "2025-01-16T14:01:06.604288Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2666-1147/swissalti3d_2019_2666-1147_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2666-1147_2_2056_5728.tif",
+        "sha256": "f64b8469f8dc9cfe895b2be8fb80791945693db0a825352c2d73af13e9650029",
+        "bytes": 1095277
+      },
+      {
+        "item": "swissalti3d_2019_2667-1141",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:35:16.304642Z",
+          "updated": "2025-01-16T12:31:19.706501Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2667-1141/swissalti3d_2019_2667-1141_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2667-1141_2_2056_5728.tif",
+        "sha256": "34e05d9ebf65e1577b59846e381ba07408281fcc2fe63989a8d6b66a9f3c7513",
+        "bytes": 249323
+      },
+      {
+        "item": "swissalti3d_2019_2667-1142",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:38:10.174845Z",
+          "updated": "2025-01-16T12:46:10.767670Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2667-1142/swissalti3d_2019_2667-1142_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2667-1142_2_2056_5728.tif",
+        "sha256": "31f2723a7eb5da84df93463e02b4dfd62e26cc9594be077fe11fb729cafdc921",
+        "bytes": 1016851
+      },
+      {
+        "item": "swissalti3d_2019_2667-1143",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:35:21.512413Z",
+          "updated": "2025-01-16T13:01:10.407768Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2667-1143/swissalti3d_2019_2667-1143_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2667-1143_2_2056_5728.tif",
+        "sha256": "33b0322966e94ba18c8ba069d4f9f958c4103762ff19d831dd06fd26b5ccad84",
+        "bytes": 1103071
+      },
+      {
+        "item": "swissalti3d_2019_2667-1144",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:38:06.598343Z",
+          "updated": "2025-01-16T13:16:12.229701Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2667-1144/swissalti3d_2019_2667-1144_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2667-1144_2_2056_5728.tif",
+        "sha256": "b831223c251ea96f95f647d29daf829a0d9536943f71ad09bc6fb4f1ab283c8c",
+        "bytes": 1185365
+      },
+      {
+        "item": "swissalti3d_2019_2667-1145",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:41:09.757645Z",
+          "updated": "2025-01-16T13:31:14.626832Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2667-1145/swissalti3d_2019_2667-1145_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2667-1145_2_2056_5728.tif",
+        "sha256": "9ead890163ba570279938715274afc7163b3c4fbcebc8d804c01701da8b378b1",
+        "bytes": 1130860
+      },
+      {
+        "item": "swissalti3d_2019_2667-1146",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:43:50.611999Z",
+          "updated": "2025-01-16T13:46:15.568280Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2667-1146/swissalti3d_2019_2667-1146_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2667-1146_2_2056_5728.tif",
+        "sha256": "d8ed9fb8e5bb45ad93483154d54ebdb1c63327f14940de292878b9d719ca4f92",
+        "bytes": 1047375
+      },
+      {
+        "item": "swissalti3d_2019_2667-1147",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:40:58.164930Z",
+          "updated": "2025-01-16T14:01:07.663656Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2667-1147/swissalti3d_2019_2667-1147_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2667-1147_2_2056_5728.tif",
+        "sha256": "6ae21dc3316b82b0d2291d6eed8eb792845efefadc2db48fc7c2ac6dafe22875",
+        "bytes": 1110879
+      },
+      {
+        "item": "swissalti3d_2019_2668-1141",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:35:18.334294Z",
+          "updated": "2025-01-16T12:32:06.809390Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2668-1141/swissalti3d_2019_2668-1141_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2668-1141_2_2056_5728.tif",
+        "sha256": "f3eaa87437f1e5428b6b923edb92a31f2a87d9c2eb419df96929604e62c446b1",
+        "bytes": 50898
+      },
+      {
+        "item": "swissalti3d_2019_2668-1142",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:38:12.205819Z",
+          "updated": "2025-01-16T12:46:11.527541Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2668-1142/swissalti3d_2019_2668-1142_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2668-1142_2_2056_5728.tif",
+        "sha256": "1b9af227f9be7b76b02a2d9cf4ba5088582c4d444889f271d13dc2dff8e29a84",
+        "bytes": 762583
+      },
+      {
+        "item": "swissalti3d_2019_2668-1143",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:35:23.293338Z",
+          "updated": "2025-01-16T13:01:11.192585Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2668-1143/swissalti3d_2019_2668-1143_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2668-1143_2_2056_5728.tif",
+        "sha256": "2e970f7fdd913a99c83a87024d4ade9ddcb9dd92d9544e6da51200fa5ed4c33a",
+        "bytes": 1038643
+      },
+      {
+        "item": "swissalti3d_2019_2668-1144",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:38:08.386406Z",
+          "updated": "2025-01-16T13:16:13.054017Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2668-1144/swissalti3d_2019_2668-1144_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2668-1144_2_2056_5728.tif",
+        "sha256": "cdc000e97de35bc5a3848816ee5dedb06bd584cd4a7dc30c01569c94c4fff487",
+        "bytes": 1155964
+      },
+      {
+        "item": "swissalti3d_2019_2668-1145",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:41:11.674234Z",
+          "updated": "2025-01-16T13:31:15.433628Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2668-1145/swissalti3d_2019_2668-1145_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2668-1145_2_2056_5728.tif",
+        "sha256": "6b0899a8af79eaf3a1dd496b941d64e80881ad56c903ec9aca8f82d85fcf5998",
+        "bytes": 1097761
+      },
+      {
+        "item": "swissalti3d_2019_2668-1146",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:43:53.041417Z",
+          "updated": "2025-01-16T13:46:16.255473Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2668-1146/swissalti3d_2019_2668-1146_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2668-1146_2_2056_5728.tif",
+        "sha256": "89dc870ba6ca8f961ef396cf131ed8eee88fece32872654f1afc29b4837ff9c1",
+        "bytes": 1085116
+      },
+      {
+        "item": "swissalti3d_2019_2668-1147",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:41:00.437255Z",
+          "updated": "2025-01-16T14:01:08.447022Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2668-1147/swissalti3d_2019_2668-1147_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2668-1147_2_2056_5728.tif",
+        "sha256": "705dcebcbaea80089063c16ee61e1a815e54342384b4bea5572cc70b3926a421",
+        "bytes": 1090500
+      },
+      {
+        "item": "swissalti3d_2019_2669-1142",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:38:14.121228Z",
+          "updated": "2025-01-16T12:46:12.310599Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2669-1142/swissalti3d_2019_2669-1142_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2669-1142_2_2056_5728.tif",
+        "sha256": "820398f8b6f5484696327ed6a68065afdee0458163963daffc1e578073758968",
+        "bytes": 113275
+      },
+      {
+        "item": "swissalti3d_2019_2669-1143",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:35:25.203550Z",
+          "updated": "2025-01-16T13:01:12.034759Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2669-1143/swissalti3d_2019_2669-1143_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2669-1143_2_2056_5728.tif",
+        "sha256": "2da4a7b2f787b707bd338eff54455a472483bf4789017c7d126e26ddc01dc6f2",
+        "bytes": 885923
+      },
+      {
+        "item": "swissalti3d_2019_2669-1144",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:38:10.283103Z",
+          "updated": "2025-01-16T13:16:14.062952Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2669-1144/swissalti3d_2019_2669-1144_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2669-1144_2_2056_5728.tif",
+        "sha256": "530066e480fd7272ef595b857d605192d73fd7c23ec034398ee5cd01fc0d9e52",
+        "bytes": 1052540
+      },
+      {
+        "item": "swissalti3d_2019_2669-1145",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:41:13.504006Z",
+          "updated": "2025-01-16T13:31:16.274288Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2669-1145/swissalti3d_2019_2669-1145_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2669-1145_2_2056_5728.tif",
+        "sha256": "0da19ae9714974d5ea21b972fbe0bc71f7a55788b81b7f659be28b4bb6dc890d",
+        "bytes": 1101675
+      },
+      {
+        "item": "swissalti3d_2019_2669-1146",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:43:54.850317Z",
+          "updated": "2025-01-16T13:46:17.128008Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2669-1146/swissalti3d_2019_2669-1146_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2669-1146_2_2056_5728.tif",
+        "sha256": "f810162b8c4fb2488374323aea7aaba2c1aed90b40984a6b1f59da90aeebf814",
+        "bytes": 1129233
+      },
+      {
+        "item": "swissalti3d_2019_2669-1147",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:41:02.364379Z",
+          "updated": "2025-01-16T14:01:10.262326Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2669-1147/swissalti3d_2019_2669-1147_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2669-1147_2_2056_5728.tif",
+        "sha256": "6bb1ef06a6783d02441ba7e0a5d567cb0f868460f84230718137f112eb45c1d1",
+        "bytes": 1087014
+      },
+      {
+        "item": "swissalti3d_2019_2670-1143",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:35:27.143005Z",
+          "updated": "2025-01-16T13:01:12.860771Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2670-1143/swissalti3d_2019_2670-1143_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2670-1143_2_2056_5728.tif",
+        "sha256": "b31dca9eaf0d889d37f75f1907b1077066cb614d81814e245a0774e3b28f9d4f",
+        "bytes": 120275
+      },
+      {
+        "item": "swissalti3d_2019_2670-1144",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:38:12.295641Z",
+          "updated": "2025-01-16T13:16:14.864210Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2670-1144/swissalti3d_2019_2670-1144_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2670-1144_2_2056_5728.tif",
+        "sha256": "a71c67bb1d94fbd83d0cbdf8ae4d1eb28ed999fe1afd44ccda96f599580ba59f",
+        "bytes": 763544
+      },
+      {
+        "item": "swissalti3d_2019_2670-1145",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:41:15.278741Z",
+          "updated": "2025-01-16T13:31:17.041974Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2670-1145/swissalti3d_2019_2670-1145_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2670-1145_2_2056_5728.tif",
+        "sha256": "0bdddd0364abb05c68a1cc51626b3d658dc4217d25120d45cc6700e38fb17fe6",
+        "bytes": 1134291
+      },
+      {
+        "item": "swissalti3d_2019_2670-1146",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:43:56.249359Z",
+          "updated": "2025-01-16T13:46:17.993750Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2670-1146/swissalti3d_2019_2670-1146_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2670-1146_2_2056_5728.tif",
+        "sha256": "aa3bf885880a6f92ec943c62522e4ab95bbfdbe75c5ae4009fc835584cfcb39a",
+        "bytes": 1124407
+      },
+      {
+        "item": "swissalti3d_2019_2670-1147",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:41:04.393742Z",
+          "updated": "2025-01-16T14:01:11.095153Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2670-1147/swissalti3d_2019_2670-1147_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2670-1147_2_2056_5728.tif",
+        "sha256": "410452d59452cc9d46342da5a261c4cfccb22c04f15bca7411ca6c1d8fdbe421",
+        "bytes": 1128229
+      },
+      {
+        "item": "swissalti3d_2019_2671-1144",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:38:14.206756Z",
+          "updated": "2025-01-16T13:16:15.729546Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2671-1144/swissalti3d_2019_2671-1144_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2671-1144_2_2056_5728.tif",
+        "sha256": "6ad8549426f531fc9bcf2ec2a93187b1ff3b6267e6b1d61283090ffd3d9889f5",
+        "bytes": 148398
+      },
+      {
+        "item": "swissalti3d_2019_2671-1145",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:41:17.076205Z",
+          "updated": "2025-01-16T13:31:18.086678Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2671-1145/swissalti3d_2019_2671-1145_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2671-1145_2_2056_5728.tif",
+        "sha256": "f4e0ce5343f662d456da4311782823e5b6e693622fff8b0d1a0aeefff9d51229",
+        "bytes": 502787
+      },
+      {
+        "item": "swissalti3d_2019_2671-1146",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:43:58.040426Z",
+          "updated": "2025-01-16T13:46:18.794428Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2671-1146/swissalti3d_2019_2671-1146_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2671-1146_2_2056_5728.tif",
+        "sha256": "f5684e04d397f78a8b545795df65d3a1d71be8ba05a0bd355ead44f9780d88ba",
+        "bytes": 1133793
+      },
+      {
+        "item": "swissalti3d_2019_2671-1147",
+        "properties": {
+          "datetime": "2019-01-01T00:00:00Z",
+          "created": "2021-02-10T10:41:06.162939Z",
+          "updated": "2025-01-16T14:01:12.025368Z"
+        },
+        "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2671-1147/swissalti3d_2019_2671-1147_2_2056_5728.tif",
+        "filename": "swissalti3d_2019_2671-1147_2_2056_5728.tif",
+        "sha256": "357be9855ea85d0af185bd57b3ee2ffa5409ab3d8b264d13a79da29fb2458641",
+        "bytes": 1198479
+      }
+    ]
+  },
+  "crossBorderTerrain": {
+    "sourceUrl": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N46_00_E008_00_DEM/Copernicus_DSM_COG_10_N46_00_E008_00_DEM.tif",
+    "provider": "Copernicus / DLR / Airbus / European Union / ESA",
+    "release": "AWS 2021 release; multi-date DSM",
+    "nativeDatum": "EGM2008 (EPSG:3855)",
+    "sha256": "47769664394ee1ff3b51f5c1b43a3441d7f7bce8d086d0ed2f3a892b895fae3e",
+    "use": "Cross-border terrain gaps only; no inversion or replacement of the measured/modelled Gries bed.",
+    "registration": {
+      "method": "Local median vertical offset on overlapping bare, ice-free terrain above2200m with slope<0.5; not a formal vertical datum transformation.",
+      "offsetMetres": -0.077880859375,
+      "residualNMADMetres": 1.6161643066406248,
+      "samples": 80464,
+      "filled10mCells": 180804
+    },
+    "licenceUrl": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "attribution": "produced using Copernicus WorldDEM-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+    "liability": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30."
+  },
+  "water": {
+    "provider": "\u00a9 OpenStreetMap contributors",
+    "licence": "ODbL 1.0",
+    "sourceUrl": "https://www.openstreetmap.org/api/0.6/map?bbox=8.2905315,46.4119385,8.3826599,46.4756242",
+    "ways": [
+      {
+        "id": 27183051,
+        "name": "Griessee",
+        "sourceUrl": "https://www.openstreetmap.org/way/27183051"
+      },
+      {
+        "id": 27183154,
+        "name": "Distelsee",
+        "sourceUrl": "https://www.openstreetmap.org/way/27183154"
+      },
+      {
+        "id": 30581775,
+        "name": "Lago del Sabbione / Hohsandsee",
+        "sourceUrl": "https://www.openstreetmap.org/way/30581775"
+      },
+      {
+        "id": 127553342,
+        "name": null,
+        "sourceUrl": "https://www.openstreetmap.org/way/127553342"
+      },
+      {
+        "id": 269996908,
+        "name": null,
+        "sourceUrl": "https://www.openstreetmap.org/way/269996908"
+      },
+      {
+        "id": 299982342,
+        "name": null,
+        "sourceUrl": "https://www.openstreetmap.org/way/299982342"
+      },
+      {
+        "id": 299982343,
+        "name": null,
+        "sourceUrl": "https://www.openstreetmap.org/way/299982343"
+      },
+      {
+        "id": 299982345,
+        "name": "Tiefschl\u00fcechtsee",
+        "sourceUrl": "https://www.openstreetmap.org/way/299982345"
+      },
+      {
+        "id": 340191015,
+        "name": null,
+        "sourceUrl": "https://www.openstreetmap.org/way/340191015"
+      },
+      {
+        "id": 340191106,
+        "name": null,
+        "sourceUrl": "https://www.openstreetmap.org/way/340191106"
+      },
+      {
+        "id": 361404581,
+        "name": null,
+        "sourceUrl": "https://www.openstreetmap.org/way/361404581"
+      },
+      {
+        "id": 361404584,
+        "name": null,
+        "sourceUrl": "https://www.openstreetmap.org/way/361404584"
+      },
+      {
+        "id": 527059186,
+        "name": null,
+        "sourceUrl": "https://www.openstreetmap.org/way/527059186"
+      }
+    ],
+    "sha256": "5b49c69af3cd72a606cc13b1b8122b35ec72fc386d4a7b644206088873f29edc",
+    "method": "All-touched standing-water exclusion; lake bed and calving are not modelled."
+  },
+  "preprocessing": [
+    "Reproject 2m valley tiles to aligned 10m LV95 grid by area averaging.",
+    "Prefer paired source r2019 surface within its valid coverage; overwrite ice footprint with published bed.",
+    "Thickness is zero outside the original footprint; conservative 10m-to-model block averaging includes margin zeros.",
+    "Average bed on valid native samples. Require >50% source support per land cell; retain any partially supported cell containing real source ice. Exclude any standing-water contact.",
+    "Surface at runtime is bed plus evolving thickness; no generic polygon scaling or uniform extrusion."
+  ],
+  "limitations": [
+    "Valley edition2019 and source geometry2017 remain independent clocks.",
+    "Numerical grid is deliberately coarser than native reference data; original native meshes remain available in Body.",
+    "Bed inversion uncertainty, lateral drag, sliding, firn and calving are not resolved by the teaching flow model."
+  ],
+  "delivery": {
+    "url": "/aigeo/firn/dynamics/gries-grid.json.gz",
+    "sha256": "7732d52a888ad727142a9916254ffe14d4e27461a551a6c39ed33fd7817dcda5",
+    "bytes": 409210,
+    "cells": 19600,
+    "validCells": 18868,
+    "waterCells": 732
+  }
+}
