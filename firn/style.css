@@ -198,3 +198,19 @@ body{background:#112b3d}a,em,i,.source-inline,.photo-credit,.active-layer,.image
 
 .learning-panel .profile-stats{display:none}.learning-panel .profile-title{margin-bottom:14px}.learning-panel .lesson-title{font-size:27px;margin:2px 0 10px}.lesson-lead{font:14px/1.6 var(--sans);margin:8px 0 12px}.experiment-basis{margin:12px 0;padding:9px 0}.budget-year{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin:4px 0}.budget-year select{width:90px;padding:5px 24px 5px 8px;font-size:14px}.glacier-process b,.glacier-process span{font-size:14px}.lesson-controls .lesson-slider{font-size:14px;margin:12px 0}.lesson-controls .lesson-caption{margin:8px 0}.experiment-caveat{margin:4px 0;font-size:12px}.flow-option{font-size:14px}
 .flow-map-caption{max-width:350px;padding:12px;gap:5px}.flow-map-caption strong{font-size:24px}.flow-map-caption span{font-size:13px}
+
+/* WGMS identity stays visible alongside the app name. */
+.brand-word{font-size:31px;line-height:1;white-space:nowrap}
+.brand-wgms{font-weight:600}.brand-viewer{display:block;margin-top:3px;font:14px/1.2 var(--sans);letter-spacing:.3px}
+#opening h1 .opening-wgms{display:block;margin-top:18px;font:500 clamp(26px,3vw,42px)/1.2 var(--sans);color:#e4edf0;letter-spacing:0}
+.flow-map-fallback{background:#153247}
+
+/* Pulse the imagery date until its visible tiles, as well as metadata, settle. */
+@keyframes imagery-loading-pulse{0%,100%{opacity:1}50%{opacity:.42}}
+#imagery-chip.is-loading{border-color:#b8863e;background:#f3e8cd}
+#imagery-chip.is-loading .clock-select,#imagery-availability.is-loading,#imagery-track.is-loading .timeline-wrap{animation:imagery-loading-pulse 1.4s ease-in-out infinite}
+#imagery-clock{flex-wrap:wrap;row-gap:2px}
+#imagery-loading-status{flex-basis:100%;font:12px/1.3 var(--sans);text-align:left;color:#755326}
+@media(prefers-reduced-motion:reduce){#imagery-chip.is-loading .clock-select,#imagery-availability.is-loading,#imagery-track.is-loading .timeline-wrap{animation:none}}
+@media(max-width:1000px){.brand-word{font-size:25px}.brand-viewer{font-size:12px}.brand svg{display:none}}
+@media(max-width:760px){.brand-word{font-size:22px}.brand-viewer{font-size:11px}#opening h1 .opening-wgms{font-size:25px}}
