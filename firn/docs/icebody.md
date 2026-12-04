@@ -84,3 +84,7 @@ All six delivered bodies passed the independent encoded-file edge-closure, signe
 Original JSON chunks remain in the source checkout. Run `python scripts/pack_icebody.py` after mesh preparation. Published chunks use IEEE754 Float64 coordinates/attributes and UInt32 indices, lossless byte shuffling and gzip. NaN is reserved for restoring original nulls; source JSON contains no NaN values. The module worker reconstructs exactly the original arrays and transfers full-precision render buffers. Every decoded field is compared with the original JSON in the test suite; no vertex, triangle or precision is removed.
 
 `python scripts/verify_icebody.py` audits either the original or packed format. The manifest records both original-source and delivered hashes. The static build excludes superseded JSON copies from delivery. Reproduction order: fetch rasters → build meshes → pack arrays → verify geometry → build application.
+
+## Reveal beneath terrain
+
+Reveal glacier beneath terrain opens the dated source reconstruction, fades the terrain, imagery and map overlays to 20% of their original opacity, and keeps the reconstruction fully opaque. The Background transparency slider ranges from 50% to 100%; using it also activates the reconstruction. The camera targets the actual glacier centre and source elevation range. Restore map layers returns original opacities and ground navigation constraints. Source geometry and scientific values are unchanged. Loading failures also restore the previous appearance; loading can be cancelled.
