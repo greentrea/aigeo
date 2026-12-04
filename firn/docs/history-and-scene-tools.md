@@ -16,4 +16,4 @@ The Futures tab uses the same Play and Export controls. It animates the selected
 
 Verification for prediction export: 136 tests passed; three-frame GIF and VP8 video downloads decoded successfully. GIF frames retained the selected 500 ms delay. Browser playback advanced model years while holding SWISSIMAGE flight 2023 / mosaic 2025 fixed, and export restored the initial 2050 view. Native 3D rendering remains subject to the GPU-browser limitation above.
 
-Native analysis buttons share the scene's top-right UI stack with navigation. Native floating panels open beside the buttons with SDK sizing and styling; no custom width or drawer is applied. Navigation remains available on the 2D fallback.
+Native analysis buttons share the scene's top-right UI stack with navigation. SDK automatic responsive mode selects the native floating panel or sheet as appropriate; no custom analysis form or sizing is applied. Navigation remains available on the 2D fallback. See [responsive layout](responsive-layout.md) for screen-size behavior and verification.
