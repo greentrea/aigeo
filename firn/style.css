@@ -214,3 +214,27 @@ body{background:#112b3d}a,em,i,.source-inline,.photo-credit,.active-layer,.image
 @media(prefers-reduced-motion:reduce){#imagery-chip.is-loading .clock-select,#imagery-availability.is-loading,#imagery-track.is-loading .timeline-wrap{animation:none}}
 @media(max-width:1000px){.brand-word{font-size:25px}.brand-viewer{font-size:12px}.brand svg{display:none}}
 @media(max-width:760px){.brand-word{font-size:22px}.brand-viewer{font-size:11px}#opening h1 .opening-wgms{font-size:25px}}
+
+/* Fixed scroll gutters and measured layout updates prevent Firefox resize feedback. */
+.detail-panel{min-width:0;overflow:hidden;contain:layout style;flex-shrink:0;transition:none}
+#profile-content{min-height:0;overflow:hidden;display:flex;flex-direction:column;flex:1}
+#detail-content{min-height:0;overflow-y:scroll;overflow-x:hidden;scrollbar-gutter:stable;overscroll-behavior:contain;overflow-anchor:none;flex:1}
+.time-dock{scrollbar-gutter:stable;contain:layout style;overflow-anchor:none}
+#imagery-loading-status{min-height:16px}
+#imagery-loading-status[hidden]{display:block!important;visibility:hidden}
+.history-controls{display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px;padding:4px 0 7px;border-bottom:1px solid #b9c9c9;margin-bottom:7px}
+.history-controls button,.history-controls select{font:13px var(--sans);padding:6px 8px;border:1px solid #9bb2ba;background:#e6eee8;color:#244e63;min-height:31px}
+.history-controls #play{display:flex;gap:6px;align-items:center;width:auto;height:auto;border-radius:0;min-width:114px;background:#214f65;color:#fff}
+.history-controls #play svg{width:16px;height:16px}.history-controls label{font-size:13px;display:flex;align-items:center;gap:5px}
+#history-status{flex-basis:100%;min-height:17px;font:12px/1.4 var(--sans);color:#486571}
+#scene-tools-panel{position:absolute;right:370px;top:20px;width:min(330px,calc(100% - 32px));max-height:calc(100% - 45px);overflow:auto;scrollbar-gutter:stable;background:var(--paper);padding:15px;border:1px solid #91aab4;box-shadow:0 4px 18px #0b273540;z-index:11;contain:layout style}
+#scene-tool-buttons{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px}
+#scene-tool-buttons button,#scene-tools-clear{font:14px var(--sans);padding:9px;border:1px solid #a9bec4;background:#e4ece8;color:#254e64}
+#scene-tool-buttons button[aria-pressed=true]{background:#24566d;color:#fff}
+#scene-tools-status{font:13px/1.5 var(--sans);min-height:40px}#scene-tool-content{min-width:0;max-width:100%;overflow:hidden}
+#animation-export{width:min(590px,92vw);max-height:88dvh;overflow:auto;scrollbar-gutter:stable;border:1px solid #829ca7;background:var(--paper);color:var(--ink);padding:24px}
+#animation-export::backdrop{background:#0c243c99}#animation-export h2{font:500 33px var(--serif);margin:0 0 12px}
+#animation-export p{font:14px/1.6 var(--sans)}.export-options{display:grid;grid-template-columns:1fr 1fr;gap:14px}.export-options label{display:grid;gap:5px;font:14px var(--sans)}.export-options input,.export-options select{width:100%;font:15px var(--sans);padding:8px;border:1px solid #9eb7c1;background:#f3f5ef;color:var(--ink)}
+#export-status{min-height:48px}#export-progress{width:100%;accent-color:#31758b}.export-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px;align-items:center}.export-actions button,.export-actions a{font:14px var(--sans);padding:10px;border:1px solid #9db2ba;min-height:40px}.export-actions .primary-action{width:auto}.export-actions a{color:#175b75}
+@media(max-width:1100px) and (min-width:761px){#scene-tools-panel{right:330px}}
+@media(max-width:760px){#scene-tools-panel{left:12px;right:auto;top:80px;max-height:65dvh}.history-controls{gap:6px}.history-controls #play{min-width:103px}.history-controls button,.history-controls select{font-size:12px}.export-options{gap:10px}#animation-export{padding:17px}}
