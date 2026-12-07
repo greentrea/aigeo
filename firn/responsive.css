@@ -6,6 +6,11 @@ body{overscroll-behavior:none}
 .brand,.top-actions{flex-shrink:0}.top-actions #share{display:flex}.main-nav{min-width:0;overflow-x:auto;scrollbar-width:none;align-self:stretch;align-items:stretch}.main-nav::-webkit-scrollbar{display:none}.main-nav .nav{white-space:nowrap;flex-shrink:0;min-height:44px}
 .main-nav #nav-glacier,.main-nav #nav-globe,.main-nav #nav-future{display:block}
 #workspace{height:auto;min-height:0;flex:1;isolation:isolate;--sheet-layout:0;--catalogue-width:clamp(230px,19vw,300px);--profile-width:clamp(320px,26vw,390px);--map-left:calc(var(--catalogue-width) + 16px)}
+/* SDK slots have separate layout insets from the camera's view padding. */
+#scene{--arcgis-layout-overlay-space-right:var(--profile-width,0px);--arcgis-layout-overlay-space-left:var(--catalogue-width,0px);--arcgis-layout-overlay-space-bottom:calc(var(--time-clearance,0px) + var(--profile-clearance,0px));--arcgis-layout-overlay-space-top:0px}
+.opening #scene{--arcgis-layout-overlay-space-right:0px;--arcgis-layout-overlay-space-left:0px;--arcgis-layout-overlay-space-bottom:0px}
+.compact-scene-tools #scene>.map-tools{display:flex;flex-direction:row;gap:0}
+.context-tiles{isolation:isolate}#hiking-layer-state{grid-column:1/-1;font:13px/1.5 var(--sans);color:#426273}
 .explorer{width:var(--catalogue-width);min-height:0}.glacier-list{min-height:0;overscroll-behavior:contain}.explorer-heading{position:relative}
 #catalogue-close{display:none}#catalogue-scrim{position:absolute;inset:0;z-index:19;background:#102c3c77;cursor:default}
 .detail-panel{width:var(--profile-width);min-height:0;max-height:none;top:0;right:0;left:auto;bottom:var(--time-clearance,135px)}
@@ -66,6 +71,7 @@ dialog,#animation-export{max-width:calc(100vw - 24px);max-height:calc(100dvh - e
 
 /* Small screens retain every section and give controls useful touch targets. */
 @media(max-width:680px){
+ .compact-scene-tools .map-heading{display:none}
  .topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 44px;gap:0 10px;padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right));min-height:100px}
  .brand{grid-column:1;grid-row:1;min-height:54px;gap:8px}.brand-word{font-size:27px}.brand svg{display:block;width:26px}.brand-viewer{font-size:12px}
  .top-actions{grid-column:2;grid-row:1;gap:4px}.top-actions .icon-button{min-width:44px;min-height:44px}
