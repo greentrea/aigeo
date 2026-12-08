@@ -1,0 +1,12 @@
+{
+  "name": "firn-wgms-glacier-viewer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.0"
+  }
+}

@@ -1,0 +1,89 @@
+import {abortable, pause} from './history-playback';
+
+export interface ImagerySource {key:string;urlTemplate:string;title:string;year:number;copyright:string}
+export interface TileAddress {level:number;row:number;col:number}
+export const imageTileUrl=(template:string,tile:TileAddress)=>template.replace('{level}',String(tile.level)).replace('{row}',String(tile.row)).replace('{col}',String(tile.col));
+const SWISS_BOUNDS=[5.140242,45.398181,11.47757,48.230651];
+export function swissImageExtent(){const x=(lon:number)=>lon*20037508.342789244/180,y=(lat:number)=>Math.log(Math.tan(Math.PI/4+lat*Math.PI/360))*6378137;return{xmin:x(SWISS_BOUNDS[0]),ymin:y(SWISS_BOUNDS[1]),xmax:x(SWISS_BOUNDS[2]),ymax:y(SWISS_BOUNDS[3]),spatialReference:{wkid:3857}};}
+export function swissTileCovered(level:number,col:number,row:number){
+ const n=2**level,x=(lon:number)=>(lon+180)/360*n,y=(lat:number)=>(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*n;
+ return col+1>=x(SWISS_BOUNDS[0])&&col<=x(SWISS_BOUNDS[2])&&row+1>=y(SWISS_BOUNDS[3])&&row<=y(SWISS_BOUNDS[1]);
+}
+
+/** A bounded, decoded image cache shared by preloading and the scene's fetchTile. */
+export class ImageryTileCache {
+ private entries=new Map<string,Promise<HTMLImageElement>>();
+ constructor(readonly limit=256,private loader:(url:string)=>Promise<HTMLImageElement>=loadImage){}
+ get size(){return this.entries.size;}
+ has(url:string){return this.entries.has(url);}
+ clear(){this.entries.clear();}
+ async load(url:string,signal?:AbortSignal):Promise<HTMLImageElement>{
+  signal?.throwIfAborted();
+  let pending=this.entries.get(url);
+  if(pending){this.entries.delete(url);this.entries.set(url,pending);}
+  else{
+   pending=this.loader(url);this.entries.set(url,pending);
+   pending.catch(()=>{if(this.entries.get(url)===pending)this.entries.delete(url);});
+   while(this.entries.size>this.limit)this.entries.delete(this.entries.keys().next().value!);
+  }
+  return signal?abortable(pending,signal,20000):pending;
+ }
+}
+let emptyTile:Promise<HTMLImageElement>|null=null;
+function transparentTile(){return emptyTile??=new Promise<HTMLImageElement>(resolve=>{const canvas=document.createElement('canvas');canvas.width=canvas.height=256;const image=new Image();image.onload=()=>resolve(image);image.src=canvas.toDataURL('image/png');});}
+async function loadImage(url:string):Promise<HTMLImageElement>{
+ const swiss=url.match(/\/swissimage-product\/default\/\d+\/3857\/(\d+)\/(\d+)\/(\d+)\.jpeg/);
+ if(swiss){
+  if(!swissTileCovered(Number(swiss[1]),Number(swiss[2]),Number(swiss[3])))return transparentTile();
+  const response=await fetch(url,{signal:AbortSignal.timeout(15000)});
+  // Missing mosaic coverage is expected; retain contextual imagery under transparent tiles.
+  if(response.status===400||response.status===404||response.status===204)return transparentTile();
+  if(!response.ok)throw Error('Imagery service returned '+response.status+'.');
+  const objectUrl=URL.createObjectURL(await response.blob());
+  try{return await decodeImage(objectUrl);}finally{URL.revokeObjectURL(objectUrl);}
+ }
+ return decodeImage(url);
+}
+function decodeImage(url:string){return new Promise<HTMLImageElement>((resolve,reject)=>{
+ const image=new Image();image.crossOrigin='anonymous';
+ const timer=setTimeout(()=>{image.onload=image.onerror=null;image.src='';reject(Error('Imagery image loading timed out.'));},15000);
+ image.onload=()=>{clearTimeout(timer);image.onload=image.onerror=null;resolve(image);};
+ image.onerror=()=>{clearTimeout(timer);image.onload=image.onerror=null;reject(Error('An imagery image could not load.'));};image.src=url;
+});}
+
+/** Visible map window, including one surrounding tile; never request a whole globe. */
+export function imageryWindow(lon:number,lat:number,level:number,width:number,height:number,maxTiles=24):TileAddress[]{
+ const z=Math.max(0,Math.min(19,Math.floor(level))),n=2**z;
+ const x=(lon+180)/360*n,y=(1-Math.asinh(Math.tan(Math.max(-85,Math.min(85,lat))*Math.PI/180))/Math.PI)/2*n;
+ const result:TileAddress[]=[];
+ for(let row=Math.max(0,Math.floor(y-height/512)-1);row<=Math.min(n-1,Math.floor(y+height/512)+1);row++)
+  for(let col=Math.floor(x-width/512)-1;col<=Math.floor(x+width/512)+1;col++)result.push({level:z,row,col:((col%n)+n)%n});
+ return result.sort((a,b)=>Math.hypot(a.col-x,a.row-y)-Math.hypot(b.col-x,b.row-y)).slice(0,maxTiles);
+}
+export function preloadPlan(sources:ImagerySource[],tiles:TileAddress[],year:number,budget:number){
+ const unique=[...new Map(sources.map(source=>[source.key,source])).values()];
+ const next=unique.filter(s=>s.year>=year),earlier=unique.filter(s=>s.year<year);
+ // At the last date, playback restarts at the beginning.
+ const ordered=next.length<=1?[...earlier,...next]:[...next,...earlier];
+ return {sources:ordered.slice(0,Math.max(1,Math.floor(budget/Math.max(1,tiles.length)))),tiles};
+}
+export async function warmImagery(cache:ImageryTileCache,sources:ImagerySource[],tiles:TileAddress[],signal:AbortSignal,onProgress:(done:number,total:number)=>void=()=>{}){
+ let cursor=0,done=0;
+ const tasks=sources.flatMap(source=>tiles.map(tile=>imageTileUrl(source.urlTemplate,tile)));
+ onProgress(0,tasks.length);
+ await Promise.all(Array.from({length:Math.min(4,tasks.length)},async()=>{
+  while(cursor<tasks.length){signal.throwIfAborted();const url=tasks[cursor++];
+   try{await cache.load(url,signal);}catch(error:any){if(error.name==='AbortError')throw error;}
+   signal.throwIfAborted();onProgress(++done,tasks.length);
+   // Let navigation and playback use the main thread between dates.
+   await pause(0,signal);
+  }
+ }));
+}
+
+/** Fade only after the incoming image is ready; the old image stays opaque below. */
+export async function fadeImagery(setOpacity:(opacity:number)=>void,signal:AbortSignal,duration=320){
+ if(typeof matchMedia!=='undefined'&&matchMedia('(prefers-reduced-motion: reduce)').matches)duration=0;
+ const start=performance.now();
+ do{signal.throwIfAborted();const t=duration?Math.min(1,(performance.now()-start)/duration):1;setOpacity(t*t*(3-2*t));if(t===1)return;await pause(16,signal);}while(true);
+}
