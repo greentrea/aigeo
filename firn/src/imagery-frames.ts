@@ -15,25 +15,29 @@ export function swissTileCovered(level:number,col:number,row:number){
 export class ImageryTileCache {
  private entries=new Map<string,Promise<HTMLImageElement>>();
  private prepared=new Map<string,Promise<Blob>>();
+ private ready=new Set<string>();
  private objectUrls=new Map<string,string>();
  constructor(readonly limit=256,private loader:(url:string,blob?:Blob)=>Promise<HTMLImageElement>=loadImage,private blobLoader:(url:string)=>Promise<Blob>=loadImageBlob){}
  get size(){return this.entries.size;}
  has(url:string){return this.entries.has(url);}
- clear(){this.entries.clear();this.prepared.clear();for(const source of this.objectUrls.values())URL.revokeObjectURL(source);this.objectUrls.clear();}
+ clear(){this.entries.clear();this.prepared.clear();this.ready.clear();for(const source of this.objectUrls.values())URL.revokeObjectURL(source);this.objectUrls.clear();}
+ isPrepared(url:string){return this.ready.has(url);}
  preparedBlob(url:string){return this.prepared.get(url);}
- preparedUrl(url:string){const pending=this.prepared.get(url);return pending?.then(blob=>{if(this.prepared.get(url)!==pending)return url;let source=this.objectUrls.get(url);if(!source){source=URL.createObjectURL(blob);this.objectUrls.set(url,source);}return source;});}
- retain(urls:string[]){const wanted=new Set(urls);for(const url of this.prepared.keys())if(!wanted.has(url)){this.prepared.delete(url);const source=this.objectUrls.get(url);if(source)URL.revokeObjectURL(source);this.objectUrls.delete(url);}}
+ sourceUrl(url:string){const pending=this.blob(url);return pending.then(blob=>{if(this.prepared.get(url)!==pending)return url;let source=this.objectUrls.get(url);if(!source){source=URL.createObjectURL(blob);this.objectUrls.set(url,source);}return source;});}
+ private blob(url:string){
+  let pending=this.prepared.get(url);
+  if(!pending){pending=this.blobLoader(url);this.prepared.set(url,pending);const entry=pending;pending.then(()=>{if(this.prepared.get(url)===entry)this.ready.add(url);},()=>{if(this.prepared.get(url)===entry)this.prepared.delete(url);});}
+  return pending;
+ }
  async prepare(url:string,signal:AbortSignal){
-  signal.throwIfAborted();let pending=this.prepared.get(url);
-  if(!pending){pending=this.blobLoader(url);this.prepared.set(url,pending);const entry=pending;pending.catch(()=>{if(this.prepared.get(url)===entry)this.prepared.delete(url);});}
-  return abortable(pending,signal,20000);
+  signal.throwIfAborted();return abortable(this.blob(url),signal,20000);
  }
  async load(url:string,signal?:AbortSignal):Promise<HTMLImageElement>{
   signal?.throwIfAborted();
   let pending=this.entries.get(url);
   if(pending){this.entries.delete(url);this.entries.set(url,pending);}
   else{
-   const blob=this.prepared.get(url);pending=blob?blob.then(value=>this.loader(url,value)):this.loader(url);this.entries.set(url,pending);
+   const blob=this.prepared.get(url)??(this.loader===loadImage?this.blob(url):null);pending=blob?blob.then(value=>this.loader(url,value)):this.loader(url);this.entries.set(url,pending);
    pending.catch(()=>{if(this.entries.get(url)===pending)this.entries.delete(url);});
    while(this.entries.size>this.limit)this.entries.delete(this.entries.keys().next().value!);
   }
@@ -83,16 +87,16 @@ export function preloadPlan(sources:ImagerySource[],tiles:TileAddress[],year:num
  return {sources:ordered,tiles};
 }
 export async function warmImagery(cache:ImageryTileCache,sources:ImagerySource[],tiles:TileAddress[],signal:AbortSignal,onProgress:(done:number,total:number,failed:number)=>void=()=>{}){
- let cursor=0,done=0,failed=0;
+ let cursor=0,failed=0;
  const tasks=[...new Set(sources.flatMap(source=>tiles.map(tile=>{const level=Math.min(tile.level,source.maxLevel??23),factor=2**(tile.level-level);return imageTileUrl(source.urlTemplate,{level,row:Math.floor(tile.row/factor),col:Math.floor(tile.col/factor)});})))];
- cache.retain(tasks);
- onProgress(0,tasks.length,0);
-  await Promise.all(Array.from({length:Math.min(6,tasks.length)},async()=>{
-  while(cursor<tasks.length){signal.throwIfAborted();const url=tasks[cursor++];
+ const missing=tasks.filter(url=>!cache.isPrepared(url));let done=tasks.length-missing.length;
+ onProgress(done,tasks.length,0);
+  await Promise.all(Array.from({length:Math.min(8,missing.length)},async()=>{
+  while(cursor<missing.length){signal.throwIfAborted();const url=missing[cursor++];
    try{await cache.prepare(url,signal);}catch(error:any){if(error.name==='AbortError')throw error;failed++;}
    signal.throwIfAborted();onProgress(++done,tasks.length,failed);
    // Let navigation and playback use the main thread between dates.
-   await pause(0,signal);
+   if(done%32===0)await pause(0,signal);
   }
  }));
  return{completed:done-failed,failed,total:tasks.length};

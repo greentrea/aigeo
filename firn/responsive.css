@@ -158,3 +158,7 @@ dialog,#animation-export{max-width:calc(100vw - 24px);max-height:calc(100dvh - e
 #history-status,#history-status:empty{display:block;min-height:16px;height:16px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #imagery-preload-status,#imagery-preload-status[hidden]{display:block!important;min-height:16px;height:16px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #imagery-preload-status[hidden]{visibility:hidden}
+
+/* A map overlay reports the whole preparation without changing scene padding. */
+.atlas-loading{position:absolute;z-index:12;top:12px;left:50%;transform:translateX(-50%);width:min(350px,calc(100% - 24px));padding:10px 12px;border:1px solid #9db2b8;background:#f2f1e8f5;color:#183845;box-shadow:0 2px 12px #10293622;font:12px/1.45 var(--sans);pointer-events:none}
+.atlas-loading[hidden]{display:none}.atlas-loading>div{display:flex;justify-content:space-between;gap:10px}.atlas-loading strong{font-weight:600}.atlas-loading progress{display:block;width:100%;height:8px;margin:8px 0;accent-color:#286879}.atlas-loading>span,.atlas-loading small{display:block}.atlas-loading small{margin-top:3px;color:#526c76}

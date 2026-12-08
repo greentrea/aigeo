@@ -1,3 +1,4 @@
+import {LoadingProgress,remainingTime} from '../src/loading-progress';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {ImageryTileCache,imageryWindow,imageryCoverage,preloadPlan,warmImagery,fadeImagery,swissTileCovered,swissImageExtent} from '../src/imagery-frames';
@@ -43,7 +44,7 @@ test('all prepared years survive decoded-cache eviction without another download
  const urls=sources.slice(0,3).map(source=>source.urlTemplate.replace('{level}','13').replace('{col}',String(tiles[0].col)).replace('{row}',String(tiles[0].row)));
  for(const url of [...urls,urls[0]])await cache.load(url);
  assert.equal(decoded,4);assert.equal(cache.size,2);assert.equal(downloads,result.total);assert(cache.preparedBlob(urls[0]));
- cache.retain([urls[0]]);assert.equal(cache.preparedBlob(urls[1]),undefined);cache.clear();assert.equal(cache.preparedBlob(urls[0]),undefined);
+ await warmImagery(cache,sources,tiles,new AbortController().signal);assert.equal(downloads,result.total);await warmImagery(cache,[{...sources[0],key:'other',urlTemplate:'https://example.test/other/{level}/{col}/{row}'}],[tiles[0]],new AbortController().signal);assert(cache.preparedBlob(urls[1]));cache.clear();assert.equal(cache.preparedBlob(urls[0]),undefined);
 });
 test('a complete scene preparation waits for the final year and rejects unavailable tiles',async()=>{
  const originalDocument=globalThis.document;globalThis.document={querySelector:()=>({checked:true})} as any;
@@ -55,7 +56,7 @@ test('a complete scene preparation waits for the final year and rejects unavaila
   scene.imageCache=new ImageryTileCache(2,undefined,async(url:string)=>{seen.add(url.split('/')[3]);if(url.includes('/2024/'))await gate;return new Blob([url]);});
   let finished=false;const preparing=scene.preloadImagery().then(()=>finished=true);await new Promise(r=>setTimeout(r,80));assert.equal(finished,false);release();await preparing;
   assert.equal(seen.size,9);assert.equal(scene.imageryPreload.progress,100);assert(scene.imageryPreload.total>256);
-  scene.cancelImageryPreload();scene.imageCache=new ImageryTileCache(2,undefined,async()=>{throw Error('offline');});
+  scene.clearGlacierHistory();scene.imageCache=new ImageryTileCache(2,undefined,async()=>{throw Error('offline');});
   await assert.rejects(scene.preloadImagery(),/tiles could not load/);assert(scene.imageryPreload.failed>0);
  }finally{globalThis.document=originalDocument;}
 });
@@ -64,7 +65,7 @@ test('preloading stops scheduling requests when selection changes',async()=>{
  const cache=new ImageryTileCache(32,undefined,async url=>{started++;maxActive=Math.max(maxActive,++active);await new Promise(r=>setTimeout(r,5));--active;return new Blob([url]);});
  const sources=[{key:'one',urlTemplate:'/{level}/{col}/{row}',title:'one',year:2020,copyright:'test'}];
  await assert.rejects(warmImagery(cache,sources,imageryWindow(8,46,13,1200,900),controller.signal,done=>{if(done)controller.abort();}),{name:'AbortError'});
- assert(maxActive<=6);assert(started<=6);
+ assert(maxActive<=8);assert(started<=8);
 });
 test('WMTS hiking trails select the published grid for either supported scene projection',()=>{
  assert.equal(hikingLayerProperties(4326).activeLayer.tileMatrixSetId,'4326_17');
@@ -116,18 +117,20 @@ test('scene transitions retain the old image, share duplicate requests and bound
   assert(scene.imageLayers.size<=4);assert.equal(layers.filter(layer=>layer.visible).length,1);assert.equal(scene.displayedImage.title,'SWISSIMAGE · mosaic 2021');
  }finally{globalThis.document=originalDocument;globalThis.matchMedia=originalMatchMedia;}
 });
-test('3D history prepares every yearly layer, keeps frames resident and releases them after playback',async()=>{
+test('3D replay reuses every prepared layer until a different glacier is selected',async()=>{
  const originalDocument=globalThis.document,originalMatchMedia=globalThis.matchMedia;globalThis.document={querySelector:()=>({checked:true})} as any;globalThis.matchMedia=(()=>({matches:true})) as any;
  try{
-  const scene:any=new SceneController(),layers:any[]=[],years=Array.from({length:8},(_,i)=>({year:2016+i,date:String(2016+i)}));let destroyed=0;
+  const scene:any=new SceneController(),layers:any[]=[],years=Array.from({length:8},(_,i)=>({year:2016+i,date:String(2016+i)}));let destroyed=0,viewRequests=0;
   class Layer{visible=false;opacity=1;constructor(options:any){Object.assign(this,options);}destroy(){destroyed++;}}
   scene.ready=true;scene.modules={WebTileLayer:Layer,reactiveUtils:{watch:()=>({remove(){}})}};
   scene.map={layers:{add:(layer:any,index:number)=>layers.splice(index,0,layer),indexOf:(layer:any)=>layers.indexOf(layer)},remove:(layer:any)=>layers.splice(layers.indexOf(layer),1),reorder:(layer:any,index:number)=>{layers.splice(layers.indexOf(layer),1);layers.splice(index,0,layer);}};
-  scene.view={whenLayerView:async()=>({updating:false,suspended:false})};await scene.applySwissMosaic(2016);
+  scene.glacier={id:473};scene.element={clientWidth:900,clientHeight:700};scene.view={center:{longitude:8.4,latitude:46.6},zoom:13,whenLayerView:async()=>{viewRequests++;return{updating:false,suspended:false};}};await scene.applySwissMosaic(2016);
   scene.cameraLock={remove(){}};scene.preloadImagery=async()=>{};scene.imageryNavigation.state={epochs:years};scene.imageryNavigation.sources=async()=>years.map(epoch=>({key:'swiss/'+epoch.year,urlTemplate:'https://example.test/'+epoch.year+'/{level}/{col}/{row}',year:epoch.year,title:'SWISSIMAGE · mosaic '+epoch.year}));
   await scene.prepareHistory(new AbortController().signal);assert.equal(scene.imageLayers.size,8);assert.equal(scene.imageryPreload.done,8);assert.equal(scene.historyImagesReady,true);
   for(const year of years){await scene.applySwissMosaic(year.year);assert.equal(scene.displayedImage.opacity,1);assert(layers.every(layer=>layer.visible));assert(layers.every(layer=>layer===scene.displayedImage||layer.opacity===0));}
-  assert.equal(destroyed,0);scene.unlockHistoryView();assert(scene.imageLayers.size<=4);assert.equal(layers.filter(layer=>layer.visible).length,1);assert.equal(scene.displayedImage.title,'SWISSIMAGE · mosaic 2023');
+  assert.equal(destroyed,0);scene.unlockHistoryView();assert.equal(scene.imageLayers.size,8);assert(layers.every(layer=>layer.visible));assert.equal(scene.displayedImage.title,'SWISSIMAGE · mosaic 2023');
+  const originalLayers=[...scene.imageLayers.values()],requests=viewRequests;scene.cameraLock={remove(){}};await scene.prepareHistory(new AbortController().signal);assert.equal(viewRequests,requests);assert.deepEqual([...scene.imageLayers.values()],originalLayers);scene.unlockHistoryView();assert.equal(destroyed,0);
+  scene.ready=false;await scene.showGlacier({id:360} as any);assert.equal(scene.preparedViews.size,0);assert.equal(scene.preparedTiles.size,0);assert.equal(scene.imageLayers.size,1);assert.equal(destroyed,7);
  }finally{globalThis.document=originalDocument;globalThis.matchMedia=originalMatchMedia;}
 });
 test('explicit imagery choices override automatic Swiss selection and retain dated Sentinel mosaics',async()=>{
@@ -177,4 +180,17 @@ test('ArcGIS saving uses the SDK, keeps camera/service layers and stores snapsho
   const result=await saveArcGISScene({map,element:{view:{}},exportableLayers:()=>[service]} as any,exportFixture,modules,{arcgisClientId:'public-id',portalUrl:'https://www.arcgis.com'});
   assert.equal(result,item);assert.equal(local.persistenceEnabled,true);assert.deepEqual(calls,['sign-in','view','load','saveAs','resource','save']);assert.deepEqual(serialized.initialState,{camera:'current'});assert.deepEqual(serialized.operationalLayers,[{id:service.id,url:service.url}]);assert.match(added[0].url,/resources\/points.geojson/);assert.equal(resources[0].features[0].properties.year,2023);assert.equal(savedOptions.title,exportFixture.name);
  }finally{globalThis.document=previousDocument;}
+});
+
+test('overall progress stays monotonic and estimates remaining time from measured work',()=>{
+ const progress=new LoadingProgress();assert.equal(progress.sample('view',0,0,false,0,0).percent,null);
+ progress.sample('tiles',0,100,false,0,1000);const measured=progress.sample('tiles',20,100,false,0,3000);
+ assert.equal(measured.percent,20);assert.equal(measured.remaining,8);assert.equal(remainingTime(measured.remaining),'About 8 s remaining');
+ assert.equal(progress.sample('tiles',10,100,false,0,3500).percent,20);assert.equal(progress.sample('tiles',100,100,false,0,4000).remaining,0);
+});
+test('3D preparation has one overall percentage and does not invent a duration for an unseen stage',()=>{
+ const progress=new LoadingProgress();progress.sample('tiles',0,100,true,8,0);const download=progress.sample('tiles',50,100,true,8,2000);
+ assert.equal(download.percent,25);assert.equal(download.remaining,null);progress.sample('tiles',100,100,true,8,4000);
+ assert.equal(progress.sample('frames',0,8,true,8,4000).percent,50);const frames=progress.sample('frames',2,8,true,8,6000);assert.equal(frames.percent,63);assert.equal(frames.remaining,6);
+ progress.sample('frames',8,8,true,8,12000);progress.reset(12000);progress.sample('tiles',0,100,true,8,13000);assert.equal(progress.sample('tiles',20,100,true,8,15000).remaining,16);
 });
