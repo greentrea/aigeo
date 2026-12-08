@@ -11,39 +11,48 @@ export function swissTileCovered(level:number,col:number,row:number){
  return col+1>=x(SWISS_BOUNDS[0])&&col<=x(SWISS_BOUNDS[2])&&row+1>=y(SWISS_BOUNDS[3])&&row<=y(SWISS_BOUNDS[1]);
 }
 
-/** A bounded, decoded image cache shared by preloading and the scene's fetchTile. */
+/** Keep the complete prepared AOI compressed; bound only decoded images/GPU memory. */
 export class ImageryTileCache {
  private entries=new Map<string,Promise<HTMLImageElement>>();
- constructor(readonly limit=256,private loader:(url:string)=>Promise<HTMLImageElement>=loadImage){}
+ private prepared=new Map<string,Promise<Blob>>();
+ private objectUrls=new Map<string,string>();
+ constructor(readonly limit=256,private loader:(url:string,blob?:Blob)=>Promise<HTMLImageElement>=loadImage,private blobLoader:(url:string)=>Promise<Blob>=loadImageBlob){}
  get size(){return this.entries.size;}
  has(url:string){return this.entries.has(url);}
- clear(){this.entries.clear();}
+ clear(){this.entries.clear();this.prepared.clear();for(const source of this.objectUrls.values())URL.revokeObjectURL(source);this.objectUrls.clear();}
+ preparedBlob(url:string){return this.prepared.get(url);}
+ preparedUrl(url:string){const pending=this.prepared.get(url);return pending?.then(blob=>{if(this.prepared.get(url)!==pending)return url;let source=this.objectUrls.get(url);if(!source){source=URL.createObjectURL(blob);this.objectUrls.set(url,source);}return source;});}
+ retain(urls:string[]){const wanted=new Set(urls);for(const url of this.prepared.keys())if(!wanted.has(url)){this.prepared.delete(url);const source=this.objectUrls.get(url);if(source)URL.revokeObjectURL(source);this.objectUrls.delete(url);}}
+ async prepare(url:string,signal:AbortSignal){
+  signal.throwIfAborted();let pending=this.prepared.get(url);
+  if(!pending){pending=this.blobLoader(url);this.prepared.set(url,pending);const entry=pending;pending.catch(()=>{if(this.prepared.get(url)===entry)this.prepared.delete(url);});}
+  return abortable(pending,signal,20000);
+ }
  async load(url:string,signal?:AbortSignal):Promise<HTMLImageElement>{
   signal?.throwIfAborted();
   let pending=this.entries.get(url);
   if(pending){this.entries.delete(url);this.entries.set(url,pending);}
   else{
-   pending=this.loader(url);this.entries.set(url,pending);
+   const blob=this.prepared.get(url);pending=blob?blob.then(value=>this.loader(url,value)):this.loader(url);this.entries.set(url,pending);
    pending.catch(()=>{if(this.entries.get(url)===pending)this.entries.delete(url);});
    while(this.entries.size>this.limit)this.entries.delete(this.entries.keys().next().value!);
   }
   return signal?abortable(pending,signal,20000):pending;
  }
 }
-let emptyTile:Promise<HTMLImageElement>|null=null;
-function transparentTile(){return emptyTile??=new Promise<HTMLImageElement>(resolve=>{const canvas=document.createElement('canvas');canvas.width=canvas.height=256;const image=new Image();image.onload=()=>resolve(image);image.src=canvas.toDataURL('image/png');});}
-async function loadImage(url:string):Promise<HTMLImageElement>{
- const swiss=url.match(/\/swissimage-product\/default\/\d+\/3857\/(\d+)\/(\d+)\/(\d+)\.jpeg/);
- if(swiss){
-  if(!swissTileCovered(Number(swiss[1]),Number(swiss[2]),Number(swiss[3])))return transparentTile();
-  const response=await fetch(url,{signal:AbortSignal.timeout(15000)});
+let emptyTile:Promise<Blob>|null=null;
+function transparentTile(){return emptyTile??=new Promise<Blob>(resolve=>{const canvas=document.createElement('canvas');canvas.width=canvas.height=256;canvas.toBlob(blob=>resolve(blob!),'image/png');});}
+async function loadImageBlob(url:string):Promise<Blob>{
+ const swiss=url.match(/\/(?:ch\.swisstopo\.)?swissimage-product\/default\/\d+\/3857\/(\d+)\/(\d+)\/(\d+)\.jpeg/);
+ if(swiss&&!swissTileCovered(Number(swiss[1]),Number(swiss[2]),Number(swiss[3])))return transparentTile();
+ const response=await fetch(url,{signal:AbortSignal.timeout(15000)});
   // Missing mosaic coverage is expected; retain contextual imagery under transparent tiles.
-  if(response.status===400||response.status===404||response.status===204)return transparentTile();
-  if(!response.ok)throw Error('Imagery service returned '+response.status+'.');
-  const objectUrl=URL.createObjectURL(await response.blob());
-  try{return await decodeImage(objectUrl);}finally{URL.revokeObjectURL(objectUrl);}
- }
- return decodeImage(url);
+ if(swiss&&(response.status===400||response.status===404||response.status===204))return transparentTile();
+ if(!response.ok)throw Error('Imagery service returned '+response.status+'.');return response.blob();
+}
+async function loadImage(url:string,blob?:Blob):Promise<HTMLImageElement>{
+ const objectUrl=URL.createObjectURL(blob??await loadImageBlob(url));
+ try{return await decodeImage(objectUrl);}finally{URL.revokeObjectURL(objectUrl);}
 }
 function decodeImage(url:string){return new Promise<HTMLImageElement>((resolve,reject)=>{
  const image=new Image();image.crossOrigin='anonymous';
@@ -53,28 +62,34 @@ function decodeImage(url:string){return new Promise<HTMLImageElement>((resolve,r
 });}
 
 /** Visible map window, including one surrounding tile; never request a whole globe. */
-export function imageryWindow(lon:number,lat:number,level:number,width:number,height:number,maxTiles=24):TileAddress[]{
+export function imageryWindow(lon:number,lat:number,level:number,width:number,height:number):TileAddress[]{
  const z=Math.max(0,Math.min(19,Math.floor(level))),n=2**z;
  const x=(lon+180)/360*n,y=(1-Math.asinh(Math.tan(Math.max(-85,Math.min(85,lat))*Math.PI/180))/Math.PI)/2*n;
  const result:TileAddress[]=[];
  for(let row=Math.max(0,Math.floor(y-height/512)-1);row<=Math.min(n-1,Math.floor(y+height/512)+1);row++)
   for(let col=Math.floor(x-width/512)-1;col<=Math.floor(x+width/512)+1;col++)result.push({level:z,row,col:((col%n)+n)%n});
- return result.sort((a,b)=>Math.hypot(a.col-x,a.row-y)-Math.hypot(b.col-x,b.row-y)).slice(0,maxTiles);
+ return result.sort((a,b)=>Math.hypot(a.col-x,a.row-y)-Math.hypot(b.col-x,b.row-y));
 }
-export function preloadPlan(sources:ImagerySource[],tiles:TileAddress[],year:number,budget:number){
+/** Include every visible detail tile and its ancestors used by the 3D renderer. */
+export function imageryCoverage(tiles:TileAddress[],parents=false){
+ const result=new Map<string,TileAddress>();for(const tile of tiles){let current=tile;while(true){result.set([current.level,current.row,current.col].join('/'),current);if(!parents||!current.level)break;current={level:current.level-1,row:Math.floor(current.row/2),col:Math.floor(current.col/2)};}}
+ return[...result.values()];
+}
+export function preloadPlan(sources:ImagerySource[],tiles:TileAddress[],year:number){
  const unique=[...new Map(sources.map(source=>[source.key,source])).values()];
  const next=unique.filter(s=>s.year>=year),earlier=unique.filter(s=>s.year<year);
  // At the last date, playback restarts at the beginning.
  const ordered=next.length<=1?[...earlier,...next]:[...next,...earlier];
- return {sources:ordered.slice(0,Math.max(1,Math.floor(budget/Math.max(1,tiles.length)))),tiles};
+ return {sources:ordered,tiles};
 }
 export async function warmImagery(cache:ImageryTileCache,sources:ImagerySource[],tiles:TileAddress[],signal:AbortSignal,onProgress:(done:number,total:number,failed:number)=>void=()=>{}){
  let cursor=0,done=0,failed=0;
  const tasks=[...new Set(sources.flatMap(source=>tiles.map(tile=>{const level=Math.min(tile.level,source.maxLevel??23),factor=2**(tile.level-level);return imageTileUrl(source.urlTemplate,{level,row:Math.floor(tile.row/factor),col:Math.floor(tile.col/factor)});})))];
+ cache.retain(tasks);
  onProgress(0,tasks.length,0);
- await Promise.all(Array.from({length:Math.min(4,tasks.length)},async()=>{
+  await Promise.all(Array.from({length:Math.min(6,tasks.length)},async()=>{
   while(cursor<tasks.length){signal.throwIfAborted();const url=tasks[cursor++];
-   try{await cache.load(url,signal);}catch(error:any){if(error.name==='AbortError')throw error;failed++;}
+   try{await cache.prepare(url,signal);}catch(error:any){if(error.name==='AbortError')throw error;failed++;}
    signal.throwIfAborted();onProgress(++done,tasks.length,failed);
    // Let navigation and playback use the main thread between dates.
    await pause(0,signal);

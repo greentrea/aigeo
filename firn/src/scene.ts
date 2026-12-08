@@ -7,7 +7,7 @@ import {SwissTimeMatcher,SwissImageMatch} from './swiss-time';
 import {terrainFunction,TERRAIN_URL,TerrainMode} from './terrain-raster';
 import {OutlineEpoch,outlineEpochs,outlineForYear} from './outline-time';
 import {waitForFrame,abortable,yearlyImagery} from './history-playback';
-import {ImageryTileCache,ImagerySource,TileAddress,imageTileUrl,imageryWindow,preloadPlan,warmImagery,fadeImagery,swissImageExtent,webMercatorTiles} from './imagery-frames';
+import {ImageryTileCache,ImagerySource,TileAddress,imageTileUrl,imageryWindow,imageryCoverage,preloadPlan,warmImagery,fadeImagery,swissImageExtent,webMercatorTiles} from './imagery-frames';
 import {SENTINEL_INFO} from './sentinel';
 import type {ImageryEpoch} from './imagery-navigation';
 import { Glacier, GlacierData, fetchData, nearestByYear, yearOf, esc, FOG_DOI, FOG_VERSION } from './data';
@@ -56,7 +56,22 @@ export class SceneController {
     private pendingImage:any=null;private pendingImagePromise:Promise<void>|null=null;
     private imageFootprints=new Map<any,Map<string,TileAddress>>();
     private preloadController:AbortController|null=null;private preloadKey='';private preloadPromise:Promise<void>|null=null;
-    imageryPreload={loading:false,done:0,total:0,progress:0,failed:0};sentinelLayer:any=null;
+    imageryPreload={loading:false,done:0,total:0,progress:0,failed:0,phase:'tiles'};sentinelLayer:any=null;
+    private historyImagesReady=false;
+    private cameraLock:{remove:()=>void}|null=null;
+    get historyLocked(){return !!this.cameraLock;}
+    lockHistoryView(){
+        this.unlockHistoryView();if(this.fallback)this.fallback.playback=true;
+        if(!this.ready){this.cameraLock={remove:()=>{}};return;}
+        const camera=this.view.camera.clone(),values=(c:any)=>[c.position.x,c.position.y,c.position.z,c.heading,c.tilt,c.fov],fixed=values(camera),geographic=camera.position.spatialReference?.wkid===4326;
+        this.cameraLock=this.modules.reactiveUtils.watch(()=>values(this.view.camera),(value:number[])=>{if(value.some((n,i)=>Math.abs(n-fixed[i])>(i<2&&geographic?1e-9:i<3?1e-3:1e-6)))this.view.camera=camera.clone();});
+    }
+    unlockHistoryView(){
+        if(!this.cameraLock)return;
+        if(this.historyImagesReady&&this.imageTransitioning&&this.pendingImage)this.displayedImage=this.pendingImage;
+        this.cameraLock.remove();this.cameraLock=null;this.imageTransition?.abort();this.imageTransition=null;this.imageTransitioning=false;this.historyImagesReady=false;
+        if(this.fallback)this.fallback.playback=false;for(const layer of this.imageLayers.values()){layer.visible=layer===this.displayedImage;layer.opacity=1;}this.trimImageLayers();
+    }
     private selectedYear = 2025;
     private stakeSource:GlacierData|null=null;private stakeYear:number|null=null;
     private drawnOutline:OutlineEpoch|null=null;private drawnOutlineLayer:any=null;private drawnOutlineFallback:ContextMap|null=null;
@@ -68,6 +83,7 @@ export class SceneController {
     private imageryViews=new Map<any,{pending:boolean;view?:any;handle?:any}>();
     get imageryTilesLoading(){
         if(!this.ready)return this.fallback?.tilesLoading??false;
+        if(this.historyImagesReady&&this.historyLocked)return false;
         if(this.imageTransitioning)return true;
         return [this.imagery,this.swiss,this.waybackLayer,this.sentinelLayer].some(layer=>{
             if(!layer||layer.visible===false)return false;
@@ -176,7 +192,8 @@ export class SceneController {
     async showGlacier(g: Glacier, d?: GlacierData, fly = true) {
         const ticket = ++this.selectionTicket;
         ++this.hitTicket;
-        const changed = this.glacier?.id !== g.id;
+        const changed = this.glacier?.id !== g.id||this.mode!=='glacier';
+        if(changed)for(const footprint of this.imageFootprints.values())footprint.clear();
         if(changed){this.cancelImageryPreload();this.imageTransition?.abort();++this.swissTicket;this.swissMatch=null;++this.requestId;this.outlineData=null;this.outlineDate=null;this.outlineEpochs=[];this.outlinePick=null;this.outlineLoading=false;this.outlineError=null;this.outlineTruncated=false;this.outline?.removeAll();this.announce();}
         this.glacier = g;
         this.mode = 'glacier';
@@ -258,10 +275,12 @@ export class SceneController {
     }
     async waitUntilRendered(signal:AbortSignal){
         if(!this.ready){if(!this.fallback)throw Error('No map is available to capture.');await this.fallback.waitUntilRendered(signal);return;}
+        // The preview already loaded its imagery; opacity/graphics redraws must not stall its clock.
+        if(this.historyImagesReady&&this.historyLocked){signal.throwIfAborted();return;}
         await abortable(this.element.viewOnReady(),signal);signal.throwIfAborted();
         const layers=(this.map.allLayers?.toArray?.()??[this.imagery,this.swiss,this.waybackLayer,this.points,this.outline,this.stakes,this.iceLayer,this.predictionLayer]).filter((l:any)=>l&&l.visible!==false&&l.type!=='elevation');
         const views=await abortable(Promise.all(layers.map(async(layer:any)=>{if(layer.loadStatus==='failed')throw Error('Layer unavailable: '+layer.title);return this.view.whenLayerView(layer);})),signal);
-        await waitForFrame(()=>!this.imageryNavigation.loading&&!this.swissMatchLoading&&!this.outlineLoading&&!this.iceBodyLoading&&!this.view.updating&&this.view.stationary!==false&&!this.view.suspended&&views.every((v:any)=>v.suspended||!v.updating),signal);
+        await waitForFrame(()=>!this.imageryNavigation.loading&&!this.swissMatchLoading&&!this.outlineLoading&&!this.iceBodyLoading&&!this.view.updating&&this.view.stationary!==false&&!this.view.suspended&&views.every((v:any)=>v.suspended||!v.updating),signal,45000,this.historyLocked?16:80);
         if(this.imageryNavigation.error)throw Error('Imagery unavailable: '+this.imageryNavigation.error);
         for(const layer of layers)if(layer.loadStatus==='failed')throw Error('Layer unavailable: '+layer.title);
     }
@@ -325,16 +344,18 @@ export class SceneController {
             layer=new this.modules.WebTileLayer({urlTemplate:source.urlTemplate,title:source.title,copyright:source.copyright,visible:false,...(source.maxLevel!==undefined?{tileInfo:webMercatorTiles(source.maxLevel)}:{}),...(source.key.startsWith('swiss/')?{fullExtent:swissImageExtent()}:{} )});
             layer.fetchTile=(level:number,row:number,col:number,options?:{signal?:AbortSignal})=>{
                 const tile={level,row,col},key=[level,row,col].join('/');footprint.delete(key);footprint.set(key,tile);
-                if(footprint.size>64)footprint.delete(footprint.keys().next().value!);
                 return cache.load(imageTileUrl(source.urlTemplate,tile),options?.signal);
             };
             this.imageLayers.set(source.key,layer);this.imageFootprints.set(layer,footprint);this.map.layers.add(layer,0);this.trackImagery(layer);
         }
         // Keep only a few GPU layers; decoded tiles for other dates stay in the bounded cache.
         this.imageLayers.delete(source.key);this.imageLayers.set(source.key,layer);
-        for(const [key,old] of this.imageLayers){if(this.imageLayers.size<=4)break;if(old===this.displayedImage||old===layer)continue;
+        this.trimImageLayers(layer);return layer;
+    }
+    private trimImageLayers(keep?:any){
+        if(this.historyLocked)return;
+        for(const [key,old] of this.imageLayers){if(this.imageLayers.size<=4)break;if(old===this.displayedImage||old===keep)continue;
             this.imageryViews.get(old)?.handle?.remove();this.imageryViews.delete(old);this.imageFootprints.delete(old);this.imageLayers.delete(key);this.map.remove(old);old.destroy();}
-        return layer;
     }
     private showImage(layer:any):Promise<void>{
         if(this.pendingImage===layer&&this.pendingImagePromise&&!this.imageTransition?.signal.aborted)return this.pendingImagePromise;
@@ -346,24 +367,53 @@ export class SceneController {
         this.imageTransition?.abort();
         const controller=new AbortController();this.imageTransition=controller;
         const visible=(document.querySelector('#layer-imagery') as HTMLInputElement)?.checked!==false;
-        for(const other of this.imageLayers.values())if(other!==this.displayedImage&&other!==layer)other.visible=false;
+        for(const other of this.imageLayers.values())if(other!==this.displayedImage&&other!==layer)other.visible=this.historyImagesReady;
         if(!visible){for(const other of this.imageLayers.values())other.visible=false;this.imageTransitioning=false;return;}
-        if(this.displayedImage===layer){layer.visible=true;layer.opacity=1;this.imageTransitioning=false;return;}
+        if(this.displayedImage===layer){layer.visible=true;layer.opacity=1;if(this.historyImagesReady)for(const other of this.imageLayers.values())if(other!==layer)other.opacity=0;this.imageTransitioning=false;return;}
         this.imageTransitioning=true;this.announce();
         // Load at full opacity underneath the old image, so the renderer gives it normal priority.
         const previous=this.displayedImage;
+        if(this.historyImagesReady){
+            // Keep the SDK layer collection unchanged; animate only prepared image opacity.
+            const above=previous&&this.map.layers.indexOf(layer)>this.map.layers.indexOf(previous);
+            for(const other of this.imageLayers.values())if(other!==layer&&other!==previous)other.opacity=0;
+            layer.opacity=above?0:1;layer.visible=true;if(previous){previous.opacity=1;previous.visible=true;}
+            try{if(previous)await fadeImagery(opacity=>{if(above)layer.opacity=opacity;else previous.opacity=1-opacity;},controller.signal,140);if(previous)previous.opacity=0;layer.opacity=1;this.displayedImage=layer;}
+            catch(error){if(this.imageTransition===controller){if(previous)previous.opacity=1;layer.opacity=0;}throw error;}
+            finally{if(this.imageTransition===controller){this.imageTransition=null;this.imageTransitioning=false;this.announce();}}
+            return;
+        }
         this.map.reorder(layer,0);layer.opacity=1;layer.visible=true;
         if(previous){previous.visible=true;previous.opacity=1;this.map.reorder(previous,1);}else this.displayedImage=layer;
         try{
             const view=await abortable(this.view.whenLayerView(layer),controller.signal);
-            await waitForFrame(()=>!view.updating&&!view.suspended,controller.signal);
-            if(previous)await fadeImagery(opacity=>{previous.opacity=1-opacity;},controller.signal);
+            await waitForFrame(()=>!view.updating&&!view.suspended,controller.signal,45000,this.historyLocked?16:80);
+            if(previous)await fadeImagery(opacity=>{previous.opacity=1-opacity;},controller.signal,this.historyLocked?140:320);
             for(const other of this.imageLayers.values())if(other!==layer){other.visible=false;other.opacity=1;}
             this.displayedImage=layer;layer.opacity=1;
         }catch(error:any){if(this.imageTransition===controller){if(previous){previous.visible=true;previous.opacity=1;}if(layer!==this.displayedImage){layer.visible=false;layer.opacity=1;}}if(error.name!=='AbortError')throw error;}
         finally{if(this.imageTransition===controller){this.imageTransition=null;this.imageTransitioning=false;this.announce();}}
     }
     cancelImageryPreload(){this.preloadController?.abort();this.preloadController=null;this.preloadKey='';this.preloadPromise=null;this.imageryPreload.loading=false;}
+    async prepareHistory(signal:AbortSignal){
+        await this.preloadImagery(undefined,undefined,signal);signal.throwIfAborted();if(!this.ready||this.mode!=='glacier'||(document.querySelector('#layer-imagery') as HTMLInputElement)?.checked===false)return;
+        const sources=await abortable(this.imageryNavigation.sources(yearlyImagery(this.imageryNavigation.state?.epochs||[])),signal);
+        this.historyImagesReady=true;
+        const layers=[...new Map(sources.map(source=>[source.key,this.imageLayer(source)])).values()];
+        if(!layers.length)return;
+        this.imageryPreload={loading:true,done:0,total:layers.length,progress:0,failed:0,phase:'frames'};this.onStatus();
+        // Keep all prepared years resident below the current image until playback ends.
+        for(const layer of layers){layer.visible=true;layer.opacity=1;this.map.reorder(layer,0);}
+        if(this.displayedImage)this.map.reorder(this.displayedImage,this.imageLayers.size-1);
+        try{
+            await Promise.all(layers.map(async layer=>{
+                const view=await abortable(this.view.whenLayerView(layer),signal);
+                await waitForFrame(()=>!view.updating&&!view.suspended,signal,120000,50);
+                this.imageryPreload.done++;this.imageryPreload.progress=Math.floor(100*this.imageryPreload.done/layers.length);this.onStatus();
+            }));
+            signal.throwIfAborted();this.historyImagesReady=true;
+        }finally{this.imageryPreload.loading=false;this.onStatus();}
+    }
     async preloadImagery(epochs:ImageryEpoch[]=yearlyImagery(this.imageryNavigation.state?.epochs||[]),year=this.imageryTargetYear,signal?:AbortSignal){
         const nav=this.imageryNavigation.state,view=this.ready?this.view:this.fallback;
         if(!nav||!epochs.length||this.mode!=='glacier'||!view||(this.ready&&this.view.stationary===false)||(document.querySelector('#layer-imagery') as HTMLInputElement)?.checked===false)return;
@@ -371,22 +421,24 @@ export class SceneController {
         if(this.ready?this.imageryTilesLoading:this.fallback?.tilesLoading)return;
         const lon=this.ready?Number(view.center?.longitude):view.lon,lat=this.ready?Number(view.center?.latitude):view.lat,level=this.ready?Math.floor(view.zoom??14):view.level;
         if(!Number.isFinite(lon)||!Number.isFinite(lat))return;
-        const key=[lon.toFixed(4),lat.toFixed(4),level,nav.product,year,epochs.map(epoch=>epoch.date).join(',')].join('/');
-        if(this.preloadKey===key&&this.preloadPromise){if(signal)await abortable(this.preloadPromise,signal);return;}
+        const key=[this.glacier?.id,lon.toFixed(4),lat.toFixed(4),level,nav.product,epochs.map(epoch=>epoch.date).join(',')].join('/');
+        if(this.preloadKey===key&&this.preloadPromise){if(signal)await abortable(this.preloadPromise,signal,null);return;}
         this.cancelImageryPreload();const controller=new AbortController();this.preloadController=controller;this.preloadKey=key;
         const cancel=()=>controller.abort();signal?.addEventListener('abort',cancel,{once:true});
         this.preloadPromise=(async()=>{
             const sources=await abortable(this.imageryNavigation.sources(epochs),controller.signal);
-            const footprint=[...(this.imageFootprints.get(this.displayedImage)?.values()||[])].slice(-24);
-            const tiles=this.ready&&footprint.length?footprint:imageryWindow(lon,lat,level,this.element?.clientWidth||innerWidth,this.element?.clientHeight||innerHeight);
-            const plan=preloadPlan(sources,tiles,year,this.imageCache.limit);
-            plan.sources=plan.sources.slice(0,4);
-            this.imageryPreload={loading:true,done:0,total:plan.sources.length,progress:0,failed:0};this.onStatus();
-            await warmImagery(this.imageCache,plan.sources,plan.tiles,controller.signal,(done,total,failed)=>{
+            const footprint=this.ready?[...(this.imageFootprints.get(this.displayedImage)?.values()||[])]:this.fallback?.imageryFootprint()||[];
+            const tiles=imageryCoverage([...footprint,...imageryWindow(lon,lat,level,this.element?.clientWidth||innerWidth,this.element?.clientHeight||innerHeight)],this.ready);
+            const plan=preloadPlan(sources,tiles,year);
+            this.imageryPreload={loading:true,done:0,total:0,progress:0,failed:0,phase:'tiles'};this.onStatus();
+            const progress=(done:number,total:number,failed:number)=>{
                 if(this.preloadController!==controller)return;
-                const progress=Math.floor(100*done/Math.max(1,total));if(progress!==this.imageryPreload.progress){this.imageryPreload.progress=progress;this.imageryPreload.failed=failed;this.imageryPreload.done=Math.floor(done/Math.max(1,total)*plan.sources.length);this.onStatus();}
-            });
-        })().catch((error:any)=>{if(error.name!=='AbortError')console.warn('Imagery preparation',error.message);}).finally(()=>{
+                this.imageryPreload={loading:true,done,total,failed,progress:Math.floor(100*done/Math.max(1,total)),phase:'tiles'};this.onStatus();
+            };
+            let result=await warmImagery(this.imageCache,plan.sources,plan.tiles,controller.signal,progress);
+            if(result.failed)result=await warmImagery(this.imageCache,plan.sources,plan.tiles,controller.signal,progress);
+            if(result.failed)throw Error(`${result.failed} imagery tiles could not load. Press Play to retry; playback will wait for the complete glacier area.`);
+        })().finally(()=>{
             signal?.removeEventListener('abort',cancel);if(this.preloadController===controller){this.imageryPreload.loading=false;this.onStatus();}
         });
         await this.preloadPromise;

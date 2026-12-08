@@ -6,13 +6,14 @@ import {waitForFrame} from './history-playback';
 import type {ProjectionFeature,ProjectionGeometryMeta} from './projections';
 import {viewFrame,type ViewPadding} from './stable-layout';
 import {hikingTileUrl,HIKING_MIN_ZOOM,HIKING_MAX_ZOOM} from './hiking-trails';
-import {ImageryTileCache,fadeImagery} from './imagery-frames';
+import {ImageryTileCache,fadeImagery,type TileAddress} from './imagery-frames';
 /** Web Mercator tile display for devices without WebGL2. No terrain or 3D is implied. */
 export function worldPixel(lon:number,lat:number,zoom:number){const size=256*2**zoom,p=Math.max(-85.05112878,Math.min(85.05112878,lat))*Math.PI/180;return{x:(lon+180)/360*size,y:(1-Math.log(Math.tan(p)+1/Math.cos(p))/Math.PI)/2*size};}
 export function pixelLocation(x:number,y:number,zoom:number){const size=256*2**zoom;return{lon:((x/size*360)%360+360)%360-180,lat:Math.atan(Math.sinh(Math.PI*(1-2*y/size)))*180/Math.PI};}
 export class ContextMap{
  element:HTMLElement;canvas:HTMLCanvasElement;tiles:HTMLElement;caption:HTMLElement;
  lon=8.4;lat=46.62;level=12;mode='glacier';metric='record';glacier:Glacier|null=null;catalogue:Glacier[]=[];
+ playback=false;
  selectedYear=2025;match:SwissImageMatch|null=null;matching=false;error:string|null=null;imagery=true;outlines=true;points=true;hiking=false;
  epochs:any[]=[];outlineDate:string|null=null;observations:Row[]=[];recordYear=2025;private releasePin:number|null=null;private ticket=0;private frame=0;private markers:{x:number;y:number;g:Glacier}[]=[];
  private observationSource:Row[]|null=null;
@@ -51,9 +52,10 @@ export class ContextMap{
  async refresh(matcher=new SwissTimeMatcher()){this.matcher=matcher;this.navigation?.reset(matcher);this.match=null;this.tiles.replaceChildren();this.tileIndex.clear();await this.setYear(this.selectedYear);this.draw();}
  getContext(){const n=this.navigation?.state;if(n)return{product:this.imagery?n.product:'none',year:n.source?.year??n.match?.mosaicYear??n.release?.year??null,lon:this.lon,lat:this.lat,level:this.level,status:'2D map · imagery dates follow the map centre'+(n.warning?' · '+n.warning:''),temporalMatch:n.match,release:n.release,source:n.source,tilesLoading:this.tilesLoading,matchLoading:this.navigation!.loading,matchError:this.navigation!.error,targetYear:this.selectedYear};return{product:this.imagery?(this.match?'swiss':'world'):'none',year:this.match?.mosaicYear??null,lon:this.lon,lat:this.lat,level:this.level,status:'2D geographic map · no elevation surface loaded',temporalMatch:this.match,tilesLoading:this.tilesLoading,matchLoading:this.navigation?.loading??this.matching,matchError:this.navigation?.error??this.error,targetYear:this.selectedYear};}
  draw(){cancelAnimationFrame(this.frame);this.frame=requestAnimationFrame(()=>this.render());}
+ imageryFootprint():TileAddress[]{return[...this.tileIndex.values()].filter(img=>img.dataset.kind==='imagery'&&img.dataset.tile).map(img=>{const[level,row,col]=img.dataset.tile!.split('/').map(Number);return{level,row,col};});}
  setPadding(padding:ViewPadding){this.padding={...padding};this.draw();}
  async waitUntilRendered(signal:AbortSignal){
-  this.render();await waitForFrame(()=>!this.navigation?.loading&&!this.matching&&!this.tilesLoading,signal);
+  this.render();await waitForFrame(()=>!this.navigation?.loading&&!this.matching&&!this.tilesLoading,signal,45000,this.playback?16:80);
   if(this.navigation?.error)throw Error(this.navigation.error);
   const missing=Array.from(this.tiles.children).some(n=>(n as HTMLImageElement).dataset.error==='1');
   if(missing)throw Error('An imagery tile could not load. Retry after the imagery service is available.');
@@ -76,7 +78,7 @@ export class ContextMap{
   const tiles=(kind:'imagery'|'hiking',level:number,urlFor:(x:number,y:number)=>string|null)=>{const tileSize=256*2**(this.level-level),count=2**level;for(let x=Math.floor(ox/tileSize);x<=Math.floor((ox+w)/tileSize);x++)for(let y=Math.floor(oy/tileSize);y<=Math.floor((oy+h)/tileSize);y++){
    if(y<0||y>=count)continue;const col=((x%count)+count)%count,url=urlFor(col,y);if(!url)continue;
    const key=`${kind}/${x}/${y}/${url}`;wanted.add(key);let img=this.tileIndex.get(key);
-   if(!img||img.parentElement!==this.tiles){img=new Image();img.crossOrigin='anonymous';img.alt='';img.draggable=false;img.dataset.key=key;img.dataset.kind=kind;img.dataset.loading='1';if(kind==='imagery')img.style.opacity=this.committedFrame===frameKey?'1':'0';const tile=img;const settled=(failed:boolean)=>{const was=this.tilesLoading;tile.dataset.loading='0';tile.dataset.error=failed?'1':'0';if(tile.parentElement===this.tiles){this.draw();if(was!==this.tilesLoading||failed)this.onChange();}};img.onload=()=>settled(false);img.onerror=()=>{if(kind==='imagery'&&url.includes('/swissimage-product/')&&tile.dataset.noDataHandled!=='1'){tile.dataset.noDataHandled='1';void this.imageCache.load(url).then(image=>{const canvas=document.createElement('canvas');canvas.width=canvas.height=256;canvas.getContext('2d')!.drawImage(image,0,0,256,256);tile.src=canvas.toDataURL();}).catch(()=>settled(true));}else settled(true);};this.tiles.append(img);this.tileIndex.set(key,img);img.src=url;}img.style.zIndex=kind==='hiking'?'2':'1';img.style.width=img.style.height=tileSize+'px';img.style.transform=`translate(${Math.round(x*tileSize-ox)}px,${Math.round(y*tileSize-oy)}px)`;
+   if(!img||img.parentElement!==this.tiles){img=new Image();img.crossOrigin='anonymous';img.alt='';img.draggable=false;img.dataset.key=key;img.dataset.kind=kind;img.dataset.loading='1';if(kind==='imagery')img.style.opacity=this.committedFrame===frameKey?'1':'0';const tile=img;const settled=(failed:boolean)=>{const was=this.tilesLoading;tile.dataset.loading='0';tile.dataset.error=failed?'1':'0';if(tile.parentElement===this.tiles){this.draw();if(was!==this.tilesLoading||failed)this.onChange();}};img.onload=()=>settled(false);img.onerror=()=>{if(kind==='imagery'&&url.includes('swissimage-product/')&&tile.dataset.noDataHandled!=='1'){tile.dataset.noDataHandled='1';void this.imageCache.load(url).then(image=>{const canvas=document.createElement('canvas');canvas.width=canvas.height=256;canvas.getContext('2d')!.drawImage(image,0,0,256,256);tile.src=canvas.toDataURL();}).catch(()=>settled(true));}else settled(true);};this.tiles.append(img);this.tileIndex.set(key,img);img.dataset.tile=[level,y,col].join('/');const prepared=kind==='imagery'?this.imageCache.preparedUrl(url):null;if(prepared)void prepared.then(source=>{if(tile.parentElement===this.tiles)tile.src=source;}).catch(()=>settled(true));else img.src=url;}img.style.zIndex=kind==='hiking'?'2':'1';img.style.width=img.style.height=tileSize+'px';img.style.transform=`translate(${Math.round(x*tileSize-ox)}px,${Math.round(y*tileSize-oy)}px)`;
   }};
   if(this.imagery){const imageLevel=Math.min(this.level,nav?.source?.maxLevel??19);tiles('imagery',imageLevel,(col,y)=>nav?.source?nav.source.urlTemplate.replace('{level}',String(imageLevel)).replace('{col}',String(col)).replace('{row}',String(y)):nav?.product==='wayback'&&nav.release?waybackTileUrl(nav.release,this.level,y,col):this.match?`https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage-product/default/${this.match.mosaicYear}/3857/${this.level}/${col}/${y}.jpeg`:`https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${this.level}/${y}/${col}`);}
   if(this.hiking&&this.level>=HIKING_MIN_ZOOM){const level=Math.min(this.level,HIKING_MAX_ZOOM);tiles('hiking',level,(col,y)=>hikingTileUrl(level,col,y));}
@@ -84,7 +86,7 @@ export class ContextMap{
   const incoming=[...this.tileIndex.values()].filter(img=>img.dataset.kind==='imagery');
   if(this.imagery&&incoming.length&&this.committedFrame!==frameKey&&!this.tileFade&&incoming.every(img=>img.dataset.loading==='0'&&img.dataset.error!=='1')){
    const controller=new AbortController();this.tileFade=controller;
-   void fadeImagery(opacity=>incoming.forEach(img=>img.style.opacity=String(opacity)),controller.signal,this.backdrop.childElementCount?320:0).then(()=>{
+   void fadeImagery(opacity=>incoming.forEach(img=>img.style.opacity=String(opacity)),controller.signal,this.backdrop.childElementCount?(this.playback?140:320):0).then(()=>{
     this.committedFrame=frameKey;this.backdrop.replaceChildren(...incoming.map(img=>{const clone=img.cloneNode() as HTMLImageElement;clone.style.opacity='1';return clone;}));
    }).catch((error:any)=>{if(error.name!=='AbortError')console.warn(error);}).finally(()=>{if(this.tileFade===controller){this.tileFade=null;this.onChange();}});
   }

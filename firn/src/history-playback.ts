@@ -33,11 +33,11 @@ export function rangeHistory(records:number[],imagery:ImageryEpoch[],outlines:Ou
  return historyFrames(records,imagery,outlines,from,to).filter(frame=>range==='all'||allowed.has(frame.year));
 }
 export function abortError(){return new DOMException('Cancelled','AbortError');}
-export function abortable<T>(promise:Promise<T>,signal:AbortSignal,timeout=45000):Promise<T>{return new Promise((resolve,reject)=>{
+export function abortable<T>(promise:Promise<T>,signal:AbortSignal,timeout:number|null=45000):Promise<T>{return new Promise((resolve,reject)=>{
   if(signal.aborted){reject(abortError());return;}
   const end=()=>{clearTimeout(timer);signal.removeEventListener('abort',stop);};
   const stop=()=>{end();reject(abortError());};
-  const timer=setTimeout(()=>{end();reject(Error('Loading timed out. Check the source service and retry.'));},timeout);
+  const timer=timeout===null?undefined:setTimeout(()=>{end();reject(Error('Loading timed out. Check the source service and retry.'));},timeout);
   signal.addEventListener('abort',stop,{once:true});promise.then(v=>{end();resolve(v);},e=>{end();reject(e);});
 });}
 export function pause(ms:number,signal?:AbortSignal){return new Promise<void>((resolve,reject)=>{
@@ -46,11 +46,11 @@ export function pause(ms:number,signal?:AbortSignal){return new Promise<void>((r
   const timer=setTimeout(()=>{signal?.removeEventListener('abort',stop);resolve();},ms);signal?.addEventListener('abort',stop,{once:true});
 });}
 /** Poll a rendering condition with a deadline and cancellation, without busy-waiting. */
-export async function waitForFrame(ready:()=>boolean,signal:AbortSignal,timeout=45000){
+export async function waitForFrame(ready:()=>boolean,signal:AbortSignal,timeout=45000,step=80){
   const start=Date.now();let settled=0;
   while(true){signal.throwIfAborted();if(ready()){if(++settled===2)return;}else settled=0;
     if(Date.now()-start>timeout)throw Error('The view did not finish loading. Try a smaller view or check the data services.');
-    await pause(80,signal);
+    await pause(step,signal);
   }
 }
 export class HistoryPlayer {
@@ -59,7 +59,9 @@ export class HistoryPlayer {
   stop(){this.controller?.abort();this.controller=null;}
   async play(frames:HistoryFrame[],apply:(frame:HistoryFrame,signal:AbortSignal)=>Promise<void>,interval:number,onState:(playing:boolean)=>void){
     this.stop();const controller=new AbortController();this.controller=controller;onState(true);
-    try{for(let i=0;i<frames.length;i++){controller.signal.throwIfAborted();await apply(frames[i],controller.signal);if(i<frames.length-1)await pause(interval,controller.signal);}}
+    try{for(let i=0;i<frames.length;i++){controller.signal.throwIfAborted();const start=performance.now();await apply(frames[i],controller.signal);
+      if(typeof requestAnimationFrame==='function')await abortable(new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))),controller.signal,null);
+      if(i<frames.length-1)await pause(Math.max(0,interval-(performance.now()-start)),controller.signal);}}
     finally{if(this.controller===controller){this.controller=null;onState(false);}}
   }
 }

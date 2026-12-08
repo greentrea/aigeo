@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {ImageryTileCache,imageryWindow,preloadPlan,warmImagery,fadeImagery,swissTileCovered,swissImageExtent} from '../src/imagery-frames';
+import {ImageryTileCache,imageryWindow,imageryCoverage,preloadPlan,warmImagery,fadeImagery,swissTileCovered,swissImageExtent} from '../src/imagery-frames';
 import {rangeHistory,remainingHistory,HistoryPlayer,yearlyImagery} from '../src/history-playback';
 import {hikingLayerProperties,hikingTileUrl} from '../src/hiking-trails';
 import {ImageryNavigation} from '../src/imagery-navigation';
@@ -29,17 +29,42 @@ test('the decoded cache deduplicates loads, evicts old dates and retries failure
  await assert.rejects(cache.load('bad'));assert.equal(cache.has('bad'),false);await assert.rejects(cache.load('bad'));assert.equal(calls,5);
  cache.clear();assert.equal(cache.size,0);
 });
-test('preloading is bounded, deduplicates mosaics and handles the dateline',()=>{
- const tiles=imageryWindow(179.99,46,13,1400,900);assert.equal(tiles.length,24);assert(tiles.every(t=>t.col>=0&&t.col<2**13));
+test('preloading covers the complete view and every year, deduplicating mosaics across the dateline',()=>{
+ const tiles=imageryWindow(179.99,46,13,1400,900);assert(tiles.length>24);assert(tiles.every(t=>t.col>=0&&t.col<2**13));
  const sources=Array.from({length:40},(_,i)=>({key:String(i),urlTemplate:'https://example.test/{level}/{col}/{row}',title:'image',year:1980+i,copyright:'test'}));
- const plan=preloadPlan([...sources,sources[0]],tiles,2010,128);assert.equal(plan.sources.length,5);assert.equal(plan.sources[0].year,2010);assert(plan.sources.length*tiles.length<=128);
+ const plan=preloadPlan([...sources,sources[0]],tiles,2010);assert.equal(plan.sources.length,40);assert.equal(plan.sources[0].year,2010);const coverage=imageryCoverage(tiles,true);assert(coverage.length>=tiles.length);assert(coverage.some(tile=>tile.level===0));
+});
+test('all prepared years survive decoded-cache eviction without another download',async()=>{
+ let downloads=0,decoded=0;
+ const cache=new ImageryTileCache(2,async(url,blob)=>{assert(blob instanceof Blob);decoded++;return{src:url} as HTMLImageElement;},async url=>{downloads++;return new Blob([url]);});
+ const sources=Array.from({length:12},(_,i)=>({key:String(i),urlTemplate:`https://example.test/${2000+i}/{level}/{col}/{row}`,title:'image',year:2000+i,copyright:'test'}));
+ const tiles=imageryWindow(8,46,13,1400,900),result=await warmImagery(cache,sources,tiles,new AbortController().signal);
+ assert.equal(result.failed,0);assert.equal(result.total,sources.length*tiles.length);assert(result.total>256);assert.equal(downloads,result.total);assert.equal(cache.size,0);
+ const urls=sources.slice(0,3).map(source=>source.urlTemplate.replace('{level}','13').replace('{col}',String(tiles[0].col)).replace('{row}',String(tiles[0].row)));
+ for(const url of [...urls,urls[0]])await cache.load(url);
+ assert.equal(decoded,4);assert.equal(cache.size,2);assert.equal(downloads,result.total);assert(cache.preparedBlob(urls[0]));
+ cache.retain([urls[0]]);assert.equal(cache.preparedBlob(urls[1]),undefined);cache.clear();assert.equal(cache.preparedBlob(urls[0]),undefined);
+});
+test('a complete scene preparation waits for the final year and rejects unavailable tiles',async()=>{
+ const originalDocument=globalThis.document;globalThis.document={querySelector:()=>({checked:true})} as any;
+ try{
+  const scene:any=new SceneController(),years=Array.from({length:9},(_,i)=>({year:2016+i,date:String(2016+i)})),seen=new Set<string>();let release!:()=>void;
+  const gate=new Promise<void>(resolve=>release=resolve);
+  scene.ready=true;scene.glacier={id:473};scene.view={center:{longitude:8.4,latitude:46.62},zoom:13,stationary:true};scene.element={clientWidth:1400,clientHeight:900};
+  scene.imageryNavigation.state={product:'sentinel',epochs:years};scene.imageryNavigation.sources=async()=>years.map(epoch=>({key:String(epoch.year),urlTemplate:`https://example.test/${epoch.year}/{level}/{col}/{row}`,year:epoch.year}));
+  scene.imageCache=new ImageryTileCache(2,undefined,async(url:string)=>{seen.add(url.split('/')[3]);if(url.includes('/2024/'))await gate;return new Blob([url]);});
+  let finished=false;const preparing=scene.preloadImagery().then(()=>finished=true);await new Promise(r=>setTimeout(r,80));assert.equal(finished,false);release();await preparing;
+  assert.equal(seen.size,9);assert.equal(scene.imageryPreload.progress,100);assert(scene.imageryPreload.total>256);
+  scene.cancelImageryPreload();scene.imageCache=new ImageryTileCache(2,undefined,async()=>{throw Error('offline');});
+  await assert.rejects(scene.preloadImagery(),/tiles could not load/);assert(scene.imageryPreload.failed>0);
+ }finally{globalThis.document=originalDocument;}
 });
 test('preloading stops scheduling requests when selection changes',async()=>{
  let started=0,active=0,maxActive=0;const controller=new AbortController();
- const cache=new ImageryTileCache(32,async url=>{started++;maxActive=Math.max(maxActive,++active);await new Promise(r=>setTimeout(r,5));--active;return{src:url} as HTMLImageElement;});
+ const cache=new ImageryTileCache(32,undefined,async url=>{started++;maxActive=Math.max(maxActive,++active);await new Promise(r=>setTimeout(r,5));--active;return new Blob([url]);});
  const sources=[{key:'one',urlTemplate:'/{level}/{col}/{row}',title:'one',year:2020,copyright:'test'}];
  await assert.rejects(warmImagery(cache,sources,imageryWindow(8,46,13,1200,900),controller.signal,done=>{if(done)controller.abort();}),{name:'AbortError'});
- assert(maxActive<=4);assert(started<=4);
+ assert(maxActive<=6);assert(started<=6);
 });
 test('WMTS hiking trails select the published grid for either supported scene projection',()=>{
  assert.equal(hikingLayerProperties(4326).activeLayer.tileMatrixSetId,'4326_17');
@@ -80,7 +105,7 @@ test('scene transitions retain the old image, share duplicate requests and bound
   const scene:any=new SceneController(),layers:any[]=[],views=new Map<any,any>();
   class Layer{visible=false;opacity=1;constructor(options:any){Object.assign(this,options);}destroy(){}}
   scene.ready=true;scene.modules={WebTileLayer:Layer,reactiveUtils:{watch:()=>({remove(){}})}};
-  scene.map={layers:{add:(layer:any,index:number)=>layers.splice(index,0,layer)},remove:(layer:any)=>layers.splice(layers.indexOf(layer),1),reorder:(layer:any,index:number)=>{layers.splice(layers.indexOf(layer),1);layers.splice(index,0,layer);}};
+  scene.map={layers:{add:(layer:any,index:number)=>layers.splice(index,0,layer),indexOf:(layer:any)=>layers.indexOf(layer)},remove:(layer:any)=>layers.splice(layers.indexOf(layer),1),reorder:(layer:any,index:number)=>{layers.splice(layers.indexOf(layer),1);layers.splice(index,0,layer);}};
   scene.view={whenLayerView:async(layer:any)=>{if(!views.has(layer))views.set(layer,{updating:false,suspended:false});return views.get(layer);}};
   await scene.applySwissMosaic(2016);const old=scene.swiss;
   const source={key:'swiss/2023',urlTemplate:'https://example.test/{level}/{col}/{row}',title:'SWISSIMAGE 2023',year:2023,copyright:'test'};
@@ -89,6 +114,20 @@ test('scene transitions retain the old image, share duplicate requests and bound
   views.get(next).updating=false;await pending;assert.equal(old.visible,false);assert.equal(next.visible,true);assert.equal(next.opacity,1);
   for(let year=2017;year<2022;year++)await scene.applySwissMosaic(year);
   assert(scene.imageLayers.size<=4);assert.equal(layers.filter(layer=>layer.visible).length,1);assert.equal(scene.displayedImage.title,'SWISSIMAGE · mosaic 2021');
+ }finally{globalThis.document=originalDocument;globalThis.matchMedia=originalMatchMedia;}
+});
+test('3D history prepares every yearly layer, keeps frames resident and releases them after playback',async()=>{
+ const originalDocument=globalThis.document,originalMatchMedia=globalThis.matchMedia;globalThis.document={querySelector:()=>({checked:true})} as any;globalThis.matchMedia=(()=>({matches:true})) as any;
+ try{
+  const scene:any=new SceneController(),layers:any[]=[],years=Array.from({length:8},(_,i)=>({year:2016+i,date:String(2016+i)}));let destroyed=0;
+  class Layer{visible=false;opacity=1;constructor(options:any){Object.assign(this,options);}destroy(){destroyed++;}}
+  scene.ready=true;scene.modules={WebTileLayer:Layer,reactiveUtils:{watch:()=>({remove(){}})}};
+  scene.map={layers:{add:(layer:any,index:number)=>layers.splice(index,0,layer),indexOf:(layer:any)=>layers.indexOf(layer)},remove:(layer:any)=>layers.splice(layers.indexOf(layer),1),reorder:(layer:any,index:number)=>{layers.splice(layers.indexOf(layer),1);layers.splice(index,0,layer);}};
+  scene.view={whenLayerView:async()=>({updating:false,suspended:false})};await scene.applySwissMosaic(2016);
+  scene.cameraLock={remove(){}};scene.preloadImagery=async()=>{};scene.imageryNavigation.state={epochs:years};scene.imageryNavigation.sources=async()=>years.map(epoch=>({key:'swiss/'+epoch.year,urlTemplate:'https://example.test/'+epoch.year+'/{level}/{col}/{row}',year:epoch.year,title:'SWISSIMAGE · mosaic '+epoch.year}));
+  await scene.prepareHistory(new AbortController().signal);assert.equal(scene.imageLayers.size,8);assert.equal(scene.imageryPreload.done,8);assert.equal(scene.historyImagesReady,true);
+  for(const year of years){await scene.applySwissMosaic(year.year);assert.equal(scene.displayedImage.opacity,1);assert(layers.every(layer=>layer.visible));assert(layers.every(layer=>layer===scene.displayedImage||layer.opacity===0));}
+  assert.equal(destroyed,0);scene.unlockHistoryView();assert(scene.imageLayers.size<=4);assert.equal(layers.filter(layer=>layer.visible).length,1);assert.equal(scene.displayedImage.title,'SWISSIMAGE · mosaic 2023');
  }finally{globalThis.document=originalDocument;globalThis.matchMedia=originalMatchMedia;}
 });
 test('explicit imagery choices override automatic Swiss selection and retain dated Sentinel mosaics',async()=>{
@@ -102,7 +141,7 @@ test('explicit imagery choices override automatic Swiss selection and retain dat
  nav.choose('swiss');await nav.load(-125,50,13,2020);assert.equal(nav.state,null);assert.match(nav.error!,/Switzerland/);
 });
 test('Sentinel preparation never requests nonexistent detail levels and reports failed images',async()=>{
- const urls:string[]=[],cache=new ImageryTileCache(16,async url=>{urls.push(url);if(url.includes('/1/'))throw Error('offline');return{src:url} as HTMLImageElement;});
+ const urls:string[]=[],cache=new ImageryTileCache(16,undefined,async url=>{urls.push(url);if(url.includes('/1/'))throw Error('offline');return new Blob([url]);});
  const source={key:'s',urlTemplate:'https://example.test/{level}/{col}/{row}',title:'s',year:2020,copyright:'test',maxLevel:2};
  const result=await warmImagery(cache,[source],[{level:4,row:0,col:0},{level:4,row:1,col:1},{level:4,row:0,col:4}],new AbortController().signal);
  assert.deepEqual(urls,['https://example.test/2/0/0','https://example.test/2/1/0']);assert.equal(result.completed,1);assert.equal(result.failed,1);

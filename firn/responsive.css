@@ -153,3 +153,8 @@ dialog,#animation-export{max-width:calc(100vw - 24px);max-height:calc(100dvh - e
 #scene-save-dialog p{font:14px/1.5 var(--sans)}#scene-save-dialog label{display:grid;gap:6px;font:14px var(--sans)}#scene-save-dialog input{width:100%;padding:8px;border:1px solid #9aafb5;font:16px var(--sans)}
 #scene-save-dialog .save-close{position:absolute;right:12px;top:8px;font-size:26px}#scene-save-result{display:block;margin:10px 0}#scene-save-result[hidden]{display:none}
 @media(max-width:680px){.scene-export-button{min-height:40px;padding-inline:7px;font-size:12px}.compact-popover select{font-size:16px;min-height:40px}}
+
+/* Status updates reserve space so imagery loading never recentres the scene. */
+#history-status,#history-status:empty{display:block;min-height:16px;height:16px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#imagery-preload-status,#imagery-preload-status[hidden]{display:block!important;min-height:16px;height:16px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#imagery-preload-status[hidden]{visibility:hidden}
