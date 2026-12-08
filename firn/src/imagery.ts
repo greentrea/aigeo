@@ -1,9 +1,12 @@
 import {WaybackRelease,waybackMetadataUrl,WAYBACK_INFO} from './wayback';
 import {esc,fmt,fetchData} from './data';
 import type {Photo} from './data';
+import type {ImagerySource} from './imagery-frames';
+import {SENTINEL_INFO} from './sentinel';
 
 export interface ImageryContext {
- product:'swiss'|'wayback'|'world'|'none'|'photo';
+ product:'swiss'|'wayback'|'sentinel'|'world'|'none'|'photo';
+ source?:ImagerySource;
  year:number|null;
  release?:WaybackRelease|null;
  lon:number;
@@ -120,7 +123,7 @@ export class ImageryInspector {
   this.contextKey=key;
   const ticket=++this.ticket;
   this.context={...next};this.error='';
-  if(next.product==='none'||next.product==='photo') {this.result=null;this.state='ready';this.render();return;}
+  if(next.product==='none'||next.product==='photo'||next.product==='sentinel') {this.result=null;this.state='ready';this.render();return;}
   if(!pointValid(next.lon,next.lat)||(next.product==='world'&&!Number.isFinite(next.level))){
    this.state='error';this.error='Source metadata needs a valid view centre and imagery level.';this.render();return;
   }
@@ -176,6 +179,7 @@ export class ImageryInspector {
   const c=this.context;if(!c)return 'Imagery source information';
   if(c.product==='none')return 'No imagery layer active';
   if(c.product==='photo')return `Photograph · ${c.photo?.captureDate||'Capture date unavailable'}`;
+  if(c.product==='sentinel')return `Sentinel-2 · annual mosaic ${c.year} · 10 m · EOX`;
   const prefix=c.product==='swiss'?`SWISSIMAGE · mosaic ${c.year??'current'}`:c.product==='wayback'?`Wayback · release ${c.release?.date??'unknown'}`:'World Imagery';
   if(c.product==='swiss'&&c.matchLoading)return `${prefix} · matching flight to ${c.targetYear}…`;
   if(this.state==='loading')return `${prefix} · checking view-centre source…`;
@@ -193,6 +197,7 @@ export class ImageryInspector {
   let content='';
   if(c.product==='none')content='<p>No imagery layer is active. Terrain and other visible layers have their own source records.</p>';
   else if(c.product==='photo')content=this.photoDetails(c.photo);
+  else if(c.product==='sentinel')content=`<p>Sentinel-2 annual cloudless mosaic ${c.year}. This combines acquisitions; it is not one dated photograph.</p><p>${esc(c.source?.copyright)}</p><a href="${SENTINEL_INFO}" target="_blank" rel="noopener">EOX source and licence</a>`;
   else if(this.state==='loading')content='<p role="status">Looking up the source footprint at the current view centre…</p>';
   else if(this.state==='error')content=`<p class="imagery-error" role="status">Source metadata is unavailable: ${esc(this.error)}</p><p>The imagery can remain visible while its source service is unavailable.</p>`;
   else if(this.result)content=this.metadataDetails(this.result,c);

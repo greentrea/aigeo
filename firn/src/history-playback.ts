@@ -5,6 +5,11 @@ export interface HistoryFrame {
   year:number;recordYear:number|null;imagery:ImageryEpoch|null;outline:OutlineEpoch|null;
   imageryBeforeArchive:boolean;
 }
+/** Yearly playback uses the last available release; date pickers retain every release. */
+export function yearlyImagery(epochs:ImageryEpoch[]):ImageryEpoch[]{
+ const years=new Map<number,ImageryEpoch>();for(const epoch of epochs)if(!years.has(epoch.year)||years.get(epoch.year)!.date<epoch.date)years.set(epoch.year,epoch);
+ return[...years.values()].sort((a,b)=>a.year-b.year);
+}
 /** Hold real, dated evidence; never interpolate observations or advance to a future image. */
 export function historyFrames(records:number[],imagery:ImageryEpoch[],outlines:OutlineEpoch[],from?:number,to?:number):HistoryFrame[]{
   const years=[...new Set([...records,...imagery.map(e=>e.year),...outlines.map(e=>e.year)])].filter(y=>Number.isInteger(y)&&y>=1000&&y<=2100).sort((a,b)=>a-b);

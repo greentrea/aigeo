@@ -1,8 +1,9 @@
 import {abortable, pause} from './history-playback';
 
-export interface ImagerySource {key:string;urlTemplate:string;title:string;year:number;copyright:string}
+export interface ImagerySource {key:string;urlTemplate:string;title:string;year:number;copyright:string;maxLevel?:number}
 export interface TileAddress {level:number;row:number;col:number}
 export const imageTileUrl=(template:string,tile:TileAddress)=>template.replace('{level}',String(tile.level)).replace('{row}',String(tile.row)).replace('{col}',String(tile.col));
+export function webMercatorTiles(maxLevel:number){return{size:[256,256],dpi:96,origin:{x:-20037508.342789244,y:20037508.342789244},spatialReference:{wkid:3857},lods:Array.from({length:maxLevel+1},(_,level)=>({level,resolution:156543.03392804097/2**level,scale:591657527.591555/2**level}))};}
 const SWISS_BOUNDS=[5.140242,45.398181,11.47757,48.230651];
 export function swissImageExtent(){const x=(lon:number)=>lon*20037508.342789244/180,y=(lat:number)=>Math.log(Math.tan(Math.PI/4+lat*Math.PI/360))*6378137;return{xmin:x(SWISS_BOUNDS[0]),ymin:y(SWISS_BOUNDS[1]),xmax:x(SWISS_BOUNDS[2]),ymax:y(SWISS_BOUNDS[3]),spatialReference:{wkid:3857}};}
 export function swissTileCovered(level:number,col:number,row:number){
@@ -67,18 +68,19 @@ export function preloadPlan(sources:ImagerySource[],tiles:TileAddress[],year:num
  const ordered=next.length<=1?[...earlier,...next]:[...next,...earlier];
  return {sources:ordered.slice(0,Math.max(1,Math.floor(budget/Math.max(1,tiles.length)))),tiles};
 }
-export async function warmImagery(cache:ImageryTileCache,sources:ImagerySource[],tiles:TileAddress[],signal:AbortSignal,onProgress:(done:number,total:number)=>void=()=>{}){
- let cursor=0,done=0;
- const tasks=sources.flatMap(source=>tiles.map(tile=>imageTileUrl(source.urlTemplate,tile)));
- onProgress(0,tasks.length);
+export async function warmImagery(cache:ImageryTileCache,sources:ImagerySource[],tiles:TileAddress[],signal:AbortSignal,onProgress:(done:number,total:number,failed:number)=>void=()=>{}){
+ let cursor=0,done=0,failed=0;
+ const tasks=[...new Set(sources.flatMap(source=>tiles.map(tile=>{const level=Math.min(tile.level,source.maxLevel??23),factor=2**(tile.level-level);return imageTileUrl(source.urlTemplate,{level,row:Math.floor(tile.row/factor),col:Math.floor(tile.col/factor)});})))];
+ onProgress(0,tasks.length,0);
  await Promise.all(Array.from({length:Math.min(4,tasks.length)},async()=>{
   while(cursor<tasks.length){signal.throwIfAborted();const url=tasks[cursor++];
-   try{await cache.load(url,signal);}catch(error:any){if(error.name==='AbortError')throw error;}
-   signal.throwIfAborted();onProgress(++done,tasks.length);
+   try{await cache.load(url,signal);}catch(error:any){if(error.name==='AbortError')throw error;failed++;}
+   signal.throwIfAborted();onProgress(++done,tasks.length,failed);
    // Let navigation and playback use the main thread between dates.
    await pause(0,signal);
   }
  }));
+ return{completed:done-failed,failed,total:tasks.length};
 }
 
 /** Fade only after the incoming image is ready; the old image stays opaque below. */

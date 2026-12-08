@@ -137,3 +137,19 @@ dialog,#animation-export{max-width:calc(100vw - 24px);max-height:calc(100dvh - e
 .time-dock,.globe-mode .time-dock{bottom:calc(34px + env(safe-area-inset-bottom,0px))}
 .context-credit{display:none}
 @media(max-width:680px){.time-dock{--range-thumb-size:22px}.map-source-footer{left:8px;font-size:10px;gap:10px}}
+
+/* Small source/export menus reuse the existing controls and native popovers. */
+.scene-export-button{font:13px var(--sans);min-height:36px;padding:5px 10px;border:1px solid #9db2b8;color:var(--ink)}
+.compact-popover{position:fixed;inset:auto;margin:0;width:min(290px,calc(100vw - 16px));max-height:calc(100dvh - 24px);overflow:auto;padding:12px;border:1px solid #8da7af;background:var(--paper);color:var(--ink);box-shadow:0 6px 24px #102d3c33;font:14px/1.5 var(--sans)}
+.compact-popover::backdrop{background:transparent}.compact-popover label{display:grid;gap:5px}.compact-popover select{width:100%;font:inherit;padding:7px;border:1px solid #a2b7bc;background:#e8eee7}
+.compact-popover .popover-check{display:flex;align-items:center;margin-top:12px;gap:8px}.compact-popover p{font-size:12px;color:#496675;margin:9px 0}
+.compact-popover>button{display:block;width:100%;text-align:left;padding:9px 5px;border-bottom:1px solid #bdccca;font:14px var(--sans)}.compact-popover>button:hover{background:#dce7df}
+.time-bar .clock-select{min-height:52px;grid-template-rows:14px 18px 13px}.time-bar .clock-select.layer-off{opacity:.55}
+.time-bar #record-clock[aria-pressed=true],.time-bar #outline-clock[aria-pressed=true]{box-shadow:none}
+#imagery-loading-status,#imagery-loading-status[hidden]{position:static;width:auto;height:13px;min-height:13px;padding:0;margin:0;clip-path:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:11px/13px var(--sans);color:#80541f}
+#imagery-loading-status[hidden]{display:block!important;visibility:hidden}
+#scene-save-dialog{width:min(440px,calc(100vw - 24px));padding:22px;border:1px solid #8da7af;background:var(--paper);color:var(--ink)}
+#scene-save-dialog::backdrop{background:#102b3b88}#scene-save-dialog h2{font:500 29px var(--serif);margin:0 25px 12px 0}
+#scene-save-dialog p{font:14px/1.5 var(--sans)}#scene-save-dialog label{display:grid;gap:6px;font:14px var(--sans)}#scene-save-dialog input{width:100%;padding:8px;border:1px solid #9aafb5;font:16px var(--sans)}
+#scene-save-dialog .save-close{position:absolute;right:12px;top:8px;font-size:26px}#scene-save-result{display:block;margin:10px 0}#scene-save-result[hidden]{display:none}
+@media(max-width:680px){.scene-export-button{min-height:40px;padding-inline:7px;font-size:12px}.compact-popover select{font-size:16px;min-height:40px}}
