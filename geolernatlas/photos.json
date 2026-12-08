@@ -1,0 +1,727 @@
+[
+  {
+    "id": "pexels-1650669",
+    "key": "rainforest-river",
+    "url": "https://images.pexels.com/photos/1650669/pexels-photo-1650669.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "originalImageUrl": "https://images.pexels.com/photos/1650669/pexels-photo-1650669.jpeg",
+    "sourceUrl": "https://www.pexels.com/photo/aerial-shot-of-forest-1650669/",
+    "author": "thiago japyassu",
+    "platform": "Pexels",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "alt": {
+      "de": "Wald und gewundener Fluss aus der Luft",
+      "en": "Aerial view of a forest and winding river",
+      "fr": "Vue aérienne d’une forêt traversée par une rivière",
+      "it": "Veduta aerea di una foresta attraversata da un fiume"
+    },
+    "tags": [
+      "forest",
+      "rainforest",
+      "river",
+      "water",
+      "biodiversity",
+      "ecosystem"
+    ],
+    "checkedAt": "2026-12-08"
+  },
+  {
+    "id": "pexels-8479590",
+    "key": "volcano",
+    "url": "https://images.pexels.com/photos/8479590/pexels-photo-8479590.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "originalImageUrl": "https://images.pexels.com/photos/8479590/pexels-photo-8479590.jpeg",
+    "sourceUrl": "https://www.pexels.com/photo/river-of-lava-flowing-from-an-erupting-volcano-8479590/",
+    "author": "Björn Austmar Þórsson",
+    "platform": "Pexels",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "alt": {
+      "de": "Lavaströme an einem ausbrechenden Vulkan",
+      "en": "Lava flows from an erupting volcano",
+      "fr": "Coulées de lave d’un volcan en éruption",
+      "it": "Colate di lava da un vulcano in eruzione"
+    },
+    "tags": [
+      "volcano",
+      "tectonics",
+      "geology",
+      "hazards"
+    ],
+    "checkedAt": "2026-12-08"
+  },
+  {
+    "id": "pexels-5093880",
+    "key": "tram",
+    "url": "https://images.pexels.com/photos/5093880/pexels-photo-5093880.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "originalImageUrl": "https://images.pexels.com/photos/5093880/pexels-photo-5093880.jpeg",
+    "sourceUrl": "https://www.pexels.com/photo/transport-vehicles-on-the-road-5093880/",
+    "author": "Enrico Hänel",
+    "platform": "Pexels",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "alt": {
+      "de": "Gelbe Strassenbahn auf geschwungenen Gleisen",
+      "en": "Yellow tram on curved tracks",
+      "fr": "Tramway jaune sur des voies courbes",
+      "it": "Tram giallo su binari curvi"
+    },
+    "tags": [
+      "transport",
+      "mobility",
+      "urban",
+      "infrastructure"
+    ],
+    "checkedAt": "2026-12-08"
+  },
+  {
+    "id": "pexels-11829417",
+    "key": "glacier",
+    "url": "https://images.pexels.com/photos/11829417/pexels-photo-11829417.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "originalImageUrl": "https://images.pexels.com/photos/11829417/pexels-photo-11829417.jpeg",
+    "sourceUrl": "https://www.pexels.com/photo/mountains-and-glacier-11829417/",
+    "author": "Marek Piwnicki",
+    "platform": "Pexels",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "alt": {
+      "de": "Gletscher zwischen schroffen Bergen und grünen Tälern",
+      "en": "Glacier between rugged mountains and green valleys",
+      "fr": "Glacier entre montagnes escarpées et vallées verdoyantes",
+      "it": "Ghiacciaio tra montagne scoscese e valli verdi"
+    },
+    "tags": [
+      "glacier",
+      "mountains",
+      "alps",
+      "climate",
+      "cryosphere"
+    ],
+    "checkedAt": "2026-12-08"
+  },
+  {
+    "id": "pexels-13205474",
+    "key": "renewable-river",
+    "url": "https://images.pexels.com/photos/13205474/pexels-photo-13205474.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "originalImageUrl": "https://images.pexels.com/photos/13205474/pexels-photo-13205474.jpeg",
+    "sourceUrl": "https://www.pexels.com/photo/solar-light-panels-on-grass-near-windmills-13205474/",
+    "author": "orlando s.",
+    "platform": "Pexels",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "alt": {
+      "de": "Solaranlagen und Windräder an einem Fluss",
+      "en": "Solar panels and wind turbines beside a river",
+      "fr": "Panneaux solaires et éoliennes au bord d’une rivière",
+      "it": "Pannelli solari e turbine eoliche accanto a un fiume"
+    },
+    "tags": [
+      "energy",
+      "renewables",
+      "wind",
+      "solar",
+      "sustainability"
+    ],
+    "checkedAt": "2026-12-08"
+  },
+  {
+    "id": "pexels-30842698",
+    "key": "green-fields",
+    "url": "https://images.pexels.com/photos/30842698/pexels-photo-30842698/free-photo-of-aerial-view-of-green-agricultural-fields.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "originalImageUrl": "https://images.pexels.com/photos/30842698/pexels-photo-30842698/free-photo-of-aerial-view-of-green-agricultural-fields.jpeg",
+    "sourceUrl": "https://www.pexels.com/photo/aerial-view-of-green-agricultural-fields-30842698/",
+    "author": "sayari bechir",
+    "platform": "Pexels",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "alt": {
+      "de": "Grüne landwirtschaftliche Felder aus der Luft",
+      "en": "Aerial view of green agricultural fields",
+      "fr": "Vue aérienne de champs agricoles verts",
+      "it": "Veduta aerea di campi agricoli verdi"
+    },
+    "tags": [
+      "agriculture",
+      "food",
+      "land-use",
+      "rural"
+    ],
+    "checkedAt": "2026-12-08"
+  },
+  {
+    "id": "pexels-33787004",
+    "key": "harvest-fields",
+    "url": "https://images.pexels.com/photos/33787004/pexels-photo-33787004/free-photo-of-aerial-view-of-lush-agricultural-farm-fields.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "originalImageUrl": "https://images.pexels.com/photos/33787004/pexels-photo-33787004/free-photo-of-aerial-view-of-lush-agricultural-farm-fields.jpeg",
+    "sourceUrl": "https://www.pexels.com/photo/aerial-view-of-lush-agricultural-farm-fields-33787004/",
+    "author": "Sam McCool",
+    "platform": "Pexels",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "alt": {
+      "de": "Landwirtschaftliche Felder mit Traktor während der Ernte",
+      "en": "Farm fields and a tractor during harvest",
+      "fr": "Champs agricoles et tracteur pendant la récolte",
+      "it": "Campi agricoli e un trattore durante la raccolta"
+    },
+    "tags": [
+      "agriculture",
+      "harvest",
+      "land-use",
+      "rural"
+    ],
+    "checkedAt": "2026-12-08"
+  },
+  {
+    "id": "pexels-2614834",
+    "key": "city-sunset",
+    "url": "https://images.pexels.com/photos/2614834/pexels-photo-2614834.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "originalImageUrl": "https://images.pexels.com/photos/2614834/pexels-photo-2614834.jpeg",
+    "sourceUrl": "https://www.pexels.com/photo/aerial-photography-of-city-2614834/",
+    "author": "Nick Kwan",
+    "platform": "Pexels",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "alt": {
+      "de": "Dichte Stadtbebauung und Berge im Abendlicht",
+      "en": "Dense city buildings and mountains at sunset",
+      "fr": "Bâtiments urbains denses et montagnes au coucher du soleil",
+      "it": "Edifici urbani fitti e montagne al tramonto"
+    },
+    "tags": [
+      "urban",
+      "population",
+      "migration",
+      "settlement",
+      "development"
+    ],
+    "checkedAt": "2026-12-08"
+  },
+  {
+    "id": "pexels-1637788",
+    "key": "city-landscape",
+    "url": "https://images.pexels.com/photos/1637788/pexels-photo-1637788.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "originalImageUrl": "https://images.pexels.com/photos/1637788/pexels-photo-1637788.jpeg",
+    "sourceUrl": "https://www.pexels.com/photo/aerial-shot-of-city-1637788/",
+    "author": "Marius Mann",
+    "platform": "Pexels",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "alt": {
+      "de": "Stadtlandschaft von Seoul mit Bergen am Horizont",
+      "en": "Seoul cityscape with mountains on the horizon",
+      "fr": "Paysage urbain de Séoul et montagnes à l’horizon",
+      "it": "Paesaggio urbano di Seul con montagne all’orizzonte"
+    },
+    "tags": [
+      "urban",
+      "population",
+      "density",
+      "settlement",
+      "planning"
+    ],
+    "checkedAt": "2026-12-08"
+  },
+  {
+    "id": "pexels-3790150",
+    "key": "industrial-air",
+    "url": "https://images.pexels.com/photos/3790150/pexels-photo-3790150.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "originalImageUrl": "https://images.pexels.com/photos/3790150/pexels-photo-3790150.jpeg",
+    "sourceUrl": "https://www.pexels.com/photo/aerial-photo-of-a-factory-3790150/",
+    "author": "Marcin Jozwiak",
+    "platform": "Pexels",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "alt": {
+      "de": "Industrieanlage mit Rauchfahnen aus der Luft",
+      "en": "Aerial view of an industrial plant with smoke plumes",
+      "fr": "Vue aérienne d’une installation industrielle et de panaches de fumée",
+      "it": "Veduta aerea di un impianto industriale con pennacchi di fumo"
+    },
+    "tags": [
+      "pollution",
+      "air",
+      "industry",
+      "energy",
+      "emissions"
+    ],
+    "checkedAt": "2026-12-08"
+  },
+  {
+    "id": "pexels-3174347",
+    "key": "landfill",
+    "url": "https://images.pexels.com/photos/3174347/pexels-photo-3174347.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "originalImageUrl": "https://images.pexels.com/photos/3174347/pexels-photo-3174347.jpeg",
+    "sourceUrl": "https://www.pexels.com/photo/bird-s-eye-view-of-landfill-3174347/",
+    "author": "Tom Fisk",
+    "platform": "Pexels",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "alt": {
+      "de": "Luftaufnahme einer grossen Deponie",
+      "en": "Aerial view of a large landfill",
+      "fr": "Vue aérienne d’une grande décharge",
+      "it": "Veduta aerea di una grande discarica"
+    },
+    "tags": [
+      "waste",
+      "pollution",
+      "resources",
+      "recycling",
+      "sustainability"
+    ],
+    "checkedAt": "2026-12-08"
+  },
+  {
+    "id": "pexels-17955368",
+    "key": "map-compass",
+    "url": "https://images.pexels.com/photos/17955368/pexels-photo-17955368/free-photo-of-a-compass-on-a-world-map.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "originalImageUrl": "https://images.pexels.com/photos/17955368/pexels-photo-17955368/free-photo-of-a-compass-on-a-world-map.jpeg",
+    "sourceUrl": "https://www.pexels.com/photo/a-compass-on-a-world-map-17955368/",
+    "author": "Aliaksei Lepik",
+    "platform": "Pexels",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "alt": {
+      "de": "Zwei Kompasse auf einer Landkarte",
+      "en": "Two compasses on a map",
+      "fr": "Deux boussoles sur une carte",
+      "it": "Due bussole su una carta geografica"
+    },
+    "tags": [
+      "maps",
+      "gis",
+      "cartography",
+      "navigation",
+      "spatial-thinking"
+    ],
+    "checkedAt": "2026-12-08"
+  },
+  {
+    "id": "pexels-7009613",
+    "key": "field-navigation",
+    "url": "https://images.pexels.com/photos/7009613/pexels-photo-7009613.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "originalImageUrl": "https://images.pexels.com/photos/7009613/pexels-photo-7009613.jpeg",
+    "sourceUrl": "https://www.pexels.com/photo/person-holding-a-map-and-compass-7009613/",
+    "author": "Tima Miroshnichenko",
+    "platform": "Pexels",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "alt": {
+      "de": "Person mit Karte und Kompass im Freien",
+      "en": "Person holding a map and compass outdoors",
+      "fr": "Personne tenant une carte et une boussole en plein air",
+      "it": "Persona con una carta e una bussola all’aperto"
+    },
+    "tags": [
+      "fieldwork",
+      "survey",
+      "outdoor",
+      "navigation",
+      "capture"
+    ],
+    "checkedAt": "2026-12-08"
+  },
+  {
+    "id": "pexels-9175123",
+    "key": "coast",
+    "url": "https://images.pexels.com/photos/9175123/pexels-photo-9175123.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "originalImageUrl": "https://images.pexels.com/photos/9175123/pexels-photo-9175123.jpeg",
+    "sourceUrl": "https://www.pexels.com/photo/aerial-photography-of-a-coast-9175123/",
+    "author": "Artem Zykin",
+    "platform": "Pexels",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "alt": {
+      "de": "Klippen und blaues Meer aus der Luft",
+      "en": "Aerial view of coastal cliffs and blue sea",
+      "fr": "Vue aérienne de falaises côtières et de la mer bleue",
+      "it": "Veduta aerea di scogliere costiere e mare blu"
+    },
+    "tags": [
+      "coast",
+      "ocean",
+      "erosion",
+      "marine",
+      "water"
+    ],
+    "checkedAt": "2026-12-08"
+  },
+  {
+    "id": "pexels-9263137",
+    "key": "desert",
+    "url": "https://images.pexels.com/photos/9263137/pexels-photo-9263137.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "originalImageUrl": "https://images.pexels.com/photos/9263137/pexels-photo-9263137.jpeg",
+    "sourceUrl": "https://www.pexels.com/photo/sand-dunes-in-the-desert-9263137/",
+    "author": "Mahdi Akhlaghi",
+    "platform": "Pexels",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "alt": {
+      "de": "Sanddünen unter blauem Himmel",
+      "en": "Sand dunes beneath a blue sky",
+      "fr": "Dunes de sable sous un ciel bleu",
+      "it": "Dune di sabbia sotto un cielo blu"
+    },
+    "tags": [
+      "desert",
+      "arid",
+      "desertification",
+      "climate",
+      "dunes"
+    ],
+    "checkedAt": "2026-12-08"
+  },
+  {
+    "id": "pexels-4570838",
+    "key": "port",
+    "url": "https://images.pexels.com/photos/4570838/pexels-photo-4570838.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "originalImageUrl": "https://images.pexels.com/photos/4570838/pexels-photo-4570838.jpeg",
+    "sourceUrl": "https://www.pexels.com/photo/cargo-containers-in-a-port-4570838/",
+    "author": "James Heming",
+    "platform": "Pexels",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "alt": {
+      "de": "Container, Kräne und Schiffe im Hafen von Barcelona",
+      "en": "Containers, cranes and ships in Barcelona harbour",
+      "fr": "Conteneurs, grues et navires dans le port de Barcelone",
+      "it": "Container, gru e navi nel porto di Barcellona"
+    },
+    "tags": [
+      "trade",
+      "globalisation",
+      "transport",
+      "logistics",
+      "economy"
+    ],
+    "checkedAt": "2026-12-08"
+  },
+  {
+    "id": "pexels-8770487",
+    "key": "flood-bern",
+    "url": "https://images.pexels.com/photos/8770487/pexels-photo-8770487.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "originalImageUrl": "https://images.pexels.com/photos/8770487/pexels-photo-8770487.jpeg",
+    "sourceUrl": "https://www.pexels.com/photo/drone-footage-of-heavy-flood-in-a-town-8770487/",
+    "author": "Christian Wasserfallen",
+    "platform": "Pexels",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "alt": {
+      "de": "Hochwasser an einer historischen Brücke in Bern",
+      "en": "Floodwater at a historic bridge in Bern",
+      "fr": "Crue près d’un pont historique à Berne",
+      "it": "Piena presso un ponte storico a Berna"
+    },
+    "tags": [
+      "flood",
+      "river",
+      "water",
+      "hazards",
+      "switzerland"
+    ],
+    "checkedAt": "2026-12-08"
+  },
+  {
+    "id": "pexels-6005031",
+    "key": "rainforest-landscape",
+    "url": "https://images.pexels.com/photos/6005031/pexels-photo-6005031.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "originalImageUrl": "https://images.pexels.com/photos/6005031/pexels-photo-6005031.jpeg",
+    "sourceUrl": "https://www.pexels.com/photo/photo-of-a-forest-during-daytime-6005031/",
+    "author": "Alesia Kozik",
+    "platform": "Pexels",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "alt": {
+      "de": "Grüne tropische Waldlandschaft auf Bali",
+      "en": "Green tropical forest landscape in Bali",
+      "fr": "Paysage de forêt tropicale verdoyante à Bali",
+      "it": "Paesaggio di foresta tropicale verde a Bali"
+    },
+    "tags": [
+      "rainforest",
+      "forest",
+      "biodiversity",
+      "biomes",
+      "ecosystem"
+    ],
+    "checkedAt": "2026-12-08"
+  },
+  {
+    "id": "pexels-6363721",
+    "key": "forest-conservation",
+    "url": "https://images.pexels.com/photos/6363721/pexels-photo-6363721.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "originalImageUrl": "https://images.pexels.com/photos/6363721/pexels-photo-6363721.jpeg",
+    "sourceUrl": "https://www.pexels.com/photo/a-sign-beside-a-narrow-path-in-the-woods-6363721/",
+    "author": "Magda Ehlers",
+    "platform": "Pexels",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "alt": {
+      "de": "Schmaler Waldweg mit Naturschutzhinweis",
+      "en": "Narrow forest path with a conservation sign",
+      "fr": "Sentier forestier étroit avec panneau de protection de la nature",
+      "it": "Sentiero stretto nel bosco con cartello di tutela della natura"
+    },
+    "tags": [
+      "biodiversity",
+      "forest",
+      "conservation",
+      "fieldwork",
+      "habitat"
+    ],
+    "checkedAt": "2026-12-08"
+  },
+  {
+    "id": "pexels-15211443",
+    "key": "storm",
+    "url": "https://images.pexels.com/photos/15211443/pexels-photo-15211443/free-photo-of-storm-clouds-approaching-sunny-field.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "originalImageUrl": "https://images.pexels.com/photos/15211443/pexels-photo-15211443/free-photo-of-storm-clouds-approaching-sunny-field.jpeg",
+    "sourceUrl": "https://www.pexels.com/photo/storm-clouds-approaching-sunny-field-15211443/",
+    "author": "Péter Kövesi",
+    "platform": "Pexels",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "alt": {
+      "de": "Dunkle Gewitterwolken über einem sonnenbeschienenen Feld",
+      "en": "Dark storm clouds above a sunlit field",
+      "fr": "Nuages d’orage sombres au-dessus d’un champ ensoleillé",
+      "it": "Nubi temporalesche scure sopra un campo illuminato dal sole"
+    },
+    "tags": [
+      "weather",
+      "storm",
+      "climate",
+      "atmosphere",
+      "hazards"
+    ],
+    "checkedAt": "2026-12-08"
+  },
+  {
+    "id": "pexels-96865",
+    "key": "drought",
+    "url": "https://images.pexels.com/photos/96865/pexels-photo-96865.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "originalImageUrl": "https://images.pexels.com/photos/96865/pexels-photo-96865.jpeg",
+    "sourceUrl": "https://www.pexels.com/photo/dry-ground-barren-land-96865/",
+    "author": "Markus Spiske",
+    "platform": "Pexels",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "alt": {
+      "de": "Ausgetrockneter Boden mit tiefen Rissen",
+      "en": "Dried soil with deep cracks",
+      "fr": "Sol desséché marqué de profondes fissures",
+      "it": "Suolo secco con crepe profonde"
+    },
+    "tags": [
+      "drought",
+      "soil",
+      "water",
+      "climate",
+      "desertification"
+    ],
+    "checkedAt": "2026-12-08"
+  },
+  {
+    "id": "pexels-586056",
+    "key": "satellite",
+    "url": "https://images.pexels.com/photos/586056/pexels-photo-586056.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "originalImageUrl": "https://images.pexels.com/photos/586056/pexels-photo-586056.jpeg",
+    "sourceUrl": "https://www.pexels.com/photo/white-outer-space-satellite-586056/",
+    "author": "SpaceX",
+    "platform": "Pexels",
+    "license": "CC0",
+    "licenseUrl": "https://www.pexels.com/creative-commons-images/",
+    "alt": {
+      "de": "Satellit über der Erde und Wolken",
+      "en": "Satellite above Earth and clouds",
+      "fr": "Satellite au-dessus de la Terre et des nuages",
+      "it": "Satellite sopra la Terra e le nuvole"
+    },
+    "tags": [
+      "remote-sensing",
+      "satellite",
+      "earth",
+      "mapping",
+      "global"
+    ],
+    "checkedAt": "2026-12-08"
+  },
+  {
+    "id": "pexels-35105428",
+    "key": "renewable-energy",
+    "url": "https://images.pexels.com/photos/35105428/pexels-photo-35105428/free-photo-of-aerial-view-of-wind-turbines-and-solar-panels.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "originalImageUrl": "https://images.pexels.com/photos/35105428/pexels-photo-35105428/free-photo-of-aerial-view-of-wind-turbines-and-solar-panels.jpeg",
+    "sourceUrl": "https://www.pexels.com/photo/aerial-view-of-wind-turbines-and-solar-panels-35105428/",
+    "author": "Quang Nguyen Vinh",
+    "platform": "Pexels",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "alt": {
+      "de": "Windräder und Solarmodule in einer weiten Landschaft",
+      "en": "Wind turbines and solar panels across a broad landscape",
+      "fr": "Éoliennes et panneaux solaires dans un vaste paysage",
+      "it": "Turbine eoliche e pannelli solari in un ampio paesaggio"
+    },
+    "tags": [
+      "energy",
+      "renewables",
+      "wind",
+      "solar",
+      "sustainability"
+    ],
+    "checkedAt": "2026-12-08"
+  },
+  {
+    "id": "pexels-15808837",
+    "key": "earthquake-damage",
+    "url": "https://images.pexels.com/photos/15808837/pexels-photo-15808837.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "originalImageUrl": "https://images.pexels.com/photos/15808837/pexels-photo-15808837.jpeg",
+    "sourceUrl": "https://www.pexels.com/photo/damaged-residential-building-15808837/",
+    "author": "Baset Alhasan",
+    "platform": "Pexels",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "alt": {
+      "de": "Erdbebenschäden an einem Wohngebäude in Gaziantep",
+      "en": "Earthquake damage to a residential building in Gaziantep",
+      "fr": "Dégâts causés par un séisme à un immeuble résidentiel à Gaziantep",
+      "it": "Danni da terremoto a un edificio residenziale a Gaziantep"
+    },
+    "tags": [
+      "earthquake",
+      "hazards",
+      "tectonics",
+      "building",
+      "risk"
+    ],
+    "checkedAt": "2026-12-08"
+  },
+  {
+    "id": "pexels-20446600",
+    "key": "alpine-landscape",
+    "url": "https://images.pexels.com/photos/20446600/pexels-photo-20446600/free-photo-of-beautiful-landscape-of-the-alps-in-switzerland.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "originalImageUrl": "https://images.pexels.com/photos/20446600/pexels-photo-20446600/free-photo-of-beautiful-landscape-of-the-alps-in-switzerland.jpeg",
+    "sourceUrl": "https://www.pexels.com/photo/beautiful-landscape-of-the-alps-in-switzerland-20446600/",
+    "author": "Ákos Szűcs",
+    "platform": "Pexels",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "alt": {
+      "de": "Felsige Berglandschaft mit grünen Hängen in den Schweizer Alpen",
+      "en": "Rocky mountain landscape with green slopes in the Swiss Alps",
+      "fr": "Paysage montagneux rocheux et versants verts dans les Alpes suisses",
+      "it": "Paesaggio montano roccioso con pendii verdi nelle Alpi svizzere"
+    },
+    "tags": [
+      "mountains",
+      "alps",
+      "switzerland",
+      "geology",
+      "landscape"
+    ],
+    "checkedAt": "2026-12-08"
+  },
+  {
+    "id": "pexels-16788403",
+    "key": "temperate-river",
+    "url": "https://images.pexels.com/photos/16788403/pexels-photo-16788403/free-photo-of-river-with-forest-around.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "originalImageUrl": "https://images.pexels.com/photos/16788403/pexels-photo-16788403/free-photo-of-river-with-forest-around.jpeg",
+    "sourceUrl": "https://www.pexels.com/photo/river-with-forest-around-16788403/",
+    "author": "Philipp",
+    "platform": "Pexels",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "alt": {
+      "de": "Die Saar windet sich durch bewaldete Hügel bei Mettlach",
+      "en": "The Saar River winds through wooded hills near Mettlach",
+      "fr": "La Sarre serpente entre des collines boisées près de Mettlach",
+      "it": "Il fiume Saar serpeggia tra colline boscose presso Mettlach"
+    },
+    "tags": [
+      "river",
+      "water",
+      "catchment",
+      "temperate",
+      "hydrology",
+      "meander"
+    ],
+    "checkedAt": "2026-12-08"
+  },
+  {
+    "id": "pexels-36126194",
+    "key": "urban-park",
+    "url": "https://images.pexels.com/photos/36126194/pexels-photo-36126194/free-photo-of-urban-park-with-red-brick-path-and-trees.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "originalImageUrl": "https://images.pexels.com/photos/36126194/pexels-photo-36126194/free-photo-of-urban-park-with-red-brick-path-and-trees.jpeg",
+    "sourceUrl": "https://www.pexels.com/photo/urban-park-with-red-brick-path-and-trees-36126194/",
+    "author": "Adrien Olichon",
+    "platform": "Pexels",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "alt": {
+      "de": "Stadtpark mit Bäumen, Weg und angrenzenden Wohnhäusern",
+      "en": "Urban park with trees, a path and neighbouring homes",
+      "fr": "Parc urbain avec arbres, chemin et immeubles résidentiels voisins",
+      "it": "Parco urbano con alberi, sentiero e abitazioni vicine"
+    },
+    "tags": [
+      "urban",
+      "park",
+      "trees",
+      "climate",
+      "green-space",
+      "planning"
+    ],
+    "checkedAt": "2026-12-08"
+  },
+  {
+    "id": "pexels-15071433",
+    "key": "open-pit-mine",
+    "url": "https://images.pexels.com/photos/15071433/pexels-photo-15071433/free-photo-of-mine-in-rocky-mountains.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "originalImageUrl": "https://images.pexels.com/photos/15071433/pexels-photo-15071433/free-photo-of-mine-in-rocky-mountains.jpeg",
+    "sourceUrl": "https://www.pexels.com/photo/mine-in-rocky-mountains-15071433/",
+    "author": "Enrique",
+    "platform": "Pexels",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "alt": {
+      "de": "Grosser Tagebau mit Gesteinsschichten und Maschinen",
+      "en": "Large open-pit mine with rock layers and machinery",
+      "fr": "Grande mine à ciel ouvert avec couches de roche et machines",
+      "it": "Grande miniera a cielo aperto con strati di roccia e macchinari"
+    },
+    "tags": [
+      "mining",
+      "resources",
+      "geology",
+      "industry",
+      "land-use"
+    ],
+    "checkedAt": "2026-12-08"
+  },
+  {
+    "id": "pexels-3157890",
+    "key": "coral-reef",
+    "url": "https://images.pexels.com/photos/3157890/pexels-photo-3157890.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "originalImageUrl": "https://images.pexels.com/photos/3157890/pexels-photo-3157890.jpeg",
+    "sourceUrl": "https://www.pexels.com/photo/scenic-photo-of-coral-reef-3157890/",
+    "author": "Francesco Ungaro",
+    "platform": "Pexels",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "alt": {
+      "de": "Korallenriff mit Fischen unter Wasser",
+      "en": "Underwater coral reef with fish",
+      "fr": "Récif corallien avec poissons sous l’eau",
+      "it": "Barriera corallina con pesci sott’acqua"
+    },
+    "tags": [
+      "coral",
+      "reef",
+      "marine",
+      "ocean",
+      "biodiversity",
+      "climate"
+    ],
+    "checkedAt": "2026-12-08"
+  }
+]

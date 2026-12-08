@@ -1,0 +1,141 @@
+# GeoLernatlas – Recherche und Methodik
+
+Stand: 8. Dezember 2026. Schwerpunkt: Schweizer Gymnasium, ergänzend geeignete Sek I; internationale Originalmaterialien mit deutschen Kurzbeschreibungen.
+
+## Erfasster Bestand
+
+- 635 eindeutige Einzelmaterialien aus 16 Materialquellen, 13 Herkunftsländern und 7 Originalsprachen.
+- 323 Volltexte digital erschlossen; 54 weitere individuelle Lektioneninhalte eingesehen; 213 Item-Metadaten und 45 belegte Einträge ohne vollständigen Inhaltszugang.
+- 363 Materialien mit einem Gesamtwert; bei den übrigen bleibt die didaktische Struktur unzureichend belegt. Einzelwerte für Lehrplanbezug und Lernidee sind als Orientierung vorhanden.
+- 9 ergänzende Sammlungen und Lernpfade gesondert verlinkt; sie zählen nicht als Einzelmaterialien.
+- 32 Programme und Institutionen im Quellenregister, einschliesslich offener Recherchepunkte.
+
+Die Erfassung ist eine breite, nachvollziehbare Bestandsaufnahme. Eine vollständige Erfassung aller Materialien sämtlicher Distributoren und Institutionen weltweit wird nicht behauptet. Doppelte Links und erkennbare Lehrpersonen-/Lernendenfassungen sind zusammengeführt. Regionale Varianten mit eigener Aufgaben- und Datengrundlage bleiben getrennt.
+
+## Verfügbarkeitsprüfung
+
+6,480 unterschiedliche Endpunkte wurden mit lesenden HTTP-/JSON-Abfragen geprüft. Bei den Hauptressourcen sind 610 erreichbar, 10 fehlerhaft und 15 unbestätigt. Bei 262 Materialien gibt es mindestens eine Auffälligkeit in geprüften Verknüpfungen.
+
+Die Prüfung unterscheidet Dokumente, Webseiten, öffentliche ArcGIS-Items, ermittelbare eingebettete Karten und Service-Endpunkte. ArcGIS-Fehlerobjekte mit HTTP 200 zählen nicht automatisch als Erfolg. 403, fehlende Berechtigungen und Zeitüberschreitungen werden als unbestätigt behandelt. Eindeutige 404-/410-Antworten werden als nicht verfügbar markiert. Funktionierende HTTPS-Alternativen können ältere HTTP-Verweise ersetzen.
+
+Es gab keine vollständige Ausführung aller Anwendungen im Browser, keinen Test mit Schulklassen und keine kostenpflichtige GIS-Analyse. Nur namentlich erwähnte Layer ohne eindeutige URL konnten nicht durchgehend einem konkreten Dienst zugeordnet werden. Ein erreichbares Dokument belegt nicht, dass alle fachlichen Aufgaben, Daten und Berechtigungen funktionieren.
+
+Das Datum eines ArcGIS-Items ist kein Beleg für die Aktualität aller enthaltenen Datensätze. Ältere App-Vorlagen und Collector-/Classic-Anleitungen sind separat gekennzeichnet. Das veröffentlichte Prüfprotokoll enthält keine Authentifizierungsparameter.
+
+### Hauptressourcen mit eindeutigem Fehler
+
+| Material | Anbieter | Originalverweis |
+|---|---|---|
+| Berliner Silvester: Party und Feinstaub | Esri Schweiz / Esri Deutschland | [Quelle](https://arcg.is/1um9z5) |
+| Erste Schritte mit ArcGIS Online | Esri France – Éducation | [Quelle](https://education.esrifrance.fr/iso_upload/ArcGIS%20Online%20-%201er%20pas%20_2.pdf) |
+| Erste Schritte mit ArcGIS Dashboards | Esri France – Éducation | [Quelle](https://education.esrifrance.fr/iso_upload/ArcGIS%20Dashboards%20-%201er%20pas%20_0.pdf) |
+| ArcGIS Online starten | Esri France – Éducation | [Quelle](https://education.esrifrance.fr/iso_upload/ArcGIS%20Online%20-%20Lancer%20ArcGIS%20Online_0.pdf) |
+| Die Oberfläche von ArcGIS Online | Esri France – Éducation | [Quelle](https://education.esrifrance.fr/iso_upload/ArcGIS%20Online%20-%20L%E2%80%99interface%20ArcGIS%20Online.pdf) |
+| Einen Layer in Map Viewer hinzufügen | Esri France – Éducation | [Quelle](https://education.esrifrance.fr/iso_upload/ArcGIS%20Online%20-%20Ajouter%20une%20couche%20dans%20la%20carte(MapViewer).pdf) |
+| Einen eigenen Layer erstellen | Esri France – Éducation | [Quelle](https://education.esrifrance.fr/iso_upload/ArcGIS%20Online%20-%20ArcGIS%20Online%20-%20Cr%C3%A9er%20une%20couche.pdf) |
+| Ein Attributfeld hinzufügen | Esri France – Éducation | [Quelle](https://education.esrifrance.fr/iso_upload/ArcGIS%20Online%20-%20ArcGIS%20Online%20-%20Ajouter%20un%20champ%20dans%20une%20couche.pdf) |
+| Erdbeben und Plattentektonik untersuchen | Royal Geographical Society – Schulressourcen | [Quelle](http://www.esriuk.com/~/media/esri-uk/Schools/3Earthquakes%20volcanoes%20and%20plate%20tectonics%20in%20ArcGIS%20Online.pdf?la=en) |
+| Kriminalitätsdaten mit GIS analysieren | Royal Geographical Society – Schulressourcen | [Quelle](http://www.esriuk.com/~/media/esri-uk/Schools/5Analysing%20crime%20data%20in%20Maps%20for%20Office%20and%20ArcGIS%20Online.pdf?la=en) |
+
+## Bewertungsraster
+
+Gesamtwert = 20 × (0.35 × Lehrplanbezug + 0.20 × geografische Lernidee + 0.25 × didaktische Struktur + 0.20 × Umsetzbarkeit). Die Teilwerte reichen von 1 bis 5; nur bei vier beurteilbaren Kriterien entsteht ein Gesamtwert.
+
+| Kriterium | 1 | 3 | 5 |
+|---|---|---|---|
+| Lehrplanbezug | Kaum geografischer Anschluss | Brauchbare Methode oder Randthema | Direkter Bezug zu geografischen Schweizer Lerngebieten |
+| Lernidee | Bedienfolge ohne fachliche Frage | Beschreibende Kartenarbeit | Begründete Untersuchung, Hypothesenprüfung oder Entscheidung |
+| Didaktik | Kaum Aufgabenstruktur | Nachvollziehbarer Ablauf | Ziele, gestufte Aufgaben und Reflexion bzw. Sicherung |
+| Umsetzbarkeit | Erhebliche technische Hürden | Übersetzung, Anmeldung oder Anpassung nötig | Klarer Zugang und überschaubarer aktueller Ablauf |
+
+Die Einordnung ist regelgestützt und redaktionell ergänzt. Es gab keine unabhängige Doppelbewertung und keinen gemessenen Lernerfolg. Bekannte Zugriffsunsicherheiten gehen in die Umsetzbarkeit ein; entsprechende Werte sind vorläufig. Bei reinen Kartenmetadaten wird kein vollständiger didaktischer Gesamtwert erfunden.
+
+## Schweizer Lehrplanbezug und Lernziele
+
+- Gymnasium: [EDK-Rahmenlehrplan 2024](https://edudoc.ch/record/232281/files/Rahmenlehrplan-maturitatsschulen.pdf); Zuordnung zu geografischen Lerngebieten.
+- Sek I: [Lehrplan 21, RZG](https://zh.lehrplan.ch/index.php?code=b%7C6%7C4); redaktionelle Zuordnung auf Kompetenzebene.
+- Gym 1–4 bezeichnet die vier Jahre vor der Maturität. Es gibt keine behauptete einheitliche nationale Jahresabfolge; kantonale und schulische Lehrpläne bleiben massgeblich.
+- PER und Tessiner Piano di studio wurden nicht vollständig auf Einzelcode-Ebene abgebildet.
+- Kognitive Ziele sind überprüfbare Vorschläge nach der revidierten Bloom-Taxonomie. Affektive Ziele bezeichnen ein didaktisches Potenzial, keine nachgewiesene Einstellungsänderung. Psychomotorische Ziele werden nur für tatsächlich vorgesehene praktische Feldarbeit vorgeschlagen.
+- Referenzen: [Carnegie Mellon](https://www.cmu.edu/teaching/designteach/design/bloomsTaxonomy.html), [APA](https://dictionary.apa.org/blooms-taxonomy).
+
+## Dauer, Schwierigkeit, Credits
+
+45 Minuten bilden eine Schweizer Unterrichtslektion. Wenn die Quelle nur eine ausländische Lektion nennt, bleibt eine Umrechnung eine Planungsschätzung. Fehlende Dauerangaben bleiben offen. Vorbereitung, Präsentation oder Feld-Halbtage werden bei belegter Quelle gesondert genannt. GIS- und Themenanspruch sowie Bildschirmanteil sind redaktionelle Schätzungen.
+
+Creditwerte eines Arbeitsblatts sind Schätzungen des Herausgebers, keine garantierten aktuellen Klassensummen. Ohne bekannte Werkzeuge, Datenmengen, Wiederholungen und Speicherdauer gibt es keinen belastbaren Gesamtwert. Reine Kartenbetrachtung ist von eigenen Analysen und Hosting getrennt. Aktuelle Referenzen: [Credits und Speicher](https://doc.esri.com/en/arcgis-online/latest/administer/credits.html), [Analysewerkzeuge](https://doc.esri.com/en/arcgis-online/latest/analyze/credits-analysis-mv.html).
+
+## Quellenregister
+
+| Quelle / Programm | Land | Einzelmaterialien | Umfang |
+|---|---|---:|---|
+| [Esri Schweiz / Esri Deutschland](https://www.esri.ch/de-ch/schulprogramm/unterrichtsmaterial) | Schweiz / Deutschland | 32 | Einzelmaterialien erschlossen |
+| [Esri UK / Teach with GIS](https://teachwithgis.co.uk/pages/archive) | Vereinigtes Königreich | 98 | Öffentlicher Katalog erschlossen |
+| [Esri Nederland](https://www.esri.nl/nl-nl/onderwijs/arcgis-voor-op-school/lesmateriaal) | Niederlande | 37 | Materialseite erschlossen |
+| [Esri Canada – K–12](https://k12.esri.ca/) | Kanada | 17 | Teilbestand erschlossen |
+| [Esri GeoInquiries](https://www.esri.com/en-us/industries/k-12-education/your-role/teachers/geoinquiries) | USA | 52 | Geografieauswahl vertieft |
+| [Esri Australia – GIS for Schools](https://esriaustralia.com.au/community/education/classroom-learning-materials) | Australien | 83 | Öffentlicher Katalog erschlossen |
+| [Eagle Technology – GIS in Schools NZ](https://gisinschools.eagle.co.nz/) | Neuseeland | 70 | Öffentliche Unterrichtsitems erschlossen |
+| [Esri India – GeoInquiries](https://www.esri.in/en-in/industries/education/programs/schools/overview) | Indien | 6 | GeoInquiry-PDFs erschlossen |
+| [SkoleGIS / Geoinfo](https://www.skolegis.dk/) | Dänemark | 22 | Materialseite erschlossen |
+| [Esri España / Atlas Digital Escolar](https://colegios.esri.es/recursos/) | Spanien | 134 | Kartenkatalog erschlossen |
+| [Esri – Learn ArcGIS](https://learn.arcgis.com/en/gallery/) | USA / international | 20 | Geografieauswahl vertieft |
+| [PHBern – IdeenSet](https://www.phbern.ch/dienstleistungen/unterrichtsmedien/ideenset-raeume-erforschen-ii/arcgis-online) | Schweiz | 9 | Öffentliche Beschreibungen erschlossen |
+| [Esri France – Éducation](https://www.esrifrance.fr/fr-fr/solutions/secteurs-d-activite/education/tutoriels) | Frankreich | 7 | Teilbestand und Linkfehler dokumentiert |
+| [Esri Sverige / Liber Kartatlas](https://www.esri.se/sv-se/branscher/utbildning/skolor) | Schweden | 0 | Programm nachgewiesen; Einzelerfassung offen |
+| [Esri South Africa – FundaLula](https://www.esri-southafrica.com/fundalula/) | Südafrika | 0 | Programm nachgewiesen; Materialien offen |
+| [Esri Colombia – Colegios](https://www.esri.co/es-co/sectores/educacion/colegios/recursos-arcgis-para-colegios) | Kolumbien | 0 | Sammlung nachgewiesen; Einzelerfassung offen |
+| [Esri Finland – GIS for Schools](https://www.esri.fi/fi-fi/toimialat/oppilaitokset/koulut/ohjeita) | Finnland | 14 | Schulmaterialseite erschlossen |
+| [Royal Geographical Society – Schulressourcen](https://www.rgs.org/schools/resources-for-schools/arcgis-online-resources) | Vereinigtes Königreich | 9 | ArcGIS-Ressourcenliste erschlossen |
+| [National Geographic Society / Esri MapMaker](https://education.nationalgeographic.org/resource/guided-mapmaker-lessons-world-cultures-Geography/) | USA / international | 25 | Geografie- und Earth-Science-Lernbausteine erschlossen |
+| [Esri Japan – GIS in the Classroom / GIS Cards](https://www.esrij.com/programs/k-12-grant/) | Japan | 0 | Programm und Portale belegt; Einzelerfassung offen |
+| [Esri Portugal – SIG para Escolas](https://escolas-edu-pt.hub.arcgis.com/) | Portugal | 0 | Schul-Hub belegt; Einzelerfassung offen |
+| [Schulprogramm Österreich](https://ageobox.maps.arcgis.com/home/index.html) | Österreich | 0 | Offiziell verlinktes Programm; Recherche offen |
+| [Schulprogramm Bulgarien](https://teach-with-gis-bulgaria-esribulgaria.hub.arcgis.com/) | Bulgarien | 0 | Offiziell verlinktes Programm; Recherche offen |
+| [Schulprogramm Zypern](https://gis4greekschools.maps.arcgis.com/home/index.html) | Zypern | 0 | Offiziell verlinktes Programm; Recherche offen |
+| [Schulprogramm Tschechien](https://www.arcdata.cz/cs-cz/oborova-reseni/vzdelavani/prehled?rsource=https%3A%2F%2Fwww.arcdata.cz%2Fskoly) | Tschechien | 0 | Offiziell verlinktes Programm; Recherche offen |
+| [Schulprogramm Estland](http://giskoolis.maps.arcgis.com/home/index.html) | Estland | 0 | Offiziell verlinktes Programm; Recherche offen |
+| [Schulprogramm Griechenland](https://gis4greekschools.maps.arcgis.com/home/index.html) | Griechenland | 0 | Offiziell verlinktes Programm; Recherche offen |
+| [Schulprogramm Irland](https://schools.esri-ireland.ie/) | Irland | 0 | Offiziell verlinktes Programm; Recherche offen |
+| [Schulprogramm Lettland](https://www.gisbaltic.eu/lv-lv/resursi/skolas) | Lettland | 0 | Offiziell verlinktes Programm; Recherche offen |
+| [Schulprogramm Litauen](https://www.gisbaltic.eu/lt-lt/gis-mokykla) | Litauen | 0 | Offiziell verlinktes Programm; Recherche offen |
+| [Schulprogramm Rumänien](https://educatie.maps.arcgis.com/home/index.html) | Rumänien | 0 | Offiziell verlinktes Programm; Recherche offen |
+| [Schulprogramm Ukraine](https://schools-esri-ukraine.hub.arcgis.com/) | Ukraine | 0 | Offiziell verlinktes Programm; Recherche offen |
+
+### Offene oder eingeschränkte Bereiche
+
+- **Esri UK / Teach with GIS:** Öffentlicher Ressourcenkatalog und ArcGIS-Items erschlossen. Enthält Unterrichtsressourcen, Atlanten und thematische Karten. Einige Bestandsdaten stammen aus älteren Zählungen; zusätzliche Schulportal-Inhalte können fehlen.
+- **Esri Canada – K–12:** Individuelle aktuelle StoryMaps über offizielle Bildungsbeiträge erschlossen. Englisch/französische Fassungen nach Möglichkeit zusammengeführt. Der aktuelle Resource Finder und sein Classic-Archiv meldeten beim Abruf HTTP 503. Der indexierte Altbestand wurde nicht als vollständig geprüfter aktueller Katalog übernommen; die Einzelerfassung bleibt deshalb unvollständig.
+- **Esri GeoInquiries:** 52 verfügbare Einzelmodule aus geografisch relevanten GeoInquiries-Sammlungen mit aktuellen Lehrer-PDFs. Acht als nicht verfügbar markierte Umweltmodule stehen nicht als nutzbare Lektion im Katalog; andere Fächer sind nicht vollständig erfasst.
+- **Esri – Learn ArcGIS:** Gezielte Auswahl kurzer, geografisch relevanter Tutorials mit browserbasierten Werkzeugen. Der professionelle Gesamtkatalog umfasst wesentlich mehr Tutorials und wurde nicht als K–12-Lehrplan ausgegeben.
+- **PHBern – IdeenSet:** Neun eigenständige geografische Materialien. Öffentliche Beschreibungen zugänglich, verlinkte SharePoint-Dateien teilweise blockiert. Starke Schweizer Raumbezüge; Collector-Anleitungen benötigen eine technische Übertragung.
+- **Esri France – Éducation:** Sieben grundlegende französische PDF-Tutorien individuell erfasst. Diese veröffentlichten Downloadlinks meldeten beim Abruf 404. Der weiterführende Katalog mit 16 Seiten ist noch nicht vollständig erschlossen.
+- **Esri Sverige / Liber Kartatlas:** Offizielles Schulprogramm, Unterrichtsverweise und Liber Kartatlas nachgewiesen. Weiterleitungen zu internationalen Sammlungen; schwedische Einzelaufgaben noch nicht vollständig erschlossen.
+- **Esri South Africa – FundaLula:** Geografieprogramm für Grades 10–12 mit Kartenarbeit, Fernerkundung und GIS; auch offline einsetzbar. Kein vollständig öffentlich auslesbarer Einzelunterrichtskatalog erfasst.
+- **Esri Colombia – Colegios:** Offizielle Ressourcenseite für Schulen und internationale Lernpfade nachgewiesen. Dynamischer Katalog noch nicht vollständig auf Einzelmaterialebene erschlossen; doppelte internationale Ressourcen nicht zusätzlich gezählt.
+- **Esri Japan – GIS in the Classroom / GIS Cards:** Offizielles Schulprogramm und die verlinkten Unterrichtsportale geprüft. Die öffentliche Suche der GIS-Card-Kataloggruppe lieferte keine frei sichtbaren Einzelitems; daraus folgt keine Aussage über das Angebot nach Registrierung.
+- **Esri Portugal – SIG para Escolas:** Offizieller Schul-Hub mit Ressourcengalerien nachgewiesen. Einzelunterrichtsressourcen sind in dieser Fassung noch nicht zuverlässig erschlossen; reine Layoutbilder wurden ausgeschlossen.
+- **Schulprogramm Österreich:** Als Landesprogramm im offiziellen Esri-Schulprogrammverzeichnis Europa verlinkt. Einzelne Unterrichtsmaterialien noch nicht systematisch erschlossen oder didaktisch bewertet. Dieser Nachweis ist keine Behauptung eines vollständigen öffentlichen Lektionenkatalogs.
+- **Schulprogramm Bulgarien:** Als Landesprogramm im offiziellen Esri-Schulprogrammverzeichnis Europa verlinkt. Einzelne Unterrichtsmaterialien noch nicht systematisch erschlossen oder didaktisch bewertet. Dieser Nachweis ist keine Behauptung eines vollständigen öffentlichen Lektionenkatalogs.
+- **Schulprogramm Zypern:** Als Landesprogramm im offiziellen Esri-Schulprogrammverzeichnis Europa verlinkt. Einzelne Unterrichtsmaterialien noch nicht systematisch erschlossen oder didaktisch bewertet. Dieser Nachweis ist keine Behauptung eines vollständigen öffentlichen Lektionenkatalogs.
+- **Schulprogramm Tschechien:** Als Landesprogramm im offiziellen Esri-Schulprogrammverzeichnis Europa verlinkt. Einzelne Unterrichtsmaterialien noch nicht systematisch erschlossen oder didaktisch bewertet. Dieser Nachweis ist keine Behauptung eines vollständigen öffentlichen Lektionenkatalogs.
+- **Schulprogramm Estland:** Als Landesprogramm im offiziellen Esri-Schulprogrammverzeichnis Europa verlinkt. Einzelne Unterrichtsmaterialien noch nicht systematisch erschlossen oder didaktisch bewertet. Dieser Nachweis ist keine Behauptung eines vollständigen öffentlichen Lektionenkatalogs.
+- **Schulprogramm Griechenland:** Als Landesprogramm im offiziellen Esri-Schulprogrammverzeichnis Europa verlinkt. Einzelne Unterrichtsmaterialien noch nicht systematisch erschlossen oder didaktisch bewertet. Dieser Nachweis ist keine Behauptung eines vollständigen öffentlichen Lektionenkatalogs.
+- **Schulprogramm Irland:** Als Landesprogramm im offiziellen Esri-Schulprogrammverzeichnis Europa verlinkt. Einzelne Unterrichtsmaterialien noch nicht systematisch erschlossen oder didaktisch bewertet. Dieser Nachweis ist keine Behauptung eines vollständigen öffentlichen Lektionenkatalogs.
+- **Schulprogramm Lettland:** Als Landesprogramm im offiziellen Esri-Schulprogrammverzeichnis Europa verlinkt. Einzelne Unterrichtsmaterialien noch nicht systematisch erschlossen oder didaktisch bewertet. Dieser Nachweis ist keine Behauptung eines vollständigen öffentlichen Lektionenkatalogs.
+- **Schulprogramm Litauen:** Als Landesprogramm im offiziellen Esri-Schulprogrammverzeichnis Europa verlinkt. Einzelne Unterrichtsmaterialien noch nicht systematisch erschlossen oder didaktisch bewertet. Dieser Nachweis ist keine Behauptung eines vollständigen öffentlichen Lektionenkatalogs.
+- **Schulprogramm Rumänien:** Als Landesprogramm im offiziellen Esri-Schulprogrammverzeichnis Europa verlinkt. Einzelne Unterrichtsmaterialien noch nicht systematisch erschlossen oder didaktisch bewertet. Dieser Nachweis ist keine Behauptung eines vollständigen öffentlichen Lektionenkatalogs.
+- **Schulprogramm Ukraine:** Als Landesprogramm im offiziellen Esri-Schulprogrammverzeichnis Europa verlinkt. Einzelne Unterrichtsmaterialien noch nicht systematisch erschlossen oder didaktisch bewertet. Dieser Nachweis ist keine Behauptung eines vollständigen öffentlichen Lektionenkatalogs.
+
+## Rechte und Datenweitergabe
+
+Originalmaterialien verbleiben bei den Herausgebern. Der Katalog enthält eigene Kurzbeschreibungen, Metadaten, Links und redaktionelle Einordnungen; er spiegelt keine vollständigen fremden Arbeitsblätter. Nutzungsbedingungen sind bei den Originalquellen zu prüfen. CSV und JSON lassen sich über die Website exportieren. Merkliste und Vergleich bleiben im Browser.
+
+
+## Mehrsprachige Globusfassung
+
+Website, Titel und Kurztexte: Deutsch, Englisch, Französisch und Italienisch. Konkrete Lernziele werden nur aus beschriebenen Aufgaben abgeleitet; generische affektive und psychomotorische Standardziele wurden entfernt. 33 konkrete Ziele sind für 26 Ressourcen erhalten. 29 feste Pexels-Fotos dienen als Symbolbilder mit verlinkten Quellen und Lizenzen.
+
+320 Materialien haben einen belegbaren Inhaltsort (351 Bezugspunkte), 240 sind weltweit ausgerichtet, 75 bleiben ohne klare Verortung. Herausgeberland und Inhaltsort sind getrennt. Länder und Regionen erhalten ungefähre Bezugspunkte, keine behaupteten genauen Untersuchungsorte. Der Globus verwendet ArcGIS Maps SDK 5.2.10; bei fehlendem WebGL2 erscheint ein interaktiver orthografischer SVG-Ersatzglobus mit frei nutzbaren Natural-Earth-Landflächen.
+
+Die Listenansicht, Suche, Filter, Vergleich und Exporte bleiben erhalten. Linkprüfungen wurden in dieser Gestaltungsrunde nicht erneut vollständig durchgeführt; der Prüfstand bleibt 8. Dezember 2026.
