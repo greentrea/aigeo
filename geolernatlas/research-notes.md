@@ -1,4 +1,4 @@
-# GeoLernatlas · Erweiterung vom 9. Dezember 2026
+# GeoLesson Atlas · Erweiterung vom 9. Dezember 2026
 
 676 individuelle Materialien; 41 neu recherchierte Ergänzungen aus Norwegen, Kolumbien/Ecuador, Südafrika, Japan, Hongkong, Österreich, Spanien, Tschechien, den USA und Neuseeland. 27 Materialanbieter und 51 Programme/Institutionen im Quellenregister. Breite Bestandsaufnahme, keine vollständige Welterhebung.
 
@@ -35,7 +35,7 @@ Im Cloud-Browser geprüft: Fünfercluster auffächern, grosse Cluster durchblät
 
 Frühere Notizen bleiben als ursprüngliche Bestandsaufnahme erhalten; aktuelle Zahlen stehen oben.
 
-<!-- Previous research snapshot --># GeoLernatlas – Recherche und Methodik
+<!-- Previous research snapshot --># GeoLesson Atlas – Recherche und Methodik
 
 Stand: 8. Dezember 2026. Schwerpunkt: Schweizer Gymnasium, ergänzend geeignete Sek I; internationale Originalmaterialien mit deutschen Kurzbeschreibungen.
 

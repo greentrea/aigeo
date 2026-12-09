@@ -1,4 +1,4 @@
-# GeoLernatlas
+# GeoLesson Atlas
 
 676 individual GIS teaching resources for Swiss Gymnasium geography and suitable Sek I classes.
 27 material providers; 51 programmes/institutions researched, 8–9 December 2026.
