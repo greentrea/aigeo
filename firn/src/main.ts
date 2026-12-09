@@ -240,7 +240,7 @@ function renderTimeControls(){
  const nav=scene.imageryNavigation.state,images=imageryEpochs(),recordYears=currentRecordYears(),context=scene.getImageryContext();renderPlayButton();
  $('#reference-controls').hidden=!visible;$('#prediction-controls').hidden=!future;$('#availability').hidden=!visible;$('#time-range-setting').hidden=future;$('.time-bar').hidden=future;
  $<HTMLInputElement>('#prediction-year').value=String(state.year);$<HTMLInputElement>('#prediction-timeline').value=String(state.year);
- $('#imagery-chip').hidden=!visible;$('#outline-chip').hidden=!visible;$<HTMLButtonElement>('#play').disabled=!(visible||future)||state.loading||(future&&!predictionReady());$<HTMLButtonElement>('#frame-export').disabled=!(visible||future)||state.mode!=='glacier'||state.loading||(future&&!predictionReady());
+ $('#imagery-chip').hidden=!visible;$('#outline-chip').hidden=!visible;$<HTMLButtonElement>('#play').disabled=!(visible||future)||state.loading||(!scene.ready&&!scene.fallback)||(future&&!predictionReady());$<HTMLButtonElement>('#frame-export').disabled=!(visible||future)||state.mode!=='glacier'||state.loading||(future&&!predictionReady());
  $('#pin-header').hidden=!visible||timePanel===null;
  $('#pin-description').textContent=timePanel==='imagery'?'Choose an imagery date to hold independently.':timePanel==='outlines'?'Choose a real survey date to hold independently.':'Choose a measurement year to hold independently.';
  for(const key of ['records','imagery','outlines'] as const){const id=key==='records'?'record':key==='outlines'?'outline':'imagery',button=$<HTMLButtonElement>('#link-'+key);button.hidden=!visible;setMarkup(button,chainIcon(links[key]));button.setAttribute('aria-pressed',String(links[key]));button.title=links[key]?'Linked to comparison year. Click to hold this layer’s date.':'Date held independently. Click to follow the comparison year.';button.setAttribute('aria-label',`${links[key]?'Unlink':'Link'} ${key==='records'?'data and points':key==='outlines'?'outline':'imagery'} ${links[key]?'from':'to'} comparison year`);$('#'+id+'-clock').setAttribute('aria-pressed',String(visible&&timePanel===key));$('#'+id+'-track').hidden=future|| (visible?timePanel!==key:key!=='records');}
@@ -277,9 +277,9 @@ function renderTimeControls(){
  $('#time-note').textContent=!visible?future?`Scenario ${state.year} · contextual imagery target ${observedYear}`:`Source year ${state.year}`:context.matchLoading?'Loading dated imagery at the map centre…':linked.length===3?`All layers follow ${referenceYear}; actual available dates are shown below.`:linked.length?`Following ${referenceYear}: ${linked.join(', ')}. Other dates held.`:'All dates held independently.';
  $('#outline-note').hidden=!visible||state.mode==='globe';$('#outline-note').textContent=epoch?`Outline surveyed ${epoch.date}${scene.outlineTruncated?' · list may be partial':''}`:scene.outlineLoading?'Loading outline dates…':scene.outlineError?'Outline source unavailable.':!epochs.length?'No mapped outline dates for this glacier.':`No outline for ${times.outlineYear}.`;
  if(historyFrame)$('#time-note').textContent='Playback '+historyFrame.year+' · source dates are held until newer evidence is available.';
- const preload=$('#imagery-preload-status');const cached=scene.isHistoryPrepared();preload.hidden=!scene.imageryPreload.loading&&!scene.imageryPreload.failed&&!cached;preload.textContent=scene.imageryPreload.loading?`${scene.imageryPreload.phase==='frames'?'Preparing 3D years':'Preparing all years'} · ${scene.imageryPreload.progress}% · ${scene.imageryPreload.done}/${scene.imageryPreload.total} ${scene.imageryPreload.phase==='frames'?'years':'tiles'}${scene.imageryPreload.failed?' · retrying':''}`:scene.imageryPreload.failed?'Some imagery tiles are unavailable. Press Play to retry.':cached?'History ready · cached for this glacier':'';
+ const preload=$('#imagery-preload-status');const cached=scene.isHistoryPrepared();preload.hidden=!scene.imageryPreload.loading&&!scene.imageryPreload.failed&&!cached;preload.textContent=scene.imageryPreload.loading?`Caching in background · ${scene.imageryPreload.progress}% · ${scene.imageryPreload.done}/${scene.imageryPreload.total} tiles`:scene.imageryPreload.failed?'Some background tiles are unavailable; they will retry when shown.':cached?'History tiles cached for this glacier':'';
  for(const [clock,layer] of [['record','points'],['outline','outline']] as const){const on=$<HTMLInputElement>('#layer-'+layer).checked;$('#'+clock+'-clock').setAttribute('aria-pressed',String(on));$('#'+clock+'-clock').setAttribute('aria-label',(on?'Hide ':'Show ')+(layer==='points'?'monitoring points':'glacier outline'));$('#'+clock+'-clock').classList.toggle('layer-off',!on);}
- if(visible&&!state.loading&&!historyPlayer.playing&&!historyPreparation)void scene.preloadImagery().catch(()=>{});
+ if(!opening&&visible&&!state.loading&&!historyPlayer.playing&&!historyPreparation)void scene.preloadImagery().catch(()=>{});
  syncDockLayout();
  const source=$<HTMLAnchorElement>('#time-source');source.hidden=!visible;source.href=timePanel==='outlines'?'https://doi.org/10.7265/N5V98602':timePanel==='records'?FOG_DOI:nav?.sourceUrl||WAYBACK_INFO;
 
@@ -491,18 +491,19 @@ function renderGlobal() { if (state.mode !== 'globe')
  const near = nearestByYear<Row>(rows, state.year, r => r.year); const r = near.row; $('#detail-content').innerHTML = `<div class="metric-heading"><h3>Global annual mass change</h3><span>${state.globalType === 'glambie' ? 'GlaMBIE' : 'WGMS AMCE'}</span></div><div class="metric-value negative">${r ? fmt(r.value, 1) : '—'}<small>Gt</small></div><div class="metric-caption">${near.exact ? state.year : `Nearest estimate: ${near.year || 'unavailable'}`} · ${r?.unc != null ? '± ' + fmt(r.unc, 1) + ' Gt' : ''}</div><div class="metric-switch"><button id="global-amce" class="${state.globalType === 'amce' ? 'active' : ''}">WGMS AMCE</button><button id="global-glambie" class="${state.globalType === 'glambie' ? 'active' : ''}">GlaMBIE</button></div><p class="global-reading">The world’s glacier ice budget. One gigatonne (Gt) is one billion tonnes. Negative values mean a net loss, after snow accumulation and all losses.</p><div class="chart-wrap">${chart(rows, state.year, { unit: 'Gt' })}</div><div class="data-note">${state.globalType === 'glambie' ? 'GlaMBIE combines and compares observations at global and regional scales. Calendar-year results shown; end year labels the interval.' : 'Annual mass-change estimates aggregate glacier estimates to the global scale. Hydrological ending years; modelled estimates, not an average of only directly monitored glaciers.'}</div><div class="source-inline"><a href="${state.globalType === 'glambie' ? 'https://doi.org/10.5904/wgms-glambie-2024-07' : AMCE_DOI}" target="_blank" rel="noopener">Original dataset & methods</a> · <button id="export-global">Export series</button></div><h3 class="small-heading">Explore the full archive</h3><p class="subtle">Search any of the ${fmt(state.counts.glaciers)} versioned catalogue glaciers. The globe streams live WGMS monitoring-series locations; overlapping points can represent multiple series for one glacier.</p><button id="global-coverage" class="photo-select">Dataset coverage & regional products</button>`; $('#global-amce').addEventListener('click', () => { state.globalType = 'amce';renderGlobal();updateTemporal();updateHash(); }); $('#global-glambie').addEventListener('click', () => { state.globalType='glambie';renderGlobal();updateTemporal();updateHash(); }); $('#export-global').addEventListener('click', () => download(`global-${state.globalType}.csv`, makeCsv(rows), 'text/csv')); $('#global-coverage').addEventListener('click', () => openMethods('coverage')); wireCharts(); }
 function renderLoadingProgress(){
  const panel=$('#atlas-loading'),p=scene.imageryPreload,boot=!$('#scene-loading').hidden;
- const active=!historyPlayer.playing&&(state.loading||boot||p.loading||!!historyPreparation||scene.imageryNavigation.loading||scene.imageryTilesLoading);
- const now=performance.now(),years=yearlyImagery(scene.imageryNavigation.state?.epochs||[]).length,threeD=scene.ready&&state.mode==='glacier'&&!!historyPreparation;
- if(!active){if(loadingTick!==undefined)clearInterval(loadingTick);loadingTick=undefined;if(loadingStarted&&p.total)loadingProgress.sample(p.phase as LoadingPhase,p.done,p.total,threeD,years,now);loadingProgress.reset(now);loadingStarted=0;panel.hidden=true;return;}
- const scope=[state.selected?.id,scene.imageryNavigation.provider,innerWidth,innerHeight,historyPreparation?'play':'browse'].join('/');
+ const foreground=state.loading||boot||scene.imageryNavigation.loading||scene.imageryTilesLoading;
+ const active=foreground||p.loading||!!historyPreparation;
+ const now=performance.now();
+ if(!active){if(loadingTick!==undefined)clearInterval(loadingTick);loadingTick=undefined;if(loadingStarted&&p.total)loadingProgress.sample('tiles',p.done,p.total,now);loadingProgress.reset(now);loadingStarted=0;panel.hidden=true;return;}
+ const scope=[state.selected?.id,scene.imageryNavigation.provider,innerWidth,innerHeight].join('/');
  if(!loadingStarted||scope!==loadingScope){loadingProgress.reset(now);loadingStarted=now;loadingScope=scope;}
  if(loadingTick===undefined)loadingTick=window.setInterval(renderLoadingProgress,250);
- const phase:LoadingPhase=state.loading||boot?'view':p.loading?p.phase as LoadingPhase:'view';
- const result=loadingProgress.sample(phase,phase==='view'?0:p.done,phase==='view'?0:p.total,threeD,years,now),bar=$<HTMLProgressElement>('#load-progress');
+ const phase:LoadingPhase=foreground?'view':p.loading?'tiles':'view';
+ const result=loadingProgress.sample(phase,phase==='view'?0:p.done,phase==='view'?0:p.total,now),bar=$<HTMLProgressElement>('#load-progress');
  if(result.percent===null)bar.removeAttribute('value');else bar.value=result.percent;
  $('#load-percent').textContent=result.percent===null?'':result.percent+'%';
- $('#load-title').textContent=state.loading?'Loading glacier data':boot?'Loading the map':phase==='view'?'Preparing the current view':'Preparing glacier history';
- $('#load-detail').textContent=phase==='frames'?`3D years · ${p.done} / ${p.total}`:phase==='tiles'?`Downloading tiles · ${p.done} / ${p.total}`:state.loading?'Reading glacier measurements and outlines…':'Loading imagery and terrain…';
+ $('#load-title').textContent=state.loading?'Loading glacier data':boot?'Loading the map':phase==='view'?'Loading current imagery':'Caching history in background';
+ $('#load-detail').textContent=phase==='tiles'?`${p.done} / ${p.total} tiles · you can use the scene`:state.loading?'Reading glacier measurements…':'The previous image stays visible while this date loads.';
  $('#load-eta').textContent=remainingTime(result.remaining)+` · ${Math.floor((now-loadingStarted)/1000)} s elapsed`;
  panel.hidden=now-loadingStarted<250;
 }
@@ -511,9 +512,9 @@ function renderPlayButton(){
  setMarkup($('#play'),icon(playing?'pause':'play')+'<span>'+(playing?'Pause':'Play history')+'</span>');
  $('#play').setAttribute('aria-label',playing?'Pause animation preview':predictionMode()?'Play prediction scenario':'Play measurements and imagery');
  renderLoadingProgress();
- $('#play').title='Load every imagery year for the glacier view, then play at 2.5 frames per second. Click again to stop preparing or playing.';
+ $('#play').title='Play history, buffering the next image as you watch. Downloaded tiles stay cached until you change glacier. Click again to pause.';
 }
-function stopPlayback(){historyPreparation?.abort();historyPreparation=null;historyPlayer.stop();scene.cancelImageryPreload();scene.unlockHistoryView();renderPlayButton();}
+function stopPlayback(){historyPreparation?.abort();historyPreparation=null;historyPlayer.stop();scene.unlockHistoryView();renderPlayButton();}
 function availableHistory(from?:number,to?:number){return rangeHistory(currentRecordYears(),yearlyImagery(imageryEpochs()),state.mode==='glacier'?scene.outlineEpochs:[],$<HTMLSelectElement>('#time-range').value,from,to);}
 function predictionMode(){return state.mode==='glacier'&&state.tab==='future';}
 function predictionReady(){return !projections.loading&&!!(projections.scope==='national'?projections.national?.scenarios[projections.scenario]:projections.data?.scenarios[projections.scenario]);}
@@ -547,12 +548,17 @@ async function startHistory(){
  const prediction=predictionMode();if((!historicalControlsVisible()&&!prediction)||state.loading)return;
  stopPlayback();if(!prediction&&state.mode==='glacier'&&state.tab!=='measurements')setTab('measurements');const controller=new AbortController();historyPreparation=controller;renderPlayButton();$('#history-status').textContent='Loading the current view…';
  try{
-  if(!prediction&&scene.isHistoryPrepared())scene.lockHistoryView();
+  if(!prediction)scene.lockHistoryView();
   await abortable(syncSceneYear(),controller.signal);if(prediction)await abortable(projections.geometry(state.year),controller.signal);await scene.waitUntilRendered(controller.signal);
   const frames=remainingHistory(prediction?availablePredictions():availableHistory(),prediction?state.year:referenceYear);if(!frames.length)throw Error('No dated evidence is available.');
-  if(!prediction){$('#history-status').textContent=scene.isHistoryPrepared()?'Starting cached history…':'Preparing imagery for playback…';if(!scene.historyLocked)scene.lockHistoryView();await scene.prepareHistory(controller.signal);controller.signal.throwIfAborted();}
   historyPreparation=null;
-  await historyPlayer.play(frames,prediction?applyPredictionFrame:applyHistoryFrame,prediction?900:400,()=>renderPlayButton());
+  await historyPlayer.play(frames,async(frame,signal)=>{
+   if(prediction){await applyPredictionFrame(frame,signal);return;}
+   await applyHistoryFrame(frame,signal);
+   const next=frames.slice(frames.indexOf(frame)+1).find(f=>f.imagery?.date!==frame.imagery?.date)?.imagery;
+   if(next)void scene.preloadNextImage(next,signal).catch(e=>{if(e.name!=='AbortError')console.warn('Upcoming imagery',e);});
+   void scene.preloadImagery().catch(()=>{});
+  },prediction?900:400,()=>renderPlayButton());
   $('#history-status').textContent='Playback complete.';
  }catch(e:any){if(e.name!=='AbortError'){$('#history-status').textContent=e.message;toast(e.message);}}
  finally{if(historyPreparation===controller)historyPreparation=null;scene.unlockHistoryView();renderPlayButton();syncDockLayout();}
@@ -567,6 +573,7 @@ async function openAnimationExport(){
  animationExport.open(frames[0].year,frames.at(-1)!.year,{kind:exportKind,fps:Number($<HTMLSelectElement>('#export-speed').value),prefix:exportKind==='prediction'?`FIRN-WGMS-${projections.scenario}-${projections.scope}`:'FIRN-WGMS'});
 }
 function showSceneFallback(message='3D is unavailable on this device.'){
+ if(scene.ready)return;
  $('#scene').style.visibility='hidden';$('#scene-wrap').style.backgroundImage='none';
  if($('#scene').contains($('.map-tools')))$('#workspace').append($('.map-tools'));
  if(!scene.fallback){scene.fallback=new ContextMap($('#scene-wrap'),scene.imageryMatcher,scene.imageryNavigation,scene.imageCache);scene.fallback.hiking=$<HTMLInputElement>('#layer-hiking').checked;scene.fallback.onSelect=id=>{closeOpening();void selectGlacier(id);};scene.fallback.onChange=()=>scene.announce();scene.fallback.setCatalogue(state.catalogue.length?state.catalogue:state.featured);scene.fallback.metric=$<HTMLSelectElement>('#map-metric').value;for(const key of ['points','outline','imagery'])scene.setVisibility(key,$<HTMLInputElement>('#layer-'+key).checked);}
@@ -656,18 +663,19 @@ async function init(){
  projections.onGeometry=async(features,meta)=>{if(state.tab!=='future'||state.mode!=='glacier')return;await scene.setProjection(features,meta);updateTemporal();updateHash();};
  const sp=scene.init().then(async()=>{
   const initialSelection=state.request;
-  if(state.selected){await scene.showGlacier(state.selected,state.data||undefined,false);await syncSceneYear();}
   if(initialSelection===state.request){if(opening||state.mode==='globe')await scene.globe();else if(params.get('camera'))scene.restoreCamera(params.get('camera')!);else if(state.selected)await scene.flyTo(state.selected);}
+  if(state.selected&&!opening&&state.mode!=='globe')void scene.showGlacier(state.selected,state.data||undefined,false).catch(reportScene);
+  void syncSceneYear().catch(reportScene);
   for(const key of ['points','outline','imagery']){const enabled=params.get(key)!=='0';$<HTMLInputElement>('#layer-'+key).checked=enabled;scene.setVisibility(key,enabled);}
   if(state.catalogue.length)scene.setSnapshotMetrics(state.catalogue);
-  if($<HTMLInputElement>('#layer-hiking').checked)await scene.toggleHiking(true);
-  if(params.get('wgi')==='1'){await scene.toggleWgi(true);$<HTMLInputElement>('#layer-wgi').checked=true;}
-  if(params.get('thickness')==='1'){await ensureThickness();scene.thicknessLayer.visible=true;$<HTMLInputElement>('#layer-thickness').checked=true;}
-  if(['hillshade','slope','aspect'].includes(params.get('terrain')||'')){scene.terrainOpacity=Math.max(0,Math.min(1,Number(params.get('terrainOpacity')||.65)));scene.terrainAzimuth=Number(params.get('sun'))||315;await changeTerrain(params.get('terrain') as TerrainMode);}
-  if(state.tab==='future')await selectProjection();
+  if($<HTMLInputElement>('#layer-hiking').checked)void scene.toggleHiking(true).catch(reportScene);
+  if(params.get('wgi')==='1'){void scene.toggleWgi(true).catch(reportScene);$<HTMLInputElement>('#layer-wgi').checked=true;}
+  if(params.get('thickness')==='1')void ensureThickness().then(()=>{scene.thicknessLayer.visible=true;$<HTMLInputElement>('#layer-thickness').checked=true;}).catch(reportScene);
+  if(['hillshade','slope','aspect'].includes(params.get('terrain')||'')){scene.terrainOpacity=Math.max(0,Math.min(1,Number(params.get('terrainOpacity')||.65)));scene.terrainAzimuth=Number(params.get('sun'))||315;void changeTerrain(params.get('terrain') as TerrainMode).catch(reportScene);}
+  if(state.tab==='future')void selectProjection().catch(reportScene);
   if(params.get('body')==='1'&&state.selected&&state.tab==='learn')void body.toggle(state.selected,true);
   updateTemporal();if(state.tab==='learn')renderDetail();
- }).catch(e=>{$('#scene-loading').hidden=true;$('#scene-error').hidden=false;showSceneFallback(e.message);console.warn(e);});
+ },e=>{$('#scene-loading').hidden=true;$('#scene-error').hidden=false;showSceneFallback(e.message);console.warn(e);}).catch(reportScene);
  const catalogueTask=fetchData('/data/catalogue.json.gz').then(cat=>{state.catalogue=unpackCatalogue(cat);state.counts=cat.counts;state.catalogue.forEach(g=>state.index.set(g.id,g));catalogueReady=true;orderedCatalogue.clear();state.featured=familiarIds.map(id=>state.index.get(id)).filter((g):g is Glacier=>!!g);scene.fallback?.setCatalogue(state.catalogue);$('#catalogue-count').textContent=fmt(state.catalogue.length);$('#catalogue-version').textContent='WGMS · FoG '+FOG_VERSION;populateFilters();renderList();if(scene.ready)scene.setSnapshotMetrics(state.catalogue);return setupMethods(cat.counts);});
  const [featured,photos,wgms]=await Promise.all([fetchData('/data/featured.json'),fetchData<Photo[]>('/photos/manifest.json'),fetchData('/photos/wgms-index.json')]);
  state.allPhotos=[...photos,...wgms.photos];updateMethodsPhotos(photos.length,wgms.photos.length);state.featured=catalogueReady?familiarIds.map(id=>state.index.get(id)).filter((g):g is Glacier=>!!g):featured.glaciers;state.featured.forEach(g=>state.index.set(g.id,g));renderList();for(const id of ['open-alps','open-learn','open-future','nav-learn','nav-future'])$<HTMLButtonElement>('#'+id).disabled=false;
@@ -675,10 +683,10 @@ async function init(){
  let startupRequest:number|null=null;
  if(state.request===startupIntent){
   if(!state.index.has(requested)){$('#map-title').textContent='Finding this glacier…';await catalogueTask;}
-  if(state.request===startupIntent){startupRequest=state.request+1;await selectGlacier(state.index.has(requested)?requested:473,{fly:false,keepYear:params.has('year'),preserveClock:true});}
+  if(state.request===startupIntent){startupRequest=state.request+1;await selectGlacier(state.index.has(requested)?requested:473,{fly:scene.ready&&!opening&&!params.has('camera'),keepYear:params.has('year'),preserveClock:true});}
  }
  await catalogueTask;
- if(startupRequest!==null&&state.request===startupRequest&&requested!==state.selected?.id&&state.index.has(requested)){startupRequest=state.request+1;await selectGlacier(requested,{fly:false,keepYear:params.has('year'),preserveClock:true});}
+ if(startupRequest!==null&&state.request===startupRequest&&requested!==state.selected?.id&&state.index.has(requested)){startupRequest=state.request+1;await selectGlacier(requested,{fly:scene.ready&&!opening&&!params.has('camera'),keepYear:params.has('year'),preserveClock:true});}
  state.loaded=true;if(startupRequest!==null&&state.request===startupRequest&&params.get('mode')==='globe')void goGlobal();
  if(opening){$('#map-title').textContent='Glaciers / Earth';$('#map-region').textContent='A SPATIAL RECORD OF ICE';$('#map-subtitle').textContent='Global observations · Alpine anatomy · Swiss futures';}
  await sp;updateTemporal();
