@@ -1,0 +1,189 @@
+[
+  {
+    "provider": "Geodata – Levende Atlas",
+    "country": "Norwegen",
+    "url": "https://www.geodata.no/verktoy-til-undervisning/levende-atlas",
+    "status": "Neun Originalaufgaben einzeln erschlossen",
+    "newLessons": 9,
+    "checkedAt": "2026-12-09",
+    "notes": "Geodata-Schulprogramm, nicht nur Marketing: neun öffentliche DOCX-Aufgaben mit Kompetenzbezügen, Bearbeitungszeit und konkreten Kartenfragen. Originaldokumente und Itemmetadaten gespeichert. Fünf norwegische und vier globale Fallthemen. Sprachenvielfalt und Oslo ausdrücklich auch für 10. Klasse.",
+    "sourceUrls": [
+      "https://www.geodata.no/verktoy-til-undervisning/levende-atlas",
+      "https://www.geodata.no/verktoy-til-undervisning/arcgis-i-undervisning"
+    ],
+    "gaps": [
+      "Keine volle interaktive Funktionsprüfung aller Kartenlayer."
+    ]
+  },
+  {
+    "provider": "Esri Sverige / Liber Kartatlas",
+    "country": "Schweden",
+    "url": "https://www.esri.se/arcgis-bloggen/gis-i-undervisningen-liber-esri/",
+    "status": "Programm und Kartenanwendung bestätigt; konkrete Einzelaufgaben offen",
+    "newLessons": 0,
+    "checkedAt": "2026-12-09",
+    "notes": "Esri und Liber bestätigen 2025 kapitelbezogene GIS-Aufgaben mit Lösungen in der Lehrpersonenhandreichung. Öffentliche Atlas-Anwendung verlinkt; keine vollständige einzelne Schulaufgabe öffentlich verifiziert.",
+    "sourceUrls": [
+      "https://www.esri.se/arcgis-bloggen/gis-i-undervisningen-liber-esri/",
+      "https://www.liber.se/aktuellt/liber-och-esri-sverige-goer-geografi-mer-tillgaengligt-lanserar-7tu1lvCcuOUIN3FAVBVr1K",
+      "https://www.arcgis.com/apps/instant/atlas/index.html?appid=c194096752d04afb84f113af91d7d3a8"
+    ],
+    "gaps": [
+      "Bisher kein Einzelmaterial zusätzlich aufgenommen; kommerzielle Handreichung und öffentliche Anwendung nicht gleichgesetzt."
+    ]
+  },
+  {
+    "provider": "Lantmäteriet – Geoskolan",
+    "country": "Schweden",
+    "url": "https://www.lantmateriet.se/sv/kartor/geoskolan/",
+    "status": "Konkrete K12-GIS-Lektionen vorhanden; ArcGIS-Bezug der aktuellen Werkzeuge nicht verifiziert",
+    "newLessons": 0,
+    "checkedAt": "2026-12-09",
+    "notes": "Geoskolan bietet konkrete Schulaufgaben und Min karta. Für einen auf ArcGIS begrenzten Katalog ist die Softwarezuordnung bislang nicht ausreichend belegt.",
+    "sourceUrls": [
+      "https://www.lantmateriet.se/sv/kartor/geoskolan/"
+    ],
+    "gaps": [
+      "Keine Aufnahme allein aufgrund allgemeinen GIS-Einsatzes."
+    ]
+  },
+  {
+    "provider": "Universität Salzburg – u3Green",
+    "country": "Österreich",
+    "url": "https://storymaps.arcgis.com/collections/6b1e9604458443e9b6189548cf9a0c94",
+    "status": "Vier unabhängige OER-Module erschlossen",
+    "newLessons": 4,
+    "checkedAt": "2026-12-09",
+    "notes": "Vollständige StoryMap-Texte mit Arbeitsaufträgen, Methoden und PDF-Verweisen ausgewertet; sichtbarer Bearbeitungsstand 15.03.2025. Teil 3 nutzt eingestelltes ArcGIS Insights und ist entsprechend markiert.",
+    "gaps": [
+      "Nicht alle eingebetteten PDF-Dateien einzeln geöffnet."
+    ]
+  },
+  {
+    "provider": "CEDEC / INTEF und INTEF / Red.es",
+    "country": "Spanien",
+    "url": "https://descargas.intef.es/",
+    "status": "Zwei zusätzliche institutionelle Unterrichtsprojekte erschlossen",
+    "newLessons": 2,
+    "checkedAt": "2026-12-09",
+    "notes": "Viajamos por España: umfassendes kooperatives Projekt, älterer Cascade-Workflow markiert. Mapas y conflictos globales: 4º ESO, 10 × 45 Minuten, davon 3 explizite StoryMaps-Sitzungen.",
+    "gaps": [
+      "Konfliktprojekt ohne klar belegtes Veröffentlichungsjahr."
+    ]
+  },
+  {
+    "provider": "Národní pedagogický institut ČR – RVP / Digitální gramotnost",
+    "country": "Tschechien",
+    "url": "https://dum.rvp.cz/material/terenni-sber-dat.html",
+    "status": "Ein vollständiges Originalmaterial mit vier PDFs erschlossen",
+    "newLessons": 1,
+    "checkedAt": "2026-12-09",
+    "notes": "RVP-Datum 27.04.2026 belegt den Katalogeintrag, nicht die Entstehung der älteren Unterrichtsidee. Alle vier Original-PDFs über Digitální gramotnost erreichbar und gelesen; Methodik nennt 8.–9. Klasse und 4 × 45 Minuten. Classic-Map-Tour-Anleitung und aktueller RVP-Review getrennt dokumentiert.",
+    "gaps": [
+      "Direkter RVP-Link unbestätigt; technische Classic-Anleitung muss angepasst werden."
+    ]
+  },
+  {
+    "provider": "Universität Helsinki – Geopiste",
+    "country": "Finnland",
+    "url": "https://www.helsinki.fi/fi/tiedekasvatus/opettajille/maantieteen-ja-geotieteiden-tiedeluokka-geopiste",
+    "status": "Zwei konkrete betreute ArcGIS-Schulaktivitäten nachgewiesen; keine Einzelaufnahme",
+    "newLessons": 0,
+    "checkedAt": "2026-12-09",
+    "notes": "75-minütige Schulbesuche (auch online): Erdbeben sowie Landbedeckungswandel in Kenias Taita Hills ausdrücklich mit ArcGIS Online. Öffentliche Materialbank ebenfalls geprüft.",
+    "gaps": [
+      "Zu diesen beiden betreuten Aktivitäten kein frei zugängliches selbständig einsetzbares Arbeitsblatt identifiziert."
+    ]
+  },
+  {
+    "provider": "Universität zu Köln / IT.NRW",
+    "country": "Deutschland",
+    "url": "https://statistik.nrw/schulmaterial",
+    "status": "Zusätzlicher Lead geprüft; keine neue Einzelaufnahme in diesem Arbeitspaket",
+    "newLessons": 0,
+    "checkedAt": "2026-12-09",
+    "notes": "Originale differenzierte Windkraft- und Verkehrssicherheitsaufgaben (Stand März 2026), 90 Minuten, Schüler-/Lehrpersonen-PDFs in research cache. ArcGIS-Zuordnung der konkreten Kartenwerkzeuge in diesem Teilpaket nicht abschliessend verifiziert.",
+    "gaps": [
+      "Nicht allein wegen allgemeinem Kartenbezug als ArcGIS-Lektion aufgenommen."
+    ]
+  },
+  {
+    "provider": "Esri Colombia / Esri Ecuador",
+    "country": "Kolumbien / Ecuador",
+    "url": "https://arcgis-colegios-edu-esri-co.hub.arcgis.com/pages/geodesafios",
+    "status": "Einzelmaterialien erschlossen",
+    "count": 10,
+    "notes": "Öffentliche Esri_Colegios-StoryMaps, offizielle Sammlungen und aktuelle GeoDesafíos-Hub-Seite ausgewertet. Neuere Fragefassungen und ältere Workshops zusammengeführt. Volltexte der aufgenommenen Übungen eingesehen. Wasserrisiko und Earth Day zusätzlich über die Organisationssuche gefunden. ArcGIS for Excel ist eine Lehrpersonenübung mit konkreter geografischer Anwendung; ihr Datensatz ist derzeit nicht bestätigt."
+  },
+  {
+    "provider": "Esri South Africa / EIS Africa",
+    "country": "Südafrika",
+    "url": "https://www.eis.africa/schools-program/",
+    "status": "Ein öffentliches Unterrichtsbeispiel erschlossen",
+    "count": 1,
+    "notes": "Map Features als eine 50-Minuten-Lektion mit vier Aktivitäten aufgenommen. Fünf PDF-Komponenten geprüft; kein Zugriff auf das vollständige native FundaLula-Unterrichtspaket. Softwareabhängigkeit ausdrücklich gekennzeichnet."
+  },
+  {
+    "provider": "Aeroterra",
+    "country": "Argentinien",
+    "url": "https://www.aeroterra.com/es-ar/industrias/educacion/escuelas/escuelas-colegios",
+    "status": "Programmseite gefunden; keine zusätzliche Einzelübung bestätigt",
+    "count": 0,
+    "notes": "Programmzugang, Beschreibungen und Rückverweise nicht als Unterrichtslektionen gezählt."
+  },
+  {
+    "provider": "Imagem / Imagem Geosistemas",
+    "country": "Brasilien",
+    "url": "https://www.img.com.br/pt-br/industrias/educacao/solucoes-para-educacao",
+    "status": "Bildungsangebot gefunden; keine zusätzliche K–12-Einzelübung bestätigt",
+    "count": 0,
+    "notes": "Angebot richtet sich wesentlich an Hochschulen bzw. allgemeine GIS-Anwendungen; keine eigenständige öffentlich ausführbare Schulübung in dieser begrenzten Suche bestätigt."
+  },
+  {
+    "provider": "Telemática",
+    "country": "Peru",
+    "url": "https://www.telematica.com.pe/es-pe/industrias/educacion/colegios/inicio",
+    "status": "Programmseite gefunden; keine zusätzliche Einzelübung bestätigt",
+    "count": 0,
+    "notes": "Programmzugang und Projektbeispiele nicht als Unterrichtsmaterial gezählt."
+  },
+  {
+    "provider": "GeoDevOps / SeyMap EdTEQ",
+    "country": "Seychellen",
+    "url": "https://storymaps.arcgis.com/stories/84c53c806520492da0ab0a8c86e3375b",
+    "status": "Quellenhinweis, kein belastbarer Unterrichtseintrag",
+    "count": 0,
+    "notes": "Item-Metadaten beschreiben einen schrittweisen Sekundarschulzugang. Die Item-Daten melden jedoch API-Fehler 403: Subscription is disabled, the item is not accessible; daher keine belegbaren einzelnen Aufgaben erschlossen."
+  },
+  {
+    "provider": "Teikoku Shoin",
+    "country": "Japan",
+    "count": 10,
+    "sourceUrl": "https://www.teikokushoin.co.jp/hs2025/gis/",
+    "coverage": "10 konkrete ArcGIS-StoryMaps mit korrespondierenden, frei erreichbaren PDF-Arbeitsblättern. Der aktuelle Themenkatalog nennt 12 Themen; zwei weitere wurden innerhalb des Recherchefensters nicht als eigene Aufgaben geprüft."
+  },
+  {
+    "provider": "Hong Kong Education Bureau / CUHK Centre for Learning Sciences and Technologies",
+    "country": "Hongkong (China)",
+    "count": 1,
+    "sourceUrl": "https://www.edb.gov.hk/en/curriculum-development/kla/pshe/references-and-resources/geography/",
+    "coverage": "Drei zusammengehörige technische Handbücher zur Landnutzungsaufnahme in Kwu Tung als eine Feldarbeitsressource erfasst; keine Aufspaltung in drei künstliche Unterrichtseinheiten."
+  },
+  {
+    "provider": "UCAR Center for Science Education",
+    "country": "USA",
+    "count": 2,
+    "sourceUrls": [
+      "https://scied.ucar.edu/activity/feeling-heat",
+      "https://scied.ucar.edu/activity/field-trip-finding-resilience-your-community"
+    ],
+    "coverage": "Schülerblätter und vollständige Aufgaben untersucht; ArcGIS-Erweiterung beziehungsweise virtuelle Alternative ausdrücklich gekennzeichnet."
+  },
+  {
+    "provider": "AF8 Programme / Illuminate Science",
+    "country": "Neuseeland",
+    "count": 1,
+    "sourceUrl": "https://af8.org.nz/explore-the-science/the-alpine-fault-and-our-active-faults",
+    "coverage": "2026 überarbeitetes NCEA-Level-1-Projekt mit 32-seitigem Arbeitsheft, Schüler- und Lehrer-StoryMap sowie Bewertungsraster."
+  }
+]

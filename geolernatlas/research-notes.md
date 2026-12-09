@@ -1,4 +1,41 @@
-# GeoLernatlas – Recherche und Methodik
+# GeoLernatlas · Erweiterung vom 9. Dezember 2026
+
+676 individuelle Materialien; 41 neu recherchierte Ergänzungen aus Norwegen, Kolumbien/Ecuador, Südafrika, Japan, Hongkong, Österreich, Spanien, Tschechien, den USA und Neuseeland. 27 Materialanbieter und 51 Programme/Institutionen im Quellenregister. Breite Bestandsaufnahme, keine vollständige Welterhebung.
+
+## Neue konkrete Materialien
+
+- Geodata/Norwegen: neun Original-DOCX, unter anderem zu Hurrikanen, Wintertemperaturen, Mangroven, Oslo, Windkraft/indigenen Rechten und Ungleichheit.
+- Esri Colombia/Ecuador: zehn geografische Übungen; Fortsetzungen und neuere Fassungen zusammengeführt.
+- Esri South Africa/EIS Africa: eine 50-Minuten-Einheit mit vier Teilaktivitäten und fünf PDFs; Softwarezugang zu FundaLula nicht bestätigt.
+- Teikoku Shoin/Japan: zehn StoryMap-Aufgaben mit Arbeitsblättern.
+- Universität Salzburg/u3Green: vier Unterrichtsmodule; Insights als historische Abhängigkeit gekennzeichnet.
+- INTEF/CEDEC: zwei Unterrichtsprojekte; Classic Cascade markiert.
+- RVP/Digitální gramotnost: eine Feldarbeitsressource mit vier Original-PDFs; ältere Map-Tour-Anleitung gekennzeichnet.
+- Hong Kong EDB/CUHK: eine Feldarbeitsressource aus drei zusammengehörigen Handbüchern.
+- UCAR: zwei Aktivitäten mit optionaler ArcGIS-Erweiterung bzw. virtueller Alternative.
+- AF8/Illuminate Science: ein eigenständiges NCEA-Projekt 2026 mit Arbeitsheft und Bewertungsraster; vom bestehenden Eagle-Beispiel unterschieden.
+
+## Jahresbelege
+
+Alle 676 Einträge enthalten eine Datierung oder einen dokumentierten offenen Befund. 639 Jahresangaben sind belegt: 183 Herausgeber-/Publikations-/Testdaten, 410 technische ArcGIS-Itemstände und 46 Dokument-/Anwendungsmetadaten. Bei 37 Materialien ist trotz Nachrecherche kein belastbares Jahr vorhanden. Fehlende Jahre werden nicht erfunden.
+
+Ein Itemstand, Build oder eine Wiederveröffentlichung bestätigt keine fachliche oder didaktische Revision. Genaue Art und Quelle sind je Material abrufbar. Abruf-, Copyright- und Datenjahre gelten nicht als Ersatz. Bestehende Prüfstände bleiben korrekt auf den 8. Dezember datiert; neue Prüfungen auf den 9. Dezember.
+
+## Verfügbarkeit und Oberfläche
+
+6657 verschiedene Endpunkte im Prüfprotokoll. Hauptressourcen: 651 erreichbar, 10 fehlerhaft, 15 unbestätigt. 264 Materialien haben problematische oder unbestätigte Verknüpfungen. Alle Haupt-, Quellen- und Dokument-URLs der 41 Ergänzungen geprüft. Keine vollständige Ausführung der Unterrichtsaufgaben behauptet.
+
+Globus als Startansicht, Filter und Listen auf Abruf. Cluster fächern sich auf; grössere Gruppen in Seiten zu zwölf Materialien. Hover/Tastaturfokus zeigt Vorschauen, ein Klick öffnet das Materialpopup. Gleiche Logik auf 3D- und Ersatzglobus. Globale Themen erhalten eine eigene Ablage. Ohne festen Untersuchungsort werden keine Koordinaten erfunden.
+
+345 Materialien mit Ortsbezug (379 Bezugspunkte), 251 globale Themen, 80 ohne festen Ort. DE/EN/FR/IT, 29 lizenzierte Symbolfoto-URLs, keine Spiegelung fremder Arbeitsblätter. Lernziele nur bei konkreter Ableitbarkeit. Neue Ressourcen ohne vertiefte Bewertung bleiben unbewertet.
+
+Im Cloud-Browser geprüft: Fünfercluster auffächern, grosse Cluster durchblättern, Vorschauen/Popups, Datumsbelege, Filter, Listen- und Sprachwechsel sowie mobile Ansicht. WebGL2 fehlt dort; die GPU-3D-Darstellung konnte dort nicht getestet werden.
+
+## Früherer Recherchestand (8. Dezember)
+
+Frühere Notizen bleiben als ursprüngliche Bestandsaufnahme erhalten; aktuelle Zahlen stehen oben.
+
+<!-- Previous research snapshot --># GeoLernatlas – Recherche und Methodik
 
 Stand: 8. Dezember 2026. Schwerpunkt: Schweizer Gymnasium, ergänzend geeignete Sek I; internationale Originalmaterialien mit deutschen Kurzbeschreibungen.
 
