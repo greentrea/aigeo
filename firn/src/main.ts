@@ -279,7 +279,6 @@ function renderTimeControls(){
  if(historyFrame)$('#time-note').textContent='Playback '+historyFrame.year+' · source dates are held until newer evidence is available.';
  const preload=$('#imagery-preload-status');const cached=scene.isHistoryPrepared();preload.hidden=!scene.imageryPreload.loading&&!scene.imageryPreload.failed&&!cached;preload.textContent=scene.imageryPreload.loading?`Caching in background · ${scene.imageryPreload.progress}% · ${scene.imageryPreload.done}/${scene.imageryPreload.total} tiles`:scene.imageryPreload.failed?'Some background tiles are unavailable; they will retry when shown.':cached?'History tiles cached for this glacier':'';
  for(const [clock,layer] of [['record','points'],['outline','outline']] as const){const on=$<HTMLInputElement>('#layer-'+layer).checked;$('#'+clock+'-clock').setAttribute('aria-pressed',String(on));$('#'+clock+'-clock').setAttribute('aria-label',(on?'Hide ':'Show ')+(layer==='points'?'monitoring points':'glacier outline'));$('#'+clock+'-clock').classList.toggle('layer-off',!on);}
- if(!opening&&visible&&!state.loading&&!historyPlayer.playing&&!historyPreparation)void scene.preloadImagery().catch(()=>{});
  syncDockLayout();
  const source=$<HTMLAnchorElement>('#time-source');source.hidden=!visible;source.href=timePanel==='outlines'?'https://doi.org/10.7265/N5V98602':timePanel==='records'?FOG_DOI:nav?.sourceUrl||WAYBACK_INFO;
 
