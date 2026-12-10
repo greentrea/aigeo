@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hydro CH – Schweizer Gewässer live</title>
+<link rel="icon" href="./public/favicon.svg">
+<link rel="stylesheet" href="https://js.arcgis.com/5.1/esri/themes/light/main.css">
+<link rel="stylesheet" href="./app/globals.css">
+<style>
+#boot {font:16px system-ui,sans-serif;color:#15343a;padding:3rem 1.5rem;max-width:44rem;margin:auto}
+#boot h1{font-size:1.8rem} #boot p{line-height:1.5} #boot pre{white-space:pre-wrap;overflow-wrap:anywhere} #boot button{padding:.6rem 1rem;cursor:pointer}
+</style>
+<script type="importmap">{"imports":{"react":"https://esm.sh/react@19.2.0","react/jsx-runtime":"https://esm.sh/react@19.2.0/jsx-runtime","react-dom/client":"https://esm.sh/react-dom@19.2.0/client?external=react","react-dom":"https://esm.sh/react-dom@19.2.0?external=react"}}</script>
+</head>
+<body class="calcite-mode-dark">
+<div id="root"><section id="boot" role="status"><h1>Hydro CH</h1><p id="boot-message">Der Schweizer Gewässeratlas wird geladen …</p><noscript>Bitte JavaScript aktivieren.</noscript></section></div>
+<script type="module">
+const base = new URL('./', location.href).href;
+const bootMessage = document.getElementById('boot-message');
+const status = s => { if (bootMessage) bootMessage.textContent = s; };
+try {
+  const esbuild = await import('https://cdn.jsdelivr.net/npm/esbuild-wasm@0.25.5/esm/browser.min.js');
+  await esbuild.initialize({wasmURL:'https://cdn.jsdelivr.net/npm/esbuild-wasm@0.25.5/esbuild.wasm'});
+  const asset = path => new URL('public/' + path, base).href;
+  const entry = 'import React from "react"; import {createRoot} from "react-dom/client"; import HydroViewer from "/app/hydro-viewer.tsx"; createRoot(document.getElementById("root")).render(<HydroViewer/>);';
+  const adapter = [
+    'import {GET as getStations} from "/app/api/stations/route.ts";',
+    'import {GET as getSeries} from "/app/api/series/[id]/route.ts";',
+    'const backend="https://hydro-ch-live.stefan-grafen.chatgpt.site";',
+    'async function hosted(path){try{return await fetch(backend+path,{cache:"no-store",signal:AbortSignal.timeout(12000)});}catch{return new Response(null,{status:503});}}',
+    'export async function pagesStations(){try{const r=await getStations();if(r.ok)return r;}catch{}return hosted("/api/stations");}',
+    'export async function pagesSeries(id,range){const path="/api/series/"+encodeURIComponent(id)+"?range="+encodeURIComponent(range);try{const r=await getSeries(new Request(location.origin+path),{params:Promise.resolve({id})});if(r.ok)return r;}catch{}return hosted(path);}'
+  ].join('\n');
+  const cache = new Map();
+  const plugin = {name:'hydro-pages',setup(build){
+    build.onResolve({filter:/.*/},args=>{
+      if(args.path==='hydro:entry'||args.path==='hydro:api')return {path:args.path,namespace:'hydro'};
+      if(/^(react|react-dom)(\/|$)/.test(args.path))return {path:args.path,external:true};
+      if(!args.path.startsWith('.')&&!args.path.startsWith('/'))return {errors:[{text:'Unexpected import '+args.path}]};
+      let path=new URL(args.path,'https://source.invalid'+(args.importer.startsWith('/')?args.importer:'/')).pathname;
+      if(!/\.[a-z0-9]+$/i.test(path))path+=path.startsWith('/app/')?'.tsx':'.ts';
+      return {path,namespace:'hydro'};
+    });
+    build.onLoad({filter:/.*/,namespace:'hydro'},async args=>{
+      if(args.path==='hydro:entry')return {contents:entry,loader:'tsx'};
+      if(args.path==='hydro:api')return {contents:adapter,loader:'js'};
+      const path=args.path;
+      if(!cache.has(path))cache.set(path,(async()=>{
+        const response=await fetch(new URL(path.slice(1),base));
+        if(!response.ok)throw Error('Source '+path+' ('+response.status+')');
+        return response.text();
+      })());
+      let source=await cache.get(path);
+      if(path==='/app/hydro-viewer.tsx'){
+        source='import {pagesStations,pagesSeries} from "hydro:api";\n'+source;
+        source=source.replace("fetch('/api/stations',{cache:'no-store'})","pagesStations()");
+        source=source.replace(/fetch\(\x60\/api\/series\/\$\{station\.key\}\?range=\$\{range\}\x60\)/g,'pagesSeries(station.key,range)');
+      }
+      if(path==='/app/hydro-map.tsx'){
+        source=source.replace("new URL('../workers/hydro.worker.ts',import.meta.url)","globalThis.__hydroWorkerUrl");
+      }
+      if(path==='/app/api/stations/route.ts'){
+        source=source.replace(/^import (snapshot|references) from .*?;\s*$/gm,'');
+        source=source.replace('export async function GET(){','export async function GET(){\nconst [snapshot,references]=await Promise.all(['+JSON.stringify(asset('data/stations-snapshot.json'))+','+JSON.stringify(asset('data/historical-references.json'))+'].map(async url=>{const r=await fetch(url);if(!r.ok)throw Error("Atlas data unavailable");return r.json();}));');
+        source=source.replace(' const byKey=', ' if(results.every(r=>r.status==="rejected")||(results[0].status==="rejected"&&results[1].status==="rejected"&&results[2].status==="fulfilled"&&!results[2].value.length))return new Response(null,{status:503});\n const byKey=');
+      }
+      if(path==='/app/api/series/[id]/route.ts')source=source.replace('headers: { Accept: "application/json" }','headers: { Accept: "application/json" }, signal: AbortSignal.timeout(12000)');
+      source=source.replace(/(["'\x60])\/(data|downloads)\//g,(_,quote,dir)=>quote+asset(dir+'/'));
+      const loader=path.endsWith('.tsx')?'tsx':path.endsWith('.ts')?'ts':path.endsWith('.json')?'json':'js';
+      return {contents:source,loader};
+    });
+  }};
+  const options={bundle:true,write:false,format:'esm',platform:'browser',target:'es2022',jsx:'automatic',minify:true,plugins:[plugin],logLevel:'silent'};
+  status('Gewässernetz und Kartenanwendung werden vorbereitet …');
+  const [main,worker]=await Promise.all([
+    esbuild.build({...options,entryPoints:['hydro:entry']}),
+    esbuild.build({...options,entryPoints:['/workers/hydro.worker.ts']})
+  ]);
+  globalThis.__hydroWorkerUrl=URL.createObjectURL(new Blob([worker.outputFiles[0].text],{type:'text/javascript'}));
+  const mainURL=URL.createObjectURL(new Blob([main.outputFiles[0].text],{type:'text/javascript'}));
+  status('Kartenanwendung wird gestartet …');
+  await import(mainURL);
+} catch(error) {
+  console.error('Hydro CH startup:',error);
+  status('Der Atlas konnte nicht gestartet werden. Bitte Seite neu laden.');
+  const detail=document.createElement('pre');detail.textContent=String(error?.message??error);
+  const button=document.createElement('button');button.textContent='Neu laden';button.onclick=()=>location.reload();
+  document.getElementById('boot')?.append(detail,button);
+}
+</script>
+</body>
+</html>
