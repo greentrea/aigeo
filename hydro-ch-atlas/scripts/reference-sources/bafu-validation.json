@@ -1,0 +1,46 @@
+{
+  "validatedAt": "2026-10-27T09:07:28.591978+00:00",
+  "referenceCount": 173,
+  "coverage": {
+    "requested": 173,
+    "available": 173,
+    "unavailable": {}
+  },
+  "identityAndReparseFailures": [],
+  "missingMonthlyValues": [],
+  "zeroMonthlyValues": [
+    {
+      "key": "2384",
+      "month": 1
+    },
+    {
+      "key": "2384",
+      "month": 2
+    },
+    {
+      "key": "2384",
+      "month": 3
+    },
+    {
+      "key": "2384",
+      "month": 4
+    },
+    {
+      "key": "2384",
+      "month": 12
+    }
+  ],
+  "annualConsistencyFlags": [
+    {
+      "key": "2206",
+      "monthly_weighted_mean": 0.03815890410958904,
+      "published_annual_mean": 0.047,
+      "relative_difference": 0.18810842320023324,
+      "note": "Monthly rounded means and annual means need not agree exactly; full-period gaps can affect weights."
+    }
+  ],
+  "monthlyComparison": "Current24h mean vs full-record mean for corresponding calendar month; own percentage deviation, not BAFU official percentile class.",
+  "sampleCountPolicy": "spanYears is reference end-start+1, not asserted number of complete years; sampleCount is unknown/null.",
+  "officialClassificationSource": "https://www.hydrodaten.admin.ch/de/seen-und-fluesse/",
+  "officialClassificationDefinition": "For the exact calendar day, all daily mean discharges in norm1991–2020; when unavailable, station measurement start through2020; fewer than10years means no classification. Boundaries5/25/75/95percentiles. Distinct from full-record monthly means."
+}

@@ -1,0 +1,593 @@
+{
+  "ZH525": {
+    "key": "ZH525",
+    "name": "Aa-Stegen,Wetzikon",
+    "waterbody": "Aa",
+    "longitude": 8.7900596,
+    "latitude": 47.3290493,
+    "easting": 2702150,
+    "northing": 1242900,
+    "aliases": [
+      "Aa-Stegen-Wetzikon",
+      "Aa-Stegen,Wetzikon"
+    ],
+    "sourceUrl": "https://hydroproweb.zh.ch/Karten/A1%20Pegel%20und%20Abfl%C3%BCsse/PegelAbfl/0553.PDF",
+    "sourceNotes": "",
+    "failure": null
+  },
+  "ZH589": {
+    "key": "ZH589",
+    "name": "Aabach-Käpfnach",
+    "waterbody": "Aabach",
+    "longitude": 8.6171385,
+    "latitude": 47.2544823,
+    "easting": 2689205,
+    "northing": 1234400,
+    "aliases": [
+      "Aabach-Käpfnach"
+    ],
+    "sourceUrl": "https://hydroproweb.zh.ch/Karten/A1%20Pegel%20und%20Abfl%C3%BCsse/PegelAbfl/05249.PDF",
+    "sourceNotes": "",
+    "failure": null
+  },
+  "ZH527": {
+    "key": "ZH527",
+    "name": "Aabach-Mönchaltorf",
+    "waterbody": "Aabach",
+    "longitude": 8.7204925,
+    "latitude": 47.310952,
+    "easting": 2696925,
+    "northing": 1240800,
+    "aliases": [
+      "Aabach-Mönchaltorf"
+    ],
+    "sourceUrl": "https://hydroproweb.zh.ch/Karten/A1%20Pegel%20und%20Abfl%C3%BCsse/PegelAbfl/0595.PDF",
+    "sourceNotes": "",
+    "failure": null
+  },
+  "ZH554": {
+    "key": "ZH554",
+    "name": "Aabach-Niederuster",
+    "waterbody": "Aabach",
+    "longitude": 8.6971927,
+    "latitude": 47.3465161,
+    "easting": 2695100,
+    "northing": 1244725,
+    "aliases": [
+      "Aabach-Niederuster"
+    ],
+    "sourceUrl": "https://hydroproweb.zh.ch/Karten/A1%20Pegel%20und%20Abfl%C3%BCsse/PegelAbfl/05158.PDF",
+    "sourceNotes": "",
+    "failure": null
+  },
+  "ZH545": {
+    "key": "ZH545",
+    "name": "Altbach-Bassersdorf",
+    "waterbody": "Altbach",
+    "longitude": 8.6319091,
+    "latitude": 47.4455725,
+    "easting": 2690000,
+    "northing": 1255660,
+    "aliases": [
+      "Altbach-Bassersdorf"
+    ],
+    "sourceUrl": "https://hydroproweb.zh.ch/Karten/A1%20Pegel%20und%20Abfl%C3%BCsse/PegelAbfl/05411.PDF",
+    "sourceNotes": "",
+    "failure": null
+  },
+  "ZH504": {
+    "key": "ZH504",
+    "name": "Altbach-Kloten Schaffhauserstrasse",
+    "waterbody": "Altbach",
+    "longitude": 8.580777,
+    "latitude": 47.4516115,
+    "easting": 2686134,
+    "northing": 1256274,
+    "aliases": [
+      "Altbach Kloten, Schaffhauserstr.",
+      "Altbach-Kloten Schaffhauserstrasse"
+    ],
+    "sourceUrl": "https://hydroproweb.zh.ch/Karten/A1%20Pegel%20und%20Abfl%C3%BCsse/PegelAbfl/05782.PDF",
+    "sourceNotes": "",
+    "failure": null
+  },
+  "ZH568": {
+    "key": "ZH568",
+    "name": "Chämtnerbach-Wetzikon",
+    "waterbody": "Chämtnerbach",
+    "longitude": 8.8109581,
+    "latitude": 47.3339303,
+    "easting": 2703720,
+    "northing": 1243470,
+    "aliases": [
+      "Chämtnerbach-Wetzikon"
+    ],
+    "sourceUrl": "https://hydroproweb.zh.ch/Karten/A1%20Pegel%20und%20Abfl%C3%BCsse/PegelAbfl/05305.PDF",
+    "sourceNotes": "",
+    "failure": null
+  },
+  "ZH532": {
+    "key": "ZH532",
+    "name": "Dorfbach-Maur",
+    "waterbody": "Dorfbach",
+    "longitude": 8.6701357,
+    "latitude": 47.3411677,
+    "easting": 2693065,
+    "northing": 1244098,
+    "aliases": [
+      "Dorfbach-Maur"
+    ],
+    "sourceUrl": "https://hydroproweb.zh.ch/Karten/A1%20Pegel%20und%20Abfl%C3%BCsse/PegelAbfl/05260.PDF",
+    "sourceNotes": "",
+    "failure": null
+  },
+  "ZH587": {
+    "key": "ZH587",
+    "name": "Dorfbach-Meilen",
+    "waterbody": "Dorfbach",
+    "longitude": 8.6394632,
+    "latitude": 47.2690048,
+    "easting": 2690870,
+    "northing": 1236040,
+    "aliases": [
+      "Dorfbach-Meilen"
+    ],
+    "sourceUrl": "https://hydroproweb.zh.ch/Karten/A1%20Pegel%20und%20Abfl%C3%BCsse/PegelAbfl/05221.PDF",
+    "sourceNotes": "",
+    "failure": null
+  },
+  "ZH521": {
+    "key": "ZH521",
+    "name": "Eulach-Räterschen",
+    "waterbody": "Eulach",
+    "longitude": 8.7975485,
+    "latitude": 47.4984372,
+    "easting": 2702390,
+    "northing": 1261740,
+    "aliases": [
+      "Eulach-Räterschen"
+    ],
+    "sourceUrl": "https://hydroproweb.zh.ch/Karten/A1%20Pegel%20und%20Abfl%C3%BCsse/PegelAbfl/05215.PDF",
+    "sourceNotes": "",
+    "failure": null
+  },
+  "ZH522": {
+    "key": "ZH522",
+    "name": "Eulach-Winterthur",
+    "waterbody": "Eulach",
+    "longitude": 8.7332144,
+    "latitude": 47.4946767,
+    "easting": 2697550,
+    "northing": 1261240,
+    "aliases": [
+      "Eulach-Winterthur"
+    ],
+    "sourceUrl": "https://hydroproweb.zh.ch/Karten/A1%20Pegel%20und%20Abfl%C3%BCsse/PegelAbfl/05197.PDF",
+    "sourceNotes": "",
+    "failure": null
+  },
+  "ZH523": {
+    "key": "ZH523",
+    "name": "Eulach-Wülflingen",
+    "waterbody": "Eulach",
+    "longitude": 8.6880363,
+    "latitude": 47.5093851,
+    "easting": 2694120,
+    "northing": 1262820,
+    "aliases": [
+      "Eulach-Wülflingen"
+    ],
+    "sourceUrl": "https://hydroproweb.zh.ch/Karten/A1%20Pegel%20und%20Abfl%C3%BCsse/PegelAbfl/0562.PDF",
+    "sourceNotes": "",
+    "failure": null
+  },
+  "ZH548": {
+    "key": "ZH548",
+    "name": "Furtbach-Würenlos",
+    "waterbody": "Furtbach",
+    "longitude": 8.365512,
+    "latitude": 47.4445954,
+    "easting": 2669910,
+    "northing": 1255280,
+    "aliases": [
+      "Furtbach-Würenlos"
+    ],
+    "sourceUrl": "https://hydroproweb.zh.ch/Karten/A1%20Pegel%20und%20Abfl%C3%BCsse/PegelAbfl/0565.PDF",
+    "sourceNotes": "",
+    "failure": null
+  },
+  "ZH576": {
+    "key": "ZH576",
+    "name": "Geisslibach-Furtmüli",
+    "waterbody": "Geisslibach",
+    "longitude": 8.7749845,
+    "latitude": 47.6517225,
+    "easting": 2700400,
+    "northing": 1278752,
+    "aliases": [
+      "Geisslibach-Furtmüli"
+    ],
+    "sourceUrl": "https://hydroproweb.zh.ch/Karten/A1%20Pegel%20und%20Abfl%C3%BCsse/PegelAbfl/05624.PDF",
+    "sourceNotes": "",
+    "failure": null
+  },
+  "ZH533": {
+    "key": "ZH533",
+    "name": "Glatt-Dübendorf",
+    "waterbody": "Glatt",
+    "longitude": 8.6228792,
+    "latitude": 47.3972712,
+    "easting": 2689400,
+    "northing": 1250280,
+    "aliases": [
+      "Glatt-Dübendorf"
+    ],
+    "sourceUrl": "https://hydroproweb.zh.ch/Karten/A1%20Pegel%20und%20Abfl%C3%BCsse/PegelAbfl/05182.PDF",
+    "sourceNotes": "",
+    "failure": null
+  },
+  "ZH531": {
+    "key": "ZH531",
+    "name": "Glatt-Wuhrbrücke",
+    "waterbody": "Glatt",
+    "longitude": 8.6551144,
+    "latitude": 47.3730538,
+    "easting": 2691875,
+    "northing": 1247625,
+    "aliases": [
+      "Glatt Wuhrbrücke",
+      "Glatt-Wuhrbrücke"
+    ],
+    "sourceUrl": "https://hydroproweb.zh.ch/Karten/A1%20Pegel%20und%20Abfl%C3%BCsse/PegelAbfl/05821.PDF",
+    "sourceNotes": "",
+    "failure": null
+  },
+  "ZH544": {
+    "key": "ZH544",
+    "name": "Haselbach-Maschwanden",
+    "waterbody": "Haselbach",
+    "longitude": 8.4216864,
+    "latitude": 47.2339615,
+    "easting": 2674440,
+    "northing": 1231915,
+    "aliases": [
+      "Haselbach-Maschwanden"
+    ],
+    "sourceUrl": "https://hydroproweb.zh.ch/Karten/A1%20Pegel%20und%20Abfl%C3%BCsse/PegelAbfl/05224.PDF",
+    "sourceNotes": "",
+    "failure": null
+  },
+  "ZH543": {
+    "key": "ZH543",
+    "name": "Haselbach-Mettmenstetten",
+    "waterbody": "Haselbach",
+    "longitude": 8.4575143,
+    "latitude": 47.2359441,
+    "easting": 2677150,
+    "northing": 1232170,
+    "aliases": [
+      "Haselbach-Mettmenstetten"
+    ],
+    "sourceUrl": "https://hydroproweb.zh.ch/Karten/A1%20Pegel%20und%20Abfl%C3%BCsse/PegelAbfl/05406.PDF",
+    "sourceNotes": "Messung aufgrund undichter Schwelle ungenau",
+    "failure": "Messung aufgrund undichter Schwelle ungenau"
+  },
+  "ZH540": {
+    "key": "ZH540",
+    "name": "Jona-Pilgersteg",
+    "waterbody": "Jona",
+    "longitude": 8.8883117,
+    "latitude": 47.2709572,
+    "easting": 2709695,
+    "northing": 1236575,
+    "aliases": [
+      "Jona-Pilgersteg"
+    ],
+    "sourceUrl": "https://hydroproweb.zh.ch/Karten/A1%20Pegel%20und%20Abfl%C3%BCsse/PegelAbfl/05306.PDF",
+    "sourceNotes": "",
+    "failure": null
+  },
+  "ZH582": {
+    "key": "ZH582",
+    "name": "Jona-Rüti",
+    "waterbody": "Jona",
+    "longitude": 8.8527653,
+    "latitude": 47.2487736,
+    "easting": 2707050,
+    "northing": 1234060,
+    "aliases": [
+      "Jona-Rüti"
+    ],
+    "sourceUrl": "https://hydroproweb.zh.ch/Karten/A1%20Pegel%20und%20Abfl%C3%BCsse/PegelAbfl/0549.PDF",
+    "sourceNotes": "",
+    "failure": null
+  },
+  "ZH574": {
+    "key": "ZH574",
+    "name": "Jonen-Zwillikon",
+    "waterbody": "Jonen",
+    "longitude": 8.4317172,
+    "latitude": 47.2905009,
+    "easting": 2675120,
+    "northing": 1238210,
+    "aliases": [
+      "Jonen-Zwillikon"
+    ],
+    "sourceUrl": "https://hydroproweb.zh.ch/Karten/A1%20Pegel%20und%20Abfl%C3%BCsse/PegelAbfl/05227.PDF",
+    "sourceNotes": "",
+    "failure": null
+  },
+  "ZH580": {
+    "key": "ZH580",
+    "name": "Kempt-Fehraltorf",
+    "waterbody": "Kempt",
+    "longitude": 8.7397675,
+    "latitude": 47.3914267,
+    "easting": 2698234,
+    "northing": 1249770,
+    "aliases": [
+      "Kempt-Fehraltorf"
+    ],
+    "sourceUrl": "https://hydroproweb.zh.ch/Karten/A1%20Pegel%20und%20Abfl%C3%BCsse/PegelAbfl/05237.PDF",
+    "sourceNotes": "",
+    "failure": null
+  },
+  "ZH517": {
+    "key": "ZH517",
+    "name": "Kempt-Illnau",
+    "waterbody": "Kempt",
+    "longitude": 8.7201769,
+    "latitude": 47.4157084,
+    "easting": 2696711,
+    "northing": 1252445,
+    "aliases": [
+      "Kempt-Illnau"
+    ],
+    "sourceUrl": "https://hydroproweb.zh.ch/Karten/A1%20Pegel%20und%20Abfl%C3%BCsse/PegelAbfl/05493.PDF",
+    "sourceNotes": "",
+    "failure": null
+  },
+  "ZH581": {
+    "key": "ZH581",
+    "name": "Kempt-Winterthur",
+    "waterbody": "Kempt",
+    "longitude": 8.7046184,
+    "latitude": 47.4725949,
+    "easting": 2695435,
+    "northing": 1258750,
+    "aliases": [
+      "Kempt-Winterthur"
+    ],
+    "sourceUrl": "https://hydroproweb.zh.ch/Karten/A1%20Pegel%20und%20Abfl%C3%BCsse/PegelAbfl/05148.PDF",
+    "sourceNotes": "",
+    "failure": null
+  },
+  "ZH511": {
+    "key": "ZH511",
+    "name": "Mederbach-Marthalen",
+    "waterbody": "Mederbach",
+    "longitude": 8.6425021,
+    "latitude": 47.6209078,
+    "easting": 2690500,
+    "northing": 1275165,
+    "aliases": [
+      "Mederbach-Marthalen"
+    ],
+    "sourceUrl": "https://hydroproweb.zh.ch/Karten/A1%20Pegel%20und%20Abfl%C3%BCsse/PegelAbfl/05234.PDF",
+    "sourceNotes": "",
+    "failure": null
+  },
+  "ZH583": {
+    "key": "ZH583",
+    "name": "Mülibach-Rietmüli",
+    "waterbody": "Mülibach",
+    "longitude": 8.7764066,
+    "latitude": 47.6289314,
+    "easting": 2700550,
+    "northing": 1276220,
+    "aliases": [
+      "Mülibach-Rietmüli"
+    ],
+    "sourceUrl": "https://hydroproweb.zh.ch/Karten/A1%20Pegel%20und%20Abfl%C3%BCsse/PegelAbfl/05621.PDF",
+    "sourceNotes": "",
+    "failure": null
+  },
+  "ZH575": {
+    "key": "ZH575",
+    "name": "Näfbach-Neftenbach",
+    "waterbody": "Näfbach",
+    "longitude": 8.6558774,
+    "latitude": 47.5225004,
+    "easting": 2691675,
+    "northing": 1264240,
+    "aliases": [
+      "Näfbach-Neftenbach"
+    ],
+    "sourceUrl": "https://hydroproweb.zh.ch/Karten/A1%20Pegel%20und%20Abfl%C3%BCsse/PegelAbfl/05657.PDF",
+    "sourceNotes": "",
+    "failure": null
+  },
+  "ZH541": {
+    "key": "ZH541",
+    "name": "Reppisch-Birmensdorf",
+    "waterbody": "Reppisch",
+    "longitude": 8.4400728,
+    "latitude": 47.3553737,
+    "easting": 2675660,
+    "northing": 1245430,
+    "aliases": [
+      "Reppisch-Birmensdorf"
+    ],
+    "sourceUrl": "https://hydroproweb.zh.ch/Karten/A1%20Pegel%20und%20Abfl%C3%BCsse/PegelAbfl/05218.PDF",
+    "sourceNotes": "",
+    "failure": null
+  },
+  "ZH572": {
+    "key": "ZH572",
+    "name": "Reppisch-Dietikon",
+    "waterbody": "Reppisch",
+    "longitude": 8.3983876,
+    "latitude": 47.4111365,
+    "easting": 2672435,
+    "northing": 1251590,
+    "aliases": [
+      "Reppisch-Dietikon"
+    ],
+    "sourceUrl": "https://hydroproweb.zh.ch/Karten/A1%20Pegel%20und%20Abfl%C3%BCsse/PegelAbfl/0589.PDF",
+    "sourceNotes": "",
+    "failure": null
+  },
+  "ZH506": {
+    "key": "ZH506",
+    "name": "Schwarzbach-Rickenbach Kellersgasse",
+    "waterbody": "Schwarzbach",
+    "longitude": 8.7971863,
+    "latitude": 47.5518279,
+    "easting": 2702260,
+    "northing": 1267675,
+    "aliases": [
+      "Schwarzbach Rickenbach Kellersgasse",
+      "Schwarzbach-Rickenbach Kellersgasse"
+    ],
+    "sourceUrl": "https://hydroproweb.zh.ch/Karten/A1%20Pegel%20und%20Abfl%C3%BCsse/PegelAbfl/051127.PDF",
+    "sourceNotes": "",
+    "failure": null
+  },
+  "ZH547": {
+    "key": "ZH547",
+    "name": "Sihl-Blattwag",
+    "waterbody": "Sihl",
+    "longitude": 8.673954,
+    "latitude": 47.1745893,
+    "easting": 2693645,
+    "northing": 1225585,
+    "aliases": [
+      "Sihl-Blattwag"
+    ],
+    "sourceUrl": "https://hydroproweb.zh.ch/Karten/A1%20Pegel%20und%20Abfl%C3%BCsse/PegelAbfl/05125.PDF",
+    "sourceNotes": "(Radaraufzeichnung)",
+    "failure": null
+  },
+  "ZH585": {
+    "key": "ZH585",
+    "name": "Surb-Niederweningen",
+    "waterbody": "Surb",
+    "longitude": 8.3669103,
+    "latitude": 47.5096152,
+    "easting": 2669930,
+    "northing": 1262510,
+    "aliases": [
+      "Surb-Niederweningen"
+    ],
+    "sourceUrl": "https://hydroproweb.zh.ch/Karten/A1%20Pegel%20und%20Abfl%C3%BCsse/PegelAbfl/05191.PDF",
+    "sourceNotes": "",
+    "failure": null
+  },
+  "ZH519": {
+    "key": "ZH519",
+    "name": "Töss-Altlandenberg",
+    "waterbody": "Töss",
+    "longitude": 8.8653598,
+    "latitude": 47.3741119,
+    "easting": 2707750,
+    "northing": 1248010,
+    "aliases": [
+      "Töss-Altlandenb.,Bauma",
+      "Töss-Altlandenberg"
+    ],
+    "sourceUrl": "https://hydroproweb.zh.ch/Karten/A1%20Pegel%20und%20Abfl%C3%BCsse/PegelAbfl/05185.PDF",
+    "sourceNotes": "",
+    "failure": null
+  },
+  "ZH513": {
+    "key": "ZH513",
+    "name": "Töss-Beicher",
+    "waterbody": "Töss",
+    "longitude": 8.949441,
+    "latitude": 47.3223501,
+    "easting": 2714210,
+    "northing": 1242375,
+    "aliases": [
+      "Töss-Beicher"
+    ],
+    "sourceUrl": "https://hydroproweb.zh.ch/Karten/A1%20Pegel%20und%20Abfl%C3%BCsse/PegelAbfl/05660.PDF",
+    "sourceNotes": "",
+    "failure": null
+  },
+  "ZH570": {
+    "key": "ZH570",
+    "name": "Töss-Freienstein",
+    "waterbody": "Töss",
+    "longitude": 8.5807477,
+    "latitude": 47.5300114,
+    "easting": 2686005,
+    "northing": 1264990,
+    "aliases": [
+      "Töss-Freienstein"
+    ],
+    "sourceUrl": "https://hydroproweb.zh.ch/Karten/A1%20Pegel%20und%20Abfl%C3%BCsse/PegelAbfl/05188.PDF",
+    "sourceNotes": "",
+    "failure": null
+  },
+  "ZH520": {
+    "key": "ZH520",
+    "name": "Töss-Rämismühle",
+    "waterbody": "Töss",
+    "longitude": 8.8147648,
+    "latitude": 47.4430471,
+    "easting": 2703795,
+    "northing": 1255605,
+    "aliases": [
+      "Töss-Rämismühle"
+    ],
+    "sourceUrl": "https://hydroproweb.zh.ch/Karten/A1%20Pegel%20und%20Abfl%C3%BCsse/PegelAbfl/051116.PDF",
+    "sourceNotes": "",
+    "failure": null
+  },
+  "ZH518": {
+    "key": "ZH518",
+    "name": "Töss-Wülflingen",
+    "waterbody": "Töss",
+    "longitude": 8.6897464,
+    "latitude": 47.5030701,
+    "easting": 2694260,
+    "northing": 1262120,
+    "aliases": [
+      "Töss-Wülflingen"
+    ],
+    "sourceUrl": "https://hydroproweb.zh.ch/Karten/A1%20Pegel%20und%20Abfl%C3%BCsse/PegelAbfl/05194.PDF",
+    "sourceNotes": "",
+    "failure": null
+  },
+  "ZH561": {
+    "key": "ZH561",
+    "name": "Türlersee-Abfluss",
+    "waterbody": "Türlersee",
+    "longitude": 8.4976211,
+    "latitude": 47.279759,
+    "easting": 2680121,
+    "northing": 1237081,
+    "aliases": [
+      "Türlersee Abfluss",
+      "Türlersee-Abfluss"
+    ],
+    "sourceUrl": "https://hydroproweb.zh.ch/Karten/A1%20Pegel%20und%20Abfl%C3%BCsse/PegelAbfl/05797.PDF",
+    "sourceNotes": "",
+    "failure": null
+  },
+  "ZH526": {
+    "key": "ZH526",
+    "name": "Wildbach-Wetzikon",
+    "waterbody": "Wildbach",
+    "longitude": 8.7930116,
+    "latitude": 47.3202438,
+    "easting": 2702390,
+    "northing": 1241925,
+    "aliases": [
+      "Wildbach-Wetzikon"
+    ],
+    "sourceUrl": "https://hydroproweb.zh.ch/Karten/A1%20Pegel%20und%20Abfl%C3%BCsse/PegelAbfl/0546.PDF",
+    "sourceNotes": "",
+    "failure": null
+  }
+}

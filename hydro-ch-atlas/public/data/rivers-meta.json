@@ -1,0 +1,16 @@
+{
+  "source": "HydroRIVERS v1.0 \u2014 HydroSHEDS",
+  "sourceUrl": "https://data.hydrosheds.org/file/HydroRIVERS/HydroRIVERS_v10_eu_shp.zip",
+  "citation": "Lehner, B. & Grill, G. (2013), doi:10.1002/hyp.9740",
+  "retrieved": "2026-10-23T13:36:23.573241+00:00",
+  "bounds": [
+    5.9,
+    45.75,
+    10.6,
+    47.9
+  ],
+  "minimumUpstreamAreaKm2": 30,
+  "count": 3880,
+  "directionChecks": 3803,
+  "note": "Switzerland and neighboring catchments. DIS_AV_CMS is modeled long-term mean discharge (1971\u20132000), never a live observation."
+}
