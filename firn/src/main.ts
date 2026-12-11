@@ -491,7 +491,7 @@ function renderGlobal() { if (state.mode !== 'globe')
 function renderLoadingProgress(){
  const panel=$('#atlas-loading'),p=scene.imageryPreload,boot=!$('#scene-loading').hidden;
  const foreground=state.loading||boot||scene.imageryNavigation.loading||scene.imageryTilesLoading;
- const active=foreground||p.loading||!!historyPreparation;
+ const active=(historyPlayer.playing||!!historyPreparation)&&(foreground||p.loading||!!historyPreparation);
  const now=performance.now();
  if(!active){if(loadingTick!==undefined)clearInterval(loadingTick);loadingTick=undefined;if(loadingStarted&&p.total)loadingProgress.sample('tiles',p.done,p.total,now);loadingProgress.reset(now);loadingStarted=0;panel.hidden=true;return;}
  const scope=[state.selected?.id,scene.imageryNavigation.provider,innerWidth,innerHeight].join('/');
