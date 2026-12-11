@@ -1,4 +1,57 @@
-# GeoLesson Atlas · Erweiterung vom 9. Dezember 2026
+# Esri Worldwide School Materials · Nachrecherche vom 11. Dezember 2026
+
+716 Ressourcenblöcke insgesamt. Neu: 38 Esri-UK-Ressourcen und zwei zusätzliche RGS-Unterrichtsblöcke.
+
+## Nachrecherche
+
+30 Hub-Seiten, 66 direkte Itemverweise und 52 verknüpfte Lernpfad-Schritte geprüft. Alle sieben fertigen
+Survey123-Feldvorlagen aufgenommen: Umweltqualität, Fussgänger, Verkehr, Wetter/Mikroklima,
+Mood Mapping, RICEPOTS-Landnutzung und Schulgelände. Hinzu kommen virtuelle Küstenfeldarbeit,
+aktuelle Sentinel-2-Aufgaben, Klima-, Küsten-, Fluss- und weitere geografische Materialien.
+Lernpfad-Schritte und PDF/Word/Slides-Varianten zählen als zusammengehöriger Block.
+
+Die RGS-Ergänzungen behandeln Nachhaltigkeit und Biodiversität im Quartier (Publikation 2025)
+sowie Velodiebstahl mit Karten und Statistik (Publikation 2023, Seitenstand 2024). Das Nachhaltigkeitsmodul
+enthält vier Lektionen und konkrete Survey123-Feldaufträge. Ältere Datenjahre werden gesondert erkennbar.
+
+Die interaktive Schweizer Windkraft-Lektion war fälschlich nur deutsch markiert. Sie ist DE/EN/FR,
+mit Englisch als Standard und Sprachwahl im Original. Zwei Lektionen und 20 Credits stammen aus dem
+Lehrpersonenkommentar. Die Credits sind eine Materialangabe, keine gemessene Verbrauchsgarantie.
+Die deutsche PDF-Fassung bleibt als eigene didaktische Form verknüpft.
+
+## Grenzen und Qualitätsbefunde
+
+Ein Klima-Item ist nicht öffentlich (ArcGIS 403); es wurde kein fiktiver Lektionsname ergänzt.
+Allgemeine Archive und Datensuchen sind keine zusätzlichen Einzel-Lektionen. Einige ältere Beispielseiten
+und Dienste bleiben unbestätigt. Der ungenaue Ereigniszeitpunkt in der Valencia-Aufgabe wurde mit einer
+Copernicus-Primärquelle abgeglichen und in der Kurzbeschreibung kenntlich gemacht.
+
+7 Feldvorlagen erhielten eine dokumentierte redaktionelle Bewertung: klare Erfassung und
+Kartenauswertung, aber Fragestellung, Stichprobe und Sicherung müssen ergänzt werden. Kein Klassenversuch
+und keine unabhängige Doppelbewertung. Neue andere Materialien bleiben ohne unbelegte Gesamtnote.
+Konkrete kognitive Ziele nur, wenn aus dem Arbeitsauftrag ableitbar; keine pauschalen affektiven
+oder psychomotorischen Ziele.
+
+## Aktueller Nachweisstand
+
+683 Jahresbelege, davon 184 Herausgeberdaten, 454 technische Itemstände
+und 45 Dokument-/Anwendungsmetadaten; 33 dokumentiert unbekannt. Technische Änderungen
+belegen keine fachliche Aktualisierung. Frühere HTTP-Prüfungen behalten den 8. bzw. 9. Dezember;
+nur die gezielt nachrecherchierten Ressourcen tragen den 11. Dezember.
+
+7097 verschiedene Endpunkte im kumulativen Protokoll. Hauptressourcen: 692
+erreichbar, 10 fehlerhaft, 14 unbestätigt. 265 Ressourcen mit
+unbestätigten oder fehlerhaften Verknüpfungen. HTTP/JSON/Dokumente geprüft, keine Formularantworten
+abgesendet und keine kostenpflichtigen Analysen ausgeführt.
+
+362 Materialien mit Ortsbezug, 263 globale Themen, 91 mit lokal zu wählendem Untersuchungsraum.
+26 geprüfte lokale JPEG-Symbolbilder; Originalmaterialien werden verlinkt, nicht gespiegelt.
+
+## Vorherige Bestandsaufnahme
+
+Die folgenden Notizen sind historisch; aktuelle Zahlen stehen oben.
+
+<!-- UK follow-up previous --># GeoLesson Atlas · Erweiterung vom 9. Dezember 2026
 
 676 individuelle Materialien; 41 neu recherchierte Ergänzungen aus Norwegen, Kolumbien/Ecuador, Südafrika, Japan, Hongkong, Österreich, Spanien, Tschechien, den USA und Neuseeland. 27 Materialanbieter und 51 Programme/Institutionen im Quellenregister. Breite Bestandsaufnahme, keine vollständige Welterhebung.
 

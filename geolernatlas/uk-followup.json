@@ -1,0 +1,689 @@
+{
+  "checkedAt": "2026-12-11",
+  "newResources": [
+    "uk-followup-d7144588",
+    "uk-followup-ac3c92a8",
+    "uk-followup-94cd2ce9",
+    "uk-followup-59f74dcc",
+    "uk-followup-c7b00d37",
+    "uk-followup-2751b3fa",
+    "uk-followup-a37c94e1",
+    "uk-followup-b6f3f6bc",
+    "uk-followup-7c75bc45",
+    "uk-followup-c678b4af",
+    "uk-followup-581dc7f2",
+    "uk-followup-d3dc2e15",
+    "uk-followup-c5720c28",
+    "uk-followup-f65574d4",
+    "uk-followup-d6692b5b",
+    "uk-followup-a2dabc0d",
+    "uk-followup-3b862e2a",
+    "uk-followup-b73977ee",
+    "uk-followup-a865b20d",
+    "uk-followup-161579b1",
+    "uk-followup-7f72d03e",
+    "uk-followup-f03d4a39",
+    "uk-followup-58a2eda1",
+    "uk-followup-6c718baa",
+    "uk-followup-c4f84433",
+    "uk-followup-d25518af",
+    "uk-followup-61128534",
+    "uk-followup-f08c64aa",
+    "uk-followup-efbfb75c",
+    "uk-followup-b5a43099",
+    "uk-followup-ed9630b8",
+    "uk-followup-755c8f50",
+    "uk-followup-739479e3",
+    "uk-followup-cd2f3b97",
+    "uk-followup-df5fa358",
+    "uk-followup-7827d3be",
+    "uk-followup-60219f93",
+    "uk-followup-7591779e",
+    "rgs-followup-urban",
+    "rgs-followup-bike"
+  ],
+  "updatedResources": [
+    "uk-2",
+    "uk-4",
+    "uk-62",
+    "uk-71",
+    "uk-85",
+    "uk-100",
+    "uk-101",
+    "ch-12",
+    "ch-3",
+    "uk-68",
+    "uk-70",
+    "uk-79",
+    "uk-81",
+    "uk-82",
+    "uk-89",
+    "uk-90"
+  ],
+  "pagesInspected": 30,
+  "directHubItems": 66,
+  "learningPathStepsInspected": 52,
+  "fieldworkTemplates": 7,
+  "grouping": "Zusammengehörige Lernpfad-Schritte und Dateivarianten sind als Ressourcenblöcke erfasst. Gemeinsam genutzte Werkzeuge und neue Adressen vorhandener Lektionen werden nicht doppelt gezählt.",
+  "gaps": [
+    "Ein auf der Klima-Seite verlinktes Item (1bab082ab2494c6da3d9bd9afa7abcab) ist nicht öffentlich (ArcGIS 403). Kein unbelegter Titel oder fiktiver Unterrichtseintrag ergänzt.",
+    "Allgemeine historische Archive, Datensuchen, Portale und Veranstaltungs-/Anmeldeseiten sind keine zusätzlichen Einzel-Lektionen.",
+    "Erreichbarkeit und veröffentlichte Konfiguration geprüft; kein Schülerdatenformular abgesendet und keine kostenpflichtige Analyse ausgeführt."
+  ],
+  "hubItemDecisions": [
+    {
+      "itemId": "ccd90cb870a5452bbe716be4db6d6ed0",
+      "title": "Teach with GIS UK",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/gla",
+        "https://teachwithgis.co.uk/pages/time",
+        "https://teachwithgis.co.uk/pages/visualiser",
+        "https://teachwithgis.co.uk/pages/climate",
+        "https://teachwithgis.co.uk/pages/ecosystems",
+        "https://teachwithgis.co.uk/pages/hififieldwork",
+        "https://teachwithgis.co.uk/pages/sport"
+      ],
+      "status": "portal-or-data-index",
+      "note": "General collection, archive or data search; no additional individual lesson counted."
+    },
+    {
+      "itemId": "7c75bc4503d84cdb90df85892a46ac02",
+      "title": "Getting started with 3D maps in ArcGIS Online",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/gla",
+        "https://teachwithgis.co.uk/pages/learn"
+      ],
+      "status": "added-resource-block",
+      "catalogueId": "uk-followup-7c75bc45"
+    },
+    {
+      "itemId": "6548219fdc76404e9bc9e314d2849a7c",
+      "title": "Getting Started with Maps and Data in ArcGIS Online",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/gla"
+      ],
+      "status": "merged-edition-or-guide",
+      "catalogueId": "uk-followup-b6f3f6bc"
+    },
+    {
+      "itemId": "b6f3f6bcf77446e195524569fc1e38f2",
+      "title": "Getting Started with Maps and Data in ArcGIS Online",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/learn"
+      ],
+      "status": "added-resource-block",
+      "catalogueId": "uk-followup-b6f3f6bc"
+    },
+    {
+      "itemId": "c678b4afbead45019d4d42cce801bb59",
+      "title": "Getting Started with Survey123",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/learn",
+        "https://teachwithgis.co.uk/pages/fieldwork"
+      ],
+      "status": "added-resource-block",
+      "catalogueId": "uk-followup-c678b4af"
+    },
+    {
+      "itemId": "581dc7f2e85b4dfc8960f7fc8e30e57f",
+      "title": "Getting Started with StoryMaps",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/learn"
+      ],
+      "status": "added-resource-block",
+      "catalogueId": "uk-followup-581dc7f2"
+    },
+    {
+      "itemId": "d3dc2e158f7b4161b7c3e9637e996a19",
+      "title": "An introduction to ArcGIS Business Analyst",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/learn"
+      ],
+      "status": "added-resource-block",
+      "catalogueId": "uk-followup-d3dc2e15"
+    },
+    {
+      "itemId": "fc06052da37040b2bb27585181d558bc",
+      "title": "The Wayback App",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/time",
+        "https://teachwithgis.co.uk/pages/visualiser"
+      ],
+      "status": "existing-refreshed",
+      "catalogueId": "uk-4"
+    },
+    {
+      "itemId": "c5720c2897384015b228a64d4a1f9dc8",
+      "title": "Mapping the 2024 Valencia Floods with Sentinel-2",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/time"
+      ],
+      "status": "added-resource-block",
+      "catalogueId": "uk-followup-c5720c28"
+    },
+    {
+      "itemId": "f65574d494d34eae94165deb13d62a1e",
+      "title": "The Dixie Fire Through Sentinel-2 Imagery",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/time"
+      ],
+      "status": "added-resource-block",
+      "catalogueId": "uk-followup-f65574d4"
+    },
+    {
+      "itemId": "d6692b5b9fe34f16b14711677428e8fd",
+      "title": "Investigating Volcanic Flows with Sentinel-2 Imagery",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/time"
+      ],
+      "status": "added-resource-block",
+      "catalogueId": "uk-followup-d6692b5b"
+    },
+    {
+      "itemId": "38edcd15cd69470e9d51794ea8048fb9",
+      "title": "Voices of the Victorian Poor",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/time"
+      ],
+      "status": "portal-or-data-index",
+      "note": "General collection, archive or data search; no additional individual lesson counted."
+    },
+    {
+      "itemId": "81b87b063f684d8d969ebfd7cb74eee1",
+      "title": "Mapping Caribbean Migration",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/time"
+      ],
+      "status": "portal-or-data-index",
+      "note": "General collection, archive or data search; no additional individual lesson counted."
+    },
+    {
+      "itemId": "a2dabc0dd0af4144b5e3be28ae8e7dfa",
+      "title": " Sheffield’s Hidden Histories: Slavery and Abolition",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/time"
+      ],
+      "status": "added-resource-block",
+      "catalogueId": "uk-followup-a2dabc0d"
+    },
+    {
+      "itemId": "3b862e2a1d144a438b5169f40c5ee8cd",
+      "title": "National Geographic MapMaker - Esri UK version",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/visualiser",
+        "https://teachwithgis.co.uk/pages/fieldwork",
+        "https://teachwithgis.co.uk/pages/coasts",
+        "https://teachwithgis.co.uk/pages/ecosystems"
+      ],
+      "status": "added-resource-block",
+      "catalogueId": "uk-followup-3b862e2a"
+    },
+    {
+      "itemId": "ffccbc21aeda4eceb952acb571ce7678",
+      "title": "Sentinel-2 Explorer",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/visualiser"
+      ],
+      "status": "existing-refreshed",
+      "catalogueId": "uk-2"
+    },
+    {
+      "itemId": "b73977ee4f87499b9bdc6818ffb95ccd",
+      "title": "Map Projections",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/visualiser"
+      ],
+      "status": "added-resource-block",
+      "catalogueId": "uk-followup-b73977ee"
+    },
+    {
+      "itemId": "f21984d753b7426aad078466683a5298",
+      "title": "Map Projections Atlas",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/visualiser"
+      ],
+      "status": "linked-component",
+      "catalogueId": "uk-followup-b73977ee"
+    },
+    {
+      "itemId": "1ec28bbf04864595800892a0f7b204f4",
+      "title": "World Sizes",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/visualiser"
+      ],
+      "status": "linked-component",
+      "catalogueId": "uk-followup-b73977ee"
+    },
+    {
+      "itemId": "a865b20d7ae44ebfa910003c576dc4c7",
+      "title": "Global Energy App ",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/climate"
+      ],
+      "status": "added-resource-block",
+      "catalogueId": "uk-followup-a865b20d"
+    },
+    {
+      "itemId": "161579b1e81e496ab25d25317764e096",
+      "title": "UK Climate Projections",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/climate"
+      ],
+      "status": "added-resource-block",
+      "catalogueId": "uk-followup-161579b1"
+    },
+    {
+      "itemId": "7f72d03e467c47e4a3e63889ebdc0ad9",
+      "title": "Climate Change Impacts and Adaptations in the UK",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/climate"
+      ],
+      "status": "added-resource-block",
+      "catalogueId": "uk-followup-7f72d03e"
+    },
+    {
+      "itemId": "1bab082ab2494c6da3d9bd9afa7abcab",
+      "title": null,
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/climate"
+      ],
+      "status": "access-unconfirmed",
+      "arcgisCode": 403,
+      "note": "No public title or teaching content available; no fabricated lesson added."
+    },
+    {
+      "itemId": "f03d4a39e77146859738d0ed492cc4fa",
+      "title": "Understanding Air Pollution: Impact, Risks & Vulnerabilities",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/climate"
+      ],
+      "status": "added-resource-block",
+      "catalogueId": "uk-followup-f03d4a39"
+    },
+    {
+      "itemId": "2b309a29bec04904b78d84895af1171a",
+      "title": "Met Office Climate & Climate Change",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/climate"
+      ],
+      "status": "portal-or-data-index",
+      "note": "General collection, archive or data search; no additional individual lesson counted."
+    },
+    {
+      "itemId": "58a2eda18fc744079d8003a911b5394d",
+      "title": "Explore - Earthquakes & Volcanoes",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/hazards"
+      ],
+      "status": "added-resource-block",
+      "catalogueId": "uk-followup-58a2eda1"
+    },
+    {
+      "itemId": "6c718baaec96454091fcb86c96251bcd",
+      "title": "Global Earthquake Explorer",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/hazards"
+      ],
+      "status": "added-resource-block",
+      "catalogueId": "uk-followup-6c718baa"
+    },
+    {
+      "itemId": "c4f84433efb74b2db1671b5bf07fec13",
+      "title": "Observing Hazards With Thermal Hotspots",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/hazards"
+      ],
+      "status": "added-resource-block",
+      "catalogueId": "uk-followup-c4f84433"
+    },
+    {
+      "itemId": "d25518af980a43a6b1d5d67d939b7d8c",
+      "title": "Tsunami Energy Maps",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/hazards"
+      ],
+      "status": "added-resource-block",
+      "catalogueId": "uk-followup-d25518af"
+    },
+    {
+      "itemId": "6112853468194235b16c26909e399859",
+      "title": "Hurricane Aware",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/hazards"
+      ],
+      "status": "added-resource-block",
+      "catalogueId": "uk-followup-61128534"
+    },
+    {
+      "itemId": "f08c64aa82de4dd384b32b00ac1605b5",
+      "title": "Malaria Explorer",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/hazards"
+      ],
+      "status": "added-resource-block",
+      "catalogueId": "uk-followup-f08c64aa"
+    },
+    {
+      "itemId": "37f985e738624e9cace2153e01317df3",
+      "title": "La Palma eruption teaching resources",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/hazards"
+      ],
+      "status": "existing-refreshed",
+      "catalogueId": "uk-101"
+    },
+    {
+      "itemId": "efbfb75c5dd743aab7e3da33cf758ab0",
+      "title": "Living Cities  London",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/society"
+      ],
+      "status": "added-resource-block",
+      "catalogueId": "uk-followup-efbfb75c"
+    },
+    {
+      "itemId": "07fbe57078d24ee88cb73185e1ec4204",
+      "title": "Census 2021 - The ArcGIS Living Atlas of the World",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/society"
+      ],
+      "status": "portal-or-data-index",
+      "note": "General collection, archive or data search; no additional individual lesson counted."
+    },
+    {
+      "itemId": "5d6efefbedb341cb9ae40c1bf40b6448",
+      "title": "UK Population Density",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/society"
+      ],
+      "status": "existing-refreshed",
+      "catalogueId": "uk-68"
+    },
+    {
+      "itemId": "d34148b7701945589aa1b118ee65b408",
+      "title": "Where Do We Live?",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/society"
+      ],
+      "status": "existing-refreshed",
+      "catalogueId": "uk-71"
+    },
+    {
+      "itemId": "e777f4d044614d7cb08a66a14f07b171",
+      "title": "English Index of Multiple of Deprivation (2019)",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/society"
+      ],
+      "status": "existing-refreshed",
+      "catalogueId": "uk-79"
+    },
+    {
+      "itemId": "46f6eb2a8a6e4720b3391063493a7f23",
+      "title": "Northern Ireland Multiple Deprivation Measure (2017)",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/society"
+      ],
+      "status": "existing-refreshed",
+      "catalogueId": "uk-90"
+    },
+    {
+      "itemId": "b9fd3c2754ec4961969519ef9868750c",
+      "title": "Welsh Index of Multiple of Deprivation (2019)",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/society"
+      ],
+      "status": "existing-refreshed",
+      "catalogueId": "uk-89"
+    },
+    {
+      "itemId": "34a2537c05eb46c686466efa69d52039",
+      "title": "Scottish Index of Multiple of Deprivation (2020)",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/society"
+      ],
+      "status": "existing-refreshed",
+      "catalogueId": "uk-85"
+    },
+    {
+      "itemId": "62ea9adc0a4f424cbf9a76ef24a93be8",
+      "title": "Schools Atlas of UK Rivers",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/water"
+      ],
+      "status": "existing-refreshed",
+      "catalogueId": "uk-81"
+    },
+    {
+      "itemId": "afca4c34793848ce9047239475da476d",
+      "title": "School Atlas of World Rivers",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/water"
+      ],
+      "status": "linked-component",
+      "catalogueId": "uk-followup-b5a43099"
+    },
+    {
+      "itemId": "97caee3cc2764fecbae6769c9aaf7a82",
+      "title": "UK Rivers StoryMap",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/water"
+      ],
+      "status": "existing-refreshed",
+      "catalogueId": "uk-70"
+    },
+    {
+      "itemId": "b5a43099f92d4402bbb5c2d4d5b93fe4",
+      "title": "World Rivers StoryMap",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/water"
+      ],
+      "status": "added-resource-block",
+      "catalogueId": "uk-followup-b5a43099"
+    },
+    {
+      "itemId": "10903c136387457989ba3fe88a25d1ee",
+      "title": "Rivers Trust Dashboard",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/water"
+      ],
+      "status": "existing-refreshed",
+      "catalogueId": "uk-62"
+    },
+    {
+      "itemId": "9c675f92e57548b79162ecfaeeb33066",
+      "title": "Water Balance on planet Earth",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/water",
+        "https://teachwithgis.co.uk/pages/fieldwork"
+      ],
+      "status": "existing-refreshed",
+      "catalogueId": "uk-100"
+    },
+    {
+      "itemId": "ed9630b838424b1badcde9da9737cd0b",
+      "title": "Exploring the River Tees",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/water"
+      ],
+      "status": "added-resource-block",
+      "catalogueId": "uk-followup-ed9630b8"
+    },
+    {
+      "itemId": "eadd2cb82c044107b2ea645c319c17f5",
+      "title": "UK Land Cover Atlas",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/fieldwork",
+        "https://teachwithgis.co.uk/pages/ecosystems"
+      ],
+      "status": "existing-refreshed",
+      "catalogueId": "uk-82"
+    },
+    {
+      "itemId": "df639bc3114b481b8b80a4d9c5e51ead",
+      "title": "UK Indices of Deprivation",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/fieldwork"
+      ],
+      "status": "collection-of-existing-resources",
+      "catalogueIds": [
+        "uk-79",
+        "uk-85",
+        "uk-89",
+        "uk-90"
+      ]
+    },
+    {
+      "itemId": "962337b2b6604b09bef34c76e55920a7",
+      "title": "The Wayback App",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/fieldwork"
+      ],
+      "status": "merged-edition-or-guide",
+      "catalogueId": "uk-4"
+    },
+    {
+      "itemId": "57d73f6d58fb4696a6dea815d2bc8f5d",
+      "title": "Modelling future climate in the UK",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/fieldwork"
+      ],
+      "status": "linked-component",
+      "catalogueId": "uk-followup-161579b1"
+    },
+    {
+      "itemId": "d7144588ec9d43a3b548778e8b1fda32",
+      "title": "Environmental Quality",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/fieldwork"
+      ],
+      "status": "added-resource-block",
+      "catalogueId": "uk-followup-d7144588"
+    },
+    {
+      "itemId": "ac3c92a89d7a4f288b99a90f0298fc9b",
+      "title": "Pedestrian Counts",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/fieldwork"
+      ],
+      "status": "added-resource-block",
+      "catalogueId": "uk-followup-ac3c92a8"
+    },
+    {
+      "itemId": "94cd2ce9794d47b9a0daf079be52e391",
+      "title": "Traffic Counts",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/fieldwork"
+      ],
+      "status": "added-resource-block",
+      "catalogueId": "uk-followup-94cd2ce9"
+    },
+    {
+      "itemId": "59f74dcc53114be1bbfb609b12247976",
+      "title": "Weather & Microclimates",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/fieldwork"
+      ],
+      "status": "added-resource-block",
+      "catalogueId": "uk-followup-59f74dcc"
+    },
+    {
+      "itemId": "c7b00d371ab34682af0ef0c79829d36d",
+      "title": "Mood Mapping",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/fieldwork"
+      ],
+      "status": "added-resource-block",
+      "catalogueId": "uk-followup-c7b00d37"
+    },
+    {
+      "itemId": "2751b3fa354b465c9f25621535c909de",
+      "title": "Land Use (RICEPOTS)",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/fieldwork"
+      ],
+      "status": "added-resource-block",
+      "catalogueId": "uk-followup-2751b3fa"
+    },
+    {
+      "itemId": "a37c94e15fae4a749a9e2884b902e1a0",
+      "title": "School Grounds Land Cover & Land Use",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/fieldwork"
+      ],
+      "status": "added-resource-block",
+      "catalogueId": "uk-followup-a37c94e1"
+    },
+    {
+      "itemId": "d49633ac0db1458da670728e0d57041f",
+      "title": "UniMerse",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/fieldwork"
+      ],
+      "status": "merged-edition-or-guide",
+      "catalogueId": "uk-followup-7827d3be"
+    },
+    {
+      "itemId": "755c8f5055c7452089da586c4ead0501",
+      "title": "Investigating Coastal Erosion & Management With GIS",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/coasts"
+      ],
+      "status": "added-resource-block",
+      "catalogueId": "uk-followup-755c8f50"
+    },
+    {
+      "itemId": "739479e332e1406aaa061c5b071602e2",
+      "title": "Bloxham Sustainability Challenge Atlas",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/bsc"
+      ],
+      "status": "added-resource-block",
+      "catalogueId": "uk-followup-739479e3"
+    },
+    {
+      "itemId": "cd2f3b9700424d85933cfd6c746cdda3",
+      "title": "Global Land Cover",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/ecosystems"
+      ],
+      "status": "added-resource-block",
+      "catalogueId": "uk-followup-cd2f3b97"
+    },
+    {
+      "itemId": "df5fa358211b493e9f6a283d461bbbba",
+      "title": "Deforestation in Brazil",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/ecosystems"
+      ],
+      "status": "added-resource-block",
+      "catalogueId": "uk-followup-df5fa358"
+    },
+    {
+      "itemId": "800851c9947547e7b8a0b0762e02d8cc",
+      "title": "Northam Burrows & Pebble Ridge Explorer",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/hififieldwork"
+      ],
+      "status": "linked-component",
+      "catalogueId": "uk-followup-7827d3be"
+    },
+    {
+      "itemId": "60219f9348d0455e90fafa58191609cc",
+      "title": "Mapping Away Days",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/sport"
+      ],
+      "status": "added-resource-block",
+      "catalogueId": "uk-followup-60219f93"
+    },
+    {
+      "itemId": "7591779ed9d7471c8a1bb0fafdd06423",
+      "title": "Top English Football Clubs: Summer Arrivals and Departures",
+      "sourcePages": [
+        "https://teachwithgis.co.uk/pages/sport"
+      ],
+      "status": "added-resource-block",
+      "catalogueId": "uk-followup-7591779e"
+    }
+  ]
+}

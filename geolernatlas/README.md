@@ -1,76 +1,73 @@
-# GeoLesson Atlas
+# Esri Worldwide School Materials · GeoLesson Atlas
 
-676 individual GIS teaching resources for Swiss Gymnasium geography and suitable Sek I classes.
-27 material providers; 51 programmes/institutions researched, 8–9 December 2026.
-DE/EN/FR/IT interface, titles and concise summaries. Exercises retain their original languages.
+716 GIS teaching resource blocks for Swiss Gymnasium geography and suitable Sek I classes.
+27 active material providers; 51 programmes/institutions researched.
+Initial research: 8–9 December 2026. Targeted UK/RGS/language follow-up: 11 December 2026.
+DE/EN/FR/IT interface, titles and concise summaries; exercises retain their published languages.
 
-## Editing and rebuilding
-
-- `research/catalogue-source.json`: complete authoritative research snapshot.
-- `research/material-dates.json`: year evidence, proxy types and documented unknowns.
-- `research/locales/translations-*.json`: titles and summaries in four languages.
-- `research/curated-goals.json`: concrete task-derived goals, no generic goal domains.
-- `research/content-locations.json`: subject locations, precision and evidence.
-- `research/stock-photos.json`: photo URLs, authors, sources, licences and alt text.
-- `research/ui-localised.json`, `dist/ui.js`: interface and category translations.
-- `research/new-*.json`, `research/*-coverage.json`: expansion evidence and source gaps.
+## Rebuilding
 
 ```sh
 python scripts/prepare-atlas.py
-python scripts/build-flags.py
+python scripts/update-release-notes.py
 python scripts/validate-catalogue.py
-node scripts/test-marker-layout.mjs
 node --check dist/app.js
 node --input-type=module --check < dist/globe.js
 ```
 
-Serve `dist/` statically. No build, application API key, paid geocoder or server-side
-translation service is required. ArcGIS Maps SDK 5.2.10 loads only for WebGL2-capable 3D.
-Other browsers receive an interactive orthographic Natural Earth SVG globe.
+Authoritative metadata: `research/catalogue-source.json`; date evidence: `material-dates.json`;
+translations: `research/locales/`; task-derived goals: `curated-goals.json`; study locations:
+`content-locations.json`. The UK follow-up evidence and editorial decisions are under
+`research/uk-20261211/`. Photo provenance is in `stock-photos.json` and `photo-asset-audit.json`.
+Serve `dist/` statically; no application key, paid geocoder or translation service is needed.
 
-## Navigation
+## Scope and navigation
 
-The globe fills the initial screen. Search is visible; filters and material shelves open
-on demand. A top tab switches to the classic list. 345 materials have subject locations
-(379 reference points), 251 are global, 80 have no fixed location. Global and unlocated
-materials use separate shelves without fabricated coordinates. Country/region pins are
-representative study-area references. Flags identify the publisher's origin.
+The globe is the start view. Filters and material shelves open on demand; a top tab restores
+the classic list. 362 resources have subject locations (396 reference points),
+263 concern global coverage, and 91 need a locally selected study area.
+Pins represent the content, not publisher headquarters. Flags identify publisher origin.
+Global and local-choice material gets a shelf without fabricated coordinates.
 
-One shared screen-space clustering implementation serves both globes. Click a cluster to
-fan out numbered resources; hover/focus previews and clicking opens details. Large groups
-show 12 materials per page. Geographic coordinates remain unchanged. The material shelf
-is a keyboard-accessible alternative to picking markers.
+One shared clustering implementation serves ArcGIS SceneView and the interactive Natural Earth
+SVG fallback. Clusters fan out; larger groups page twelve resources at a time. The shelf offers
+an accessible alternative. The cloud QA browser lacks WebGL2; GPU rendering cannot be verified
+there. ArcGIS Maps SDK is pinned to 5.2.10.
 
-## Dates and availability
+## Latest additions and corrections
 
-639 resources have year evidence: 183 publisher/publication/test dates,
-410 technical ArcGIS item dates, 46 document/application metadata dates.
-37 remain unknown after research. Item updates, app builds, republication and last-tested
-dates do not prove a content or teaching revision. Each detail links the evidence and
-shows the audit note. Copyright, retrieval and dataset years never replace resource years.
-Year filters, sorting, comparison and exports preserve the evidence type.
+38 UK resource blocks and two RGS blocks added: seven ready-made Survey123 field activities,
+introductory learning paths, Sentinel-2 investigations, climate, coastal and river resources,
+virtual fieldwork, urban sustainability and bike crime. Related path steps, worksheets and
+format variants are links within a block and are not counted again.
 
-6657 unique endpoints checked: original materials on 8 December, additions on 9 December 2026.
-Main resources: 651 reachable, 10 broken, 15 uncertain. 264 have linked-dependency issues.
-Every main/source/document URL set of the 41 additions has explicit checks. HTTP/JSON/PDF
-checks are not complete classroom execution. Legacy Insights, Classic StoryMaps and
-FundaLula software dependencies are marked separately from document reachability.
+The Swiss interactive wind lesson supports DE/EN/FR. It is linked to the separate German PDF
+edition. Its original teacher notes specify two lessons and 20 credits; the credit figure is
+shown as a material estimate, with actual use dependent on the executed analyses. Lesson counts
+are preserved as counts; conversion to minutes for filtering is explicitly editorial.
 
-## Limits and rights
+## Evidence and limits
 
-Broad documented international snapshot, not an exhaustive worldwide inventory. New
-resources remain unrated until editorial assessment. No unsupported scores, goals or
-lesson durations were invented. Swiss stages and GIS difficulty are editorial estimates.
-Only specific task-derived goals are shown. Original materials stay with their publishers.
+683 resources have year evidence: 184 publisher/publication dates,
+454 technical ArcGIS item dates, 45 document/application dates.
+33 remain unknown. Item updates and app builds do not prove a teaching revision;
+event, dataset, copyright and retrieval years do not replace resource years.
 
-Stock photos are bundled JPEG files under `dist/images/`, with verified remote image URLs,
-photographer credits and source/licence links retained. They are illustrative, not lesson
-screenshots or location evidence; Pexels/CC0
-licences are linked. The flag SVGs are original simple national-design renderings. Natural
-Earth land data is public domain. Saved resources remain in browser local storage. Heavy
-audit logs load on demand. Full metadata and CSV/JSON exports are available.
+7097 unique endpoints in the cumulative ledger. Main resources:
+692 reachable, 10 broken, 14 uncertain;
+265 have linked-access uncertainties. Checks preserve their actual dates;
+the complete old inventory was not retested on 11 December. HTTP/JSON/document checks do not
+establish complete classroom operation. No survey responses or paid analysis jobs were submitted.
 
-Only `geolernatlas/` is updated in `greentrea/aigeo`; neighbouring projects are preserved.
-The Sites identity and owner-private audience are preserved. The cloud QA browser lacks
-WebGL2: fallback globe, cluster expansion/paging, popup dates, locales, filters and list
-flows were tested, including a 390px mobile viewport. GPU 3D rendering is not verified there.
+7 fieldwork templates have documented editorial ratings. Other new blocks remain
+unrated where a full assessment is not established. Swiss grade/GIS levels and planning ranges
+are marked as editorial estimates. Only observable, task-derived goals are shown; affective
+and psychomotor goals are not filled with generic claims.
+
+Original lessons remain on publisher websites. The 26 illustrative JPEGs are bundled with the
+site, with photographer, source, remote-image and licence URLs. They are not site photographs
+or evidence of study locations. Natural Earth land data is public domain. Saved resources stay
+in this browser. Heavy audit evidence loads on demand. Full JSON and CSV exports are available.
+
+Only `geolernatlas/` in `greentrea/aigeo` is updated; other projects are preserved. The existing
+Sites identity and owner-private audience are retained.

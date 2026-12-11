@@ -185,5 +185,33 @@
     "count": 1,
     "sourceUrl": "https://af8.org.nz/explore-the-science/the-alpine-fault-and-our-active-faults",
     "coverage": "2026 überarbeitetes NCEA-Level-1-Projekt mit 32-seitigem Arbeitsheft, Schüler- und Lehrer-StoryMap sowie Bewertungsraster."
+  },
+  {
+    "provider": "Esri UK / Teach with GIS",
+    "country": "Vereinigtes Königreich",
+    "url": "https://teachwithgis.co.uk/pages/fieldwork",
+    "status": "Feldarbeit und aktuelle Themenbereiche nacherfasst",
+    "newLessons": 38,
+    "checkedAt": "2026-12-11",
+    "notes": "Zusammengehörige Lernpfad-Schritte und Dateivarianten sind als Ressourcenblöcke erfasst. Gemeinsam genutzte Werkzeuge und neue Adressen vorhandener Lektionen werden nicht doppelt gezählt.",
+    "gaps": [
+      "Ein auf der Klima-Seite verlinktes Item (1bab082ab2494c6da3d9bd9afa7abcab) ist nicht öffentlich (ArcGIS 403). Kein unbelegter Titel oder fiktiver Unterrichtseintrag ergänzt.",
+      "Allgemeine historische Archive, Datensuchen, Portale und Veranstaltungs-/Anmeldeseiten sind keine zusätzlichen Einzel-Lektionen.",
+      "Erreichbarkeit und veröffentlichte Konfiguration geprüft; kein Schülerdatenformular abgesendet und keine kostenpflichtige Analyse ausgeführt."
+    ],
+    "followupUK": true
+  },
+  {
+    "provider": "Royal Geographical Society – Schulressourcen",
+    "country": "Vereinigtes Königreich",
+    "url": "https://www.rgs.org/schools/resources-for-schools/urban-sustainability-and-biodiversity-fieldwork-ideas",
+    "status": "Zwei zusätzliche ArcGIS-Unterrichtsblöcke",
+    "newLessons": 2,
+    "checkedAt": "2026-12-11",
+    "notes": "Städtische Nachhaltigkeit mit Survey123 (2025) und Velodiebstahl mit ArcGIS-Dashboard (Seitenstand 2024); PDF/Word/Slides nicht doppelt gezählt.",
+    "gaps": [
+      "Ausführung im Schweizer Schulkonto nicht getestet."
+    ],
+    "followupUK": true
   }
 ]

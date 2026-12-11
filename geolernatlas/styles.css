@@ -24,3 +24,5 @@ header{min-height:80px}#catalog-page{position:relative}#globe-view{position:rela
 
 /* Keep the longer school-materials title clear of mobile search controls. */
 @media(max-width:620px){.globe-heading>p:last-child{display:none}}
+
+.related-versions{margin:24px 0;padding:18px;background:#f0f5f8;border-radius:12px}.related-versions h2{font-size:1rem;margin:0 0 10px}.related-versions .button{white-space:normal;text-align:left}.essential-grid dd small{line-height:1.5}
