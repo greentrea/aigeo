@@ -27,7 +27,7 @@ Ein Itemstand, Build oder eine Wiederveröffentlichung bestätigt keine fachlich
 
 Globus als Startansicht, Filter und Listen auf Abruf. Cluster fächern sich auf; grössere Gruppen in Seiten zu zwölf Materialien. Hover/Tastaturfokus zeigt Vorschauen, ein Klick öffnet das Materialpopup. Gleiche Logik auf 3D- und Ersatzglobus. Globale Themen erhalten eine eigene Ablage. Ohne festen Untersuchungsort werden keine Koordinaten erfunden.
 
-345 Materialien mit Ortsbezug (379 Bezugspunkte), 251 globale Themen, 80 ohne festen Ort. DE/EN/FR/IT, 29 lizenzierte Symbolfoto-URLs, keine Spiegelung fremder Arbeitsblätter. Lernziele nur bei konkreter Ableitbarkeit. Neue Ressourcen ohne vertiefte Bewertung bleiben unbewertet.
+345 Materialien mit Ortsbezug (379 Bezugspunkte), 251 globale Themen, 80 ohne festen Ort. DE/EN/FR/IT, 26 geprüfte, lokal eingebundene JPEG-Symbolbilder mit Original- und Lizenz-URLs, keine Spiegelung fremder Arbeitsblätter. Lernziele nur bei konkreter Ableitbarkeit. Neue Ressourcen ohne vertiefte Bewertung bleiben unbewertet.
 
 Im Cloud-Browser geprüft: Fünfercluster auffächern, grosse Cluster durchblättern, Vorschauen/Popups, Datumsbelege, Filter, Listen- und Sprachwechsel sowie mobile Ansicht. WebGL2 fehlt dort; die GPU-3D-Darstellung konnte dort nicht getestet werden.
 

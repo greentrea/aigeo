@@ -63,7 +63,9 @@ resources remain unrated until editorial assessment. No unsupported scores, goal
 lesson durations were invented. Swiss stages and GIS difficulty are editorial estimates.
 Only specific task-derived goals are shown. Original materials stay with their publishers.
 
-Stock photos are illustrative, not lesson screenshots or location evidence; Pexels/CC0
+Stock photos are bundled JPEG files under `dist/images/`, with verified remote image URLs,
+photographer credits and source/licence links retained. They are illustrative, not lesson
+screenshots or location evidence; Pexels/CC0
 licences are linked. The flag SVGs are original simple national-design renderings. Natural
 Earth land data is public domain. Saved resources remain in browser local storage. Heavy
 audit logs load on demand. Full metadata and CSV/JSON exports are available.

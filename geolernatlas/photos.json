@@ -2,7 +2,7 @@
   {
     "id": "pexels-1650669",
     "key": "rainforest-river",
-    "url": "https://images.pexels.com/photos/1650669/pexels-photo-1650669.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "url": "images/pexels-1650669.jpg",
     "originalImageUrl": "https://images.pexels.com/photos/1650669/pexels-photo-1650669.jpeg",
     "sourceUrl": "https://www.pexels.com/photo/aerial-shot-of-forest-1650669/",
     "author": "thiago japyassu",
@@ -23,12 +23,21 @@
       "biodiversity",
       "ecosystem"
     ],
-    "checkedAt": "2026-12-08"
+    "checkedAt": "2026-12-08",
+    "remoteImageUrl": "https://images.pexels.com/photos/1650669/pexels-photo-1650669.jpeg?auto=compress&cs=tinysrgb&w=960&fm=jpg",
+    "asset": {
+      "format": "JPEG",
+      "width": 960,
+      "height": 720,
+      "bytes": 273064,
+      "sha256": "eb069610223c1a16facfb9ca393d4e58cb43e3edfff4c99e52734dd55fd6da2e",
+      "checkedAt": "2026-12-09"
+    }
   },
   {
     "id": "pexels-8479590",
     "key": "volcano",
-    "url": "https://images.pexels.com/photos/8479590/pexels-photo-8479590.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "url": "images/pexels-8479590.jpg",
     "originalImageUrl": "https://images.pexels.com/photos/8479590/pexels-photo-8479590.jpeg",
     "sourceUrl": "https://www.pexels.com/photo/river-of-lava-flowing-from-an-erupting-volcano-8479590/",
     "author": "Björn Austmar Þórsson",
@@ -47,36 +56,21 @@
       "geology",
       "hazards"
     ],
-    "checkedAt": "2026-12-08"
-  },
-  {
-    "id": "pexels-5093880",
-    "key": "tram",
-    "url": "https://images.pexels.com/photos/5093880/pexels-photo-5093880.jpeg?auto=compress&cs=tinysrgb&w=960",
-    "originalImageUrl": "https://images.pexels.com/photos/5093880/pexels-photo-5093880.jpeg",
-    "sourceUrl": "https://www.pexels.com/photo/transport-vehicles-on-the-road-5093880/",
-    "author": "Enrico Hänel",
-    "platform": "Pexels",
-    "license": "Pexels License",
-    "licenseUrl": "https://www.pexels.com/license/",
-    "alt": {
-      "de": "Gelbe Strassenbahn auf geschwungenen Gleisen",
-      "en": "Yellow tram on curved tracks",
-      "fr": "Tramway jaune sur des voies courbes",
-      "it": "Tram giallo su binari curvi"
-    },
-    "tags": [
-      "transport",
-      "mobility",
-      "urban",
-      "infrastructure"
-    ],
-    "checkedAt": "2026-12-08"
+    "checkedAt": "2026-12-08",
+    "remoteImageUrl": "https://images.pexels.com/photos/8479590/pexels-photo-8479590.jpeg?auto=compress&cs=tinysrgb&w=960&fm=jpg",
+    "asset": {
+      "format": "JPEG",
+      "width": 960,
+      "height": 539,
+      "bytes": 56189,
+      "sha256": "bb6acb891fc44219d9a56f174741d714197d57495c0e40f732a00124a6f3c075",
+      "checkedAt": "2026-12-09"
+    }
   },
   {
     "id": "pexels-11829417",
     "key": "glacier",
-    "url": "https://images.pexels.com/photos/11829417/pexels-photo-11829417.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "url": "images/pexels-11829417.jpg",
     "originalImageUrl": "https://images.pexels.com/photos/11829417/pexels-photo-11829417.jpeg",
     "sourceUrl": "https://www.pexels.com/photo/mountains-and-glacier-11829417/",
     "author": "Marek Piwnicki",
@@ -96,12 +90,21 @@
       "climate",
       "cryosphere"
     ],
-    "checkedAt": "2026-12-08"
+    "checkedAt": "2026-12-08",
+    "remoteImageUrl": "https://images.pexels.com/photos/11829417/pexels-photo-11829417.jpeg?auto=compress&cs=tinysrgb&w=960&fm=jpg",
+    "asset": {
+      "format": "JPEG",
+      "width": 960,
+      "height": 600,
+      "bytes": 151279,
+      "sha256": "a8fc7527f832cce59454e3d1925c8ec0410222ff11f3eb215a0e452c053b0a72",
+      "checkedAt": "2026-12-09"
+    }
   },
   {
     "id": "pexels-13205474",
     "key": "renewable-river",
-    "url": "https://images.pexels.com/photos/13205474/pexels-photo-13205474.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "url": "images/pexels-13205474.jpg",
     "originalImageUrl": "https://images.pexels.com/photos/13205474/pexels-photo-13205474.jpeg",
     "sourceUrl": "https://www.pexels.com/photo/solar-light-panels-on-grass-near-windmills-13205474/",
     "author": "orlando s.",
@@ -121,12 +124,21 @@
       "solar",
       "sustainability"
     ],
-    "checkedAt": "2026-12-08"
+    "checkedAt": "2026-12-08",
+    "remoteImageUrl": "https://images.pexels.com/photos/13205474/pexels-photo-13205474.jpeg?auto=compress&cs=tinysrgb&w=960&fm=jpg",
+    "asset": {
+      "format": "JPEG",
+      "width": 960,
+      "height": 720,
+      "bytes": 142344,
+      "sha256": "c2018fdfb99b2418f0f822de6ca58b0d637390829f85b9178a86a88190a9470a",
+      "checkedAt": "2026-12-09"
+    }
   },
   {
     "id": "pexels-30842698",
     "key": "green-fields",
-    "url": "https://images.pexels.com/photos/30842698/pexels-photo-30842698/free-photo-of-aerial-view-of-green-agricultural-fields.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "url": "images/pexels-30842698.jpg",
     "originalImageUrl": "https://images.pexels.com/photos/30842698/pexels-photo-30842698/free-photo-of-aerial-view-of-green-agricultural-fields.jpeg",
     "sourceUrl": "https://www.pexels.com/photo/aerial-view-of-green-agricultural-fields-30842698/",
     "author": "sayari bechir",
@@ -145,12 +157,21 @@
       "land-use",
       "rural"
     ],
-    "checkedAt": "2026-12-08"
+    "checkedAt": "2026-12-08",
+    "remoteImageUrl": "https://images.pexels.com/photos/30842698/pexels-photo-30842698.jpeg?auto=compress&cs=tinysrgb&w=960&fm=jpg",
+    "asset": {
+      "format": "JPEG",
+      "width": 960,
+      "height": 540,
+      "bytes": 120572,
+      "sha256": "48b7ac5e61743252c07bf05adb629afe4de538948fc3aa5fc7c015ea7b74db1b",
+      "checkedAt": "2026-12-09"
+    }
   },
   {
     "id": "pexels-33787004",
     "key": "harvest-fields",
-    "url": "https://images.pexels.com/photos/33787004/pexels-photo-33787004/free-photo-of-aerial-view-of-lush-agricultural-farm-fields.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "url": "images/pexels-33787004.jpg",
     "originalImageUrl": "https://images.pexels.com/photos/33787004/pexels-photo-33787004/free-photo-of-aerial-view-of-lush-agricultural-farm-fields.jpeg",
     "sourceUrl": "https://www.pexels.com/photo/aerial-view-of-lush-agricultural-farm-fields-33787004/",
     "author": "Sam McCool",
@@ -169,12 +190,21 @@
       "land-use",
       "rural"
     ],
-    "checkedAt": "2026-12-08"
+    "checkedAt": "2026-12-08",
+    "remoteImageUrl": "https://images.pexels.com/photos/33787004/pexels-photo-33787004.jpeg?auto=compress&cs=tinysrgb&w=960&fm=jpg",
+    "asset": {
+      "format": "JPEG",
+      "width": 960,
+      "height": 540,
+      "bytes": 52945,
+      "sha256": "aaacf6bdc72838c17ee30fc5f42a59c7f0d43b2c4014b55c5acfa39dfaa8fda3",
+      "checkedAt": "2026-12-09"
+    }
   },
   {
     "id": "pexels-2614834",
     "key": "city-sunset",
-    "url": "https://images.pexels.com/photos/2614834/pexels-photo-2614834.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "url": "images/pexels-2614834.jpg",
     "originalImageUrl": "https://images.pexels.com/photos/2614834/pexels-photo-2614834.jpeg",
     "sourceUrl": "https://www.pexels.com/photo/aerial-photography-of-city-2614834/",
     "author": "Nick Kwan",
@@ -194,12 +224,21 @@
       "settlement",
       "development"
     ],
-    "checkedAt": "2026-12-08"
+    "checkedAt": "2026-12-08",
+    "remoteImageUrl": "https://images.pexels.com/photos/2614834/pexels-photo-2614834.jpeg?auto=compress&cs=tinysrgb&w=960&fm=jpg",
+    "asset": {
+      "format": "JPEG",
+      "width": 960,
+      "height": 641,
+      "bytes": 87350,
+      "sha256": "1a284fcc1325a342d9ef05b68527b456380a9442cd141158918f4c8f3ecc8eb4",
+      "checkedAt": "2026-12-09"
+    }
   },
   {
     "id": "pexels-1637788",
     "key": "city-landscape",
-    "url": "https://images.pexels.com/photos/1637788/pexels-photo-1637788.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "url": "images/pexels-1637788.jpg",
     "originalImageUrl": "https://images.pexels.com/photos/1637788/pexels-photo-1637788.jpeg",
     "sourceUrl": "https://www.pexels.com/photo/aerial-shot-of-city-1637788/",
     "author": "Marius Mann",
@@ -219,12 +258,21 @@
       "settlement",
       "planning"
     ],
-    "checkedAt": "2026-12-08"
+    "checkedAt": "2026-12-08",
+    "remoteImageUrl": "https://images.pexels.com/photos/1637788/pexels-photo-1637788.jpeg?auto=compress&cs=tinysrgb&w=960&fm=jpg",
+    "asset": {
+      "format": "JPEG",
+      "width": 960,
+      "height": 720,
+      "bytes": 93167,
+      "sha256": "de8a700366330598f219a0ab42ec6db4202f8f4ce346638baa483ca4be0f1001",
+      "checkedAt": "2026-12-09"
+    }
   },
   {
     "id": "pexels-3790150",
     "key": "industrial-air",
-    "url": "https://images.pexels.com/photos/3790150/pexels-photo-3790150.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "url": "images/pexels-3790150.jpg",
     "originalImageUrl": "https://images.pexels.com/photos/3790150/pexels-photo-3790150.jpeg",
     "sourceUrl": "https://www.pexels.com/photo/aerial-photo-of-a-factory-3790150/",
     "author": "Marcin Jozwiak",
@@ -244,12 +292,21 @@
       "energy",
       "emissions"
     ],
-    "checkedAt": "2026-12-08"
+    "checkedAt": "2026-12-08",
+    "remoteImageUrl": "https://images.pexels.com/photos/3790150/pexels-photo-3790150.jpeg?auto=compress&cs=tinysrgb&w=960&fm=jpg",
+    "asset": {
+      "format": "JPEG",
+      "width": 960,
+      "height": 640,
+      "bytes": 69592,
+      "sha256": "dcc1eb94e545b90319343ab0aaec0cccad2a22014ac90e68a58c27ac4e6df318",
+      "checkedAt": "2026-12-09"
+    }
   },
   {
     "id": "pexels-3174347",
     "key": "landfill",
-    "url": "https://images.pexels.com/photos/3174347/pexels-photo-3174347.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "url": "images/pexels-3174347.jpg",
     "originalImageUrl": "https://images.pexels.com/photos/3174347/pexels-photo-3174347.jpeg",
     "sourceUrl": "https://www.pexels.com/photo/bird-s-eye-view-of-landfill-3174347/",
     "author": "Tom Fisk",
@@ -269,12 +326,21 @@
       "recycling",
       "sustainability"
     ],
-    "checkedAt": "2026-12-08"
+    "checkedAt": "2026-12-08",
+    "remoteImageUrl": "https://images.pexels.com/photos/3174347/pexels-photo-3174347.jpeg?auto=compress&cs=tinysrgb&w=960&fm=jpg",
+    "asset": {
+      "format": "JPEG",
+      "width": 960,
+      "height": 640,
+      "bytes": 298411,
+      "sha256": "5c9f055f570a81c7f5036f7195210c337094080fe200b6ac5c03638441f168eb",
+      "checkedAt": "2026-12-09"
+    }
   },
   {
     "id": "pexels-17955368",
     "key": "map-compass",
-    "url": "https://images.pexels.com/photos/17955368/pexels-photo-17955368/free-photo-of-a-compass-on-a-world-map.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "url": "images/pexels-17955368.jpg",
     "originalImageUrl": "https://images.pexels.com/photos/17955368/pexels-photo-17955368/free-photo-of-a-compass-on-a-world-map.jpeg",
     "sourceUrl": "https://www.pexels.com/photo/a-compass-on-a-world-map-17955368/",
     "author": "Aliaksei Lepik",
@@ -294,37 +360,21 @@
       "navigation",
       "spatial-thinking"
     ],
-    "checkedAt": "2026-12-08"
-  },
-  {
-    "id": "pexels-7009613",
-    "key": "field-navigation",
-    "url": "https://images.pexels.com/photos/7009613/pexels-photo-7009613.jpeg?auto=compress&cs=tinysrgb&w=960",
-    "originalImageUrl": "https://images.pexels.com/photos/7009613/pexels-photo-7009613.jpeg",
-    "sourceUrl": "https://www.pexels.com/photo/person-holding-a-map-and-compass-7009613/",
-    "author": "Tima Miroshnichenko",
-    "platform": "Pexels",
-    "license": "Pexels License",
-    "licenseUrl": "https://www.pexels.com/license/",
-    "alt": {
-      "de": "Person mit Karte und Kompass im Freien",
-      "en": "Person holding a map and compass outdoors",
-      "fr": "Personne tenant une carte et une boussole en plein air",
-      "it": "Persona con una carta e una bussola all’aperto"
-    },
-    "tags": [
-      "fieldwork",
-      "survey",
-      "outdoor",
-      "navigation",
-      "capture"
-    ],
-    "checkedAt": "2026-12-08"
+    "checkedAt": "2026-12-08",
+    "remoteImageUrl": "https://images.pexels.com/photos/17955368/pexels-photo-17955368.jpeg?auto=compress&cs=tinysrgb&w=960&fm=jpg",
+    "asset": {
+      "format": "JPEG",
+      "width": 960,
+      "height": 638,
+      "bytes": 103431,
+      "sha256": "323fd72a85d8e99870afcfdb9307e5463a2c0b2c76eb2651dd4055f1d4b77009",
+      "checkedAt": "2026-12-09"
+    }
   },
   {
     "id": "pexels-9175123",
     "key": "coast",
-    "url": "https://images.pexels.com/photos/9175123/pexels-photo-9175123.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "url": "images/pexels-9175123.jpg",
     "originalImageUrl": "https://images.pexels.com/photos/9175123/pexels-photo-9175123.jpeg",
     "sourceUrl": "https://www.pexels.com/photo/aerial-photography-of-a-coast-9175123/",
     "author": "Artem Zykin",
@@ -344,12 +394,21 @@
       "marine",
       "water"
     ],
-    "checkedAt": "2026-12-08"
+    "checkedAt": "2026-12-08",
+    "remoteImageUrl": "https://images.pexels.com/photos/9175123/pexels-photo-9175123.jpeg?auto=compress&cs=tinysrgb&w=960&fm=jpg",
+    "asset": {
+      "format": "JPEG",
+      "width": 960,
+      "height": 638,
+      "bytes": 156184,
+      "sha256": "16980f81d28c8726a31fa08290a048e1523f09aba4352bb07b7b54f98aa9beb8",
+      "checkedAt": "2026-12-09"
+    }
   },
   {
     "id": "pexels-9263137",
     "key": "desert",
-    "url": "https://images.pexels.com/photos/9263137/pexels-photo-9263137.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "url": "images/pexels-9263137.jpg",
     "originalImageUrl": "https://images.pexels.com/photos/9263137/pexels-photo-9263137.jpeg",
     "sourceUrl": "https://www.pexels.com/photo/sand-dunes-in-the-desert-9263137/",
     "author": "Mahdi Akhlaghi",
@@ -369,12 +428,21 @@
       "climate",
       "dunes"
     ],
-    "checkedAt": "2026-12-08"
+    "checkedAt": "2026-12-08",
+    "remoteImageUrl": "https://images.pexels.com/photos/9263137/pexels-photo-9263137.jpeg?auto=compress&cs=tinysrgb&w=960&fm=jpg",
+    "asset": {
+      "format": "JPEG",
+      "width": 960,
+      "height": 720,
+      "bytes": 71607,
+      "sha256": "fc2c71afafd3e135506ed811f54a308a400b9a20fa589aa302f966204e6d5f86",
+      "checkedAt": "2026-12-09"
+    }
   },
   {
     "id": "pexels-4570838",
     "key": "port",
-    "url": "https://images.pexels.com/photos/4570838/pexels-photo-4570838.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "url": "images/pexels-4570838.jpg",
     "originalImageUrl": "https://images.pexels.com/photos/4570838/pexels-photo-4570838.jpeg",
     "sourceUrl": "https://www.pexels.com/photo/cargo-containers-in-a-port-4570838/",
     "author": "James Heming",
@@ -394,12 +462,21 @@
       "logistics",
       "economy"
     ],
-    "checkedAt": "2026-12-08"
+    "checkedAt": "2026-12-08",
+    "remoteImageUrl": "https://images.pexels.com/photos/4570838/pexels-photo-4570838.jpeg?auto=compress&cs=tinysrgb&w=960&fm=jpg",
+    "asset": {
+      "format": "JPEG",
+      "width": 960,
+      "height": 640,
+      "bytes": 155336,
+      "sha256": "06384831a1151e005585137818b560a1bd27edf002392a3a52a43b9d1784b62d",
+      "checkedAt": "2026-12-09"
+    }
   },
   {
     "id": "pexels-8770487",
     "key": "flood-bern",
-    "url": "https://images.pexels.com/photos/8770487/pexels-photo-8770487.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "url": "images/pexels-8770487.jpg",
     "originalImageUrl": "https://images.pexels.com/photos/8770487/pexels-photo-8770487.jpeg",
     "sourceUrl": "https://www.pexels.com/photo/drone-footage-of-heavy-flood-in-a-town-8770487/",
     "author": "Christian Wasserfallen",
@@ -419,12 +496,21 @@
       "hazards",
       "switzerland"
     ],
-    "checkedAt": "2026-12-08"
+    "checkedAt": "2026-12-08",
+    "remoteImageUrl": "https://images.pexels.com/photos/8770487/pexels-photo-8770487.jpeg?auto=compress&cs=tinysrgb&w=960&fm=jpg",
+    "asset": {
+      "format": "JPEG",
+      "width": 960,
+      "height": 640,
+      "bytes": 126396,
+      "sha256": "e3ce0082549c099e3476b6d881058623784bf40dfcc9609dd2d8a79a21d52810",
+      "checkedAt": "2026-12-09"
+    }
   },
   {
     "id": "pexels-6005031",
     "key": "rainforest-landscape",
-    "url": "https://images.pexels.com/photos/6005031/pexels-photo-6005031.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "url": "images/pexels-6005031.jpg",
     "originalImageUrl": "https://images.pexels.com/photos/6005031/pexels-photo-6005031.jpeg",
     "sourceUrl": "https://www.pexels.com/photo/photo-of-a-forest-during-daytime-6005031/",
     "author": "Alesia Kozik",
@@ -444,12 +530,21 @@
       "biomes",
       "ecosystem"
     ],
-    "checkedAt": "2026-12-08"
+    "checkedAt": "2026-12-08",
+    "remoteImageUrl": "https://images.pexels.com/photos/6005031/pexels-photo-6005031.jpeg?auto=compress&cs=tinysrgb&w=960&fm=jpg",
+    "asset": {
+      "format": "JPEG",
+      "width": 960,
+      "height": 640,
+      "bytes": 160334,
+      "sha256": "ff74712eefbd18d6024532dc9667057decccdcd82612d7df10c21eeb7411ea54",
+      "checkedAt": "2026-12-09"
+    }
   },
   {
     "id": "pexels-6363721",
     "key": "forest-conservation",
-    "url": "https://images.pexels.com/photos/6363721/pexels-photo-6363721.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "url": "images/pexels-6363721.jpg",
     "originalImageUrl": "https://images.pexels.com/photos/6363721/pexels-photo-6363721.jpeg",
     "sourceUrl": "https://www.pexels.com/photo/a-sign-beside-a-narrow-path-in-the-woods-6363721/",
     "author": "Magda Ehlers",
@@ -469,12 +564,21 @@
       "fieldwork",
       "habitat"
     ],
-    "checkedAt": "2026-12-08"
+    "checkedAt": "2026-12-08",
+    "remoteImageUrl": "https://images.pexels.com/photos/6363721/pexels-photo-6363721.jpeg?auto=compress&cs=tinysrgb&w=960&fm=jpg",
+    "asset": {
+      "format": "JPEG",
+      "width": 960,
+      "height": 640,
+      "bytes": 178219,
+      "sha256": "e017dbe650c26b259ec5a2947b7ad9ea555b8b3722fbe607e37e2738a66a9654",
+      "checkedAt": "2026-12-09"
+    }
   },
   {
     "id": "pexels-15211443",
     "key": "storm",
-    "url": "https://images.pexels.com/photos/15211443/pexels-photo-15211443/free-photo-of-storm-clouds-approaching-sunny-field.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "url": "images/pexels-15211443.jpg",
     "originalImageUrl": "https://images.pexels.com/photos/15211443/pexels-photo-15211443/free-photo-of-storm-clouds-approaching-sunny-field.jpeg",
     "sourceUrl": "https://www.pexels.com/photo/storm-clouds-approaching-sunny-field-15211443/",
     "author": "Péter Kövesi",
@@ -494,37 +598,21 @@
       "atmosphere",
       "hazards"
     ],
-    "checkedAt": "2026-12-08"
-  },
-  {
-    "id": "pexels-96865",
-    "key": "drought",
-    "url": "https://images.pexels.com/photos/96865/pexels-photo-96865.jpeg?auto=compress&cs=tinysrgb&w=960",
-    "originalImageUrl": "https://images.pexels.com/photos/96865/pexels-photo-96865.jpeg",
-    "sourceUrl": "https://www.pexels.com/photo/dry-ground-barren-land-96865/",
-    "author": "Markus Spiske",
-    "platform": "Pexels",
-    "license": "Pexels License",
-    "licenseUrl": "https://www.pexels.com/license/",
-    "alt": {
-      "de": "Ausgetrockneter Boden mit tiefen Rissen",
-      "en": "Dried soil with deep cracks",
-      "fr": "Sol desséché marqué de profondes fissures",
-      "it": "Suolo secco con crepe profonde"
-    },
-    "tags": [
-      "drought",
-      "soil",
-      "water",
-      "climate",
-      "desertification"
-    ],
-    "checkedAt": "2026-12-08"
+    "checkedAt": "2026-12-08",
+    "remoteImageUrl": "https://images.pexels.com/photos/15211443/pexels-photo-15211443.jpeg?auto=compress&cs=tinysrgb&w=960&fm=jpg",
+    "asset": {
+      "format": "JPEG",
+      "width": 960,
+      "height": 540,
+      "bytes": 62331,
+      "sha256": "c7bf2aa4ef7d9682c442ec1552a791d5ff6bca0ce775d20b0aace19677e99de1",
+      "checkedAt": "2026-12-09"
+    }
   },
   {
     "id": "pexels-586056",
     "key": "satellite",
-    "url": "https://images.pexels.com/photos/586056/pexels-photo-586056.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "url": "images/pexels-586056.jpg",
     "originalImageUrl": "https://images.pexels.com/photos/586056/pexels-photo-586056.jpeg",
     "sourceUrl": "https://www.pexels.com/photo/white-outer-space-satellite-586056/",
     "author": "SpaceX",
@@ -544,12 +632,21 @@
       "mapping",
       "global"
     ],
-    "checkedAt": "2026-12-08"
+    "checkedAt": "2026-12-08",
+    "remoteImageUrl": "https://images.pexels.com/photos/586056/pexels-photo-586056.jpeg?auto=compress&cs=tinysrgb&w=960&fm=jpg",
+    "asset": {
+      "format": "JPEG",
+      "width": 960,
+      "height": 640,
+      "bytes": 87704,
+      "sha256": "4bc3293efe30df26db8d9a96b830234197a755740edf8f21f0a2b4692e0c1281",
+      "checkedAt": "2026-12-09"
+    }
   },
   {
     "id": "pexels-35105428",
     "key": "renewable-energy",
-    "url": "https://images.pexels.com/photos/35105428/pexels-photo-35105428/free-photo-of-aerial-view-of-wind-turbines-and-solar-panels.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "url": "images/pexels-35105428.jpg",
     "originalImageUrl": "https://images.pexels.com/photos/35105428/pexels-photo-35105428/free-photo-of-aerial-view-of-wind-turbines-and-solar-panels.jpeg",
     "sourceUrl": "https://www.pexels.com/photo/aerial-view-of-wind-turbines-and-solar-panels-35105428/",
     "author": "Quang Nguyen Vinh",
@@ -569,12 +666,21 @@
       "solar",
       "sustainability"
     ],
-    "checkedAt": "2026-12-08"
+    "checkedAt": "2026-12-08",
+    "remoteImageUrl": "https://images.pexels.com/photos/35105428/pexels-photo-35105428.jpeg?auto=compress&cs=tinysrgb&w=960&fm=jpg",
+    "asset": {
+      "format": "JPEG",
+      "width": 960,
+      "height": 640,
+      "bytes": 113093,
+      "sha256": "d3314a706077f57241c322a29d0568c8b391d1f9d086dfb2ec37bfeef224d9f4",
+      "checkedAt": "2026-12-09"
+    }
   },
   {
     "id": "pexels-15808837",
     "key": "earthquake-damage",
-    "url": "https://images.pexels.com/photos/15808837/pexels-photo-15808837.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "url": "images/pexels-15808837.jpg",
     "originalImageUrl": "https://images.pexels.com/photos/15808837/pexels-photo-15808837.jpeg",
     "sourceUrl": "https://www.pexels.com/photo/damaged-residential-building-15808837/",
     "author": "Baset Alhasan",
@@ -594,12 +700,21 @@
       "building",
       "risk"
     ],
-    "checkedAt": "2026-12-08"
+    "checkedAt": "2026-12-08",
+    "remoteImageUrl": "https://images.pexels.com/photos/15808837/pexels-photo-15808837.jpeg?auto=compress&cs=tinysrgb&w=960&fm=jpg",
+    "asset": {
+      "format": "JPEG",
+      "width": 960,
+      "height": 640,
+      "bytes": 131528,
+      "sha256": "636fabc2c1be977745c8156e233f58997eb3c64f57c0b37d6c0aa80ae802f385",
+      "checkedAt": "2026-12-09"
+    }
   },
   {
     "id": "pexels-20446600",
     "key": "alpine-landscape",
-    "url": "https://images.pexels.com/photos/20446600/pexels-photo-20446600/free-photo-of-beautiful-landscape-of-the-alps-in-switzerland.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "url": "images/pexels-20446600.jpg",
     "originalImageUrl": "https://images.pexels.com/photos/20446600/pexels-photo-20446600/free-photo-of-beautiful-landscape-of-the-alps-in-switzerland.jpeg",
     "sourceUrl": "https://www.pexels.com/photo/beautiful-landscape-of-the-alps-in-switzerland-20446600/",
     "author": "Ákos Szűcs",
@@ -619,12 +734,21 @@
       "geology",
       "landscape"
     ],
-    "checkedAt": "2026-12-08"
+    "checkedAt": "2026-12-08",
+    "remoteImageUrl": "https://images.pexels.com/photos/20446600/pexels-photo-20446600.jpeg?auto=compress&cs=tinysrgb&w=960&fm=jpg",
+    "asset": {
+      "format": "JPEG",
+      "width": 960,
+      "height": 428,
+      "bytes": 97765,
+      "sha256": "429fb03a2a66867b866f375155eec52e2dd09d40722b3a61a51165e0d11ee93f",
+      "checkedAt": "2026-12-09"
+    }
   },
   {
     "id": "pexels-16788403",
     "key": "temperate-river",
-    "url": "https://images.pexels.com/photos/16788403/pexels-photo-16788403/free-photo-of-river-with-forest-around.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "url": "images/pexels-16788403.jpg",
     "originalImageUrl": "https://images.pexels.com/photos/16788403/pexels-photo-16788403/free-photo-of-river-with-forest-around.jpeg",
     "sourceUrl": "https://www.pexels.com/photo/river-with-forest-around-16788403/",
     "author": "Philipp",
@@ -645,12 +769,21 @@
       "hydrology",
       "meander"
     ],
-    "checkedAt": "2026-12-08"
+    "checkedAt": "2026-12-08",
+    "remoteImageUrl": "https://images.pexels.com/photos/16788403/pexels-photo-16788403.jpeg?auto=compress&cs=tinysrgb&w=960&fm=jpg",
+    "asset": {
+      "format": "JPEG",
+      "width": 960,
+      "height": 1280,
+      "bytes": 145981,
+      "sha256": "9a09e3c7a0e629d491d54e03c0f533731bf76aa77b0738ba3ed846767b456616",
+      "checkedAt": "2026-12-09"
+    }
   },
   {
     "id": "pexels-36126194",
     "key": "urban-park",
-    "url": "https://images.pexels.com/photos/36126194/pexels-photo-36126194/free-photo-of-urban-park-with-red-brick-path-and-trees.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "url": "images/pexels-36126194.jpg",
     "originalImageUrl": "https://images.pexels.com/photos/36126194/pexels-photo-36126194/free-photo-of-urban-park-with-red-brick-path-and-trees.jpeg",
     "sourceUrl": "https://www.pexels.com/photo/urban-park-with-red-brick-path-and-trees-36126194/",
     "author": "Adrien Olichon",
@@ -671,12 +804,21 @@
       "green-space",
       "planning"
     ],
-    "checkedAt": "2026-12-08"
+    "checkedAt": "2026-12-08",
+    "remoteImageUrl": "https://images.pexels.com/photos/36126194/pexels-photo-36126194.jpeg?auto=compress&cs=tinysrgb&w=960&fm=jpg",
+    "asset": {
+      "format": "JPEG",
+      "width": 960,
+      "height": 639,
+      "bytes": 165170,
+      "sha256": "5444ba392b6be26860ec45e17be93535e209d6da15e4a4309b31ccd25f76a5d8",
+      "checkedAt": "2026-12-09"
+    }
   },
   {
     "id": "pexels-15071433",
     "key": "open-pit-mine",
-    "url": "https://images.pexels.com/photos/15071433/pexels-photo-15071433/free-photo-of-mine-in-rocky-mountains.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "url": "images/pexels-15071433.jpg",
     "originalImageUrl": "https://images.pexels.com/photos/15071433/pexels-photo-15071433/free-photo-of-mine-in-rocky-mountains.jpeg",
     "sourceUrl": "https://www.pexels.com/photo/mine-in-rocky-mountains-15071433/",
     "author": "Enrique",
@@ -696,12 +838,21 @@
       "industry",
       "land-use"
     ],
-    "checkedAt": "2026-12-08"
+    "checkedAt": "2026-12-08",
+    "remoteImageUrl": "https://images.pexels.com/photos/15071433/pexels-photo-15071433.jpeg?auto=compress&cs=tinysrgb&w=960&fm=jpg",
+    "asset": {
+      "format": "JPEG",
+      "width": 960,
+      "height": 640,
+      "bytes": 188385,
+      "sha256": "58db9c320f227ea3c3ef35f813f96217bed2bac37e1d60f77d55211a3d665b64",
+      "checkedAt": "2026-12-09"
+    }
   },
   {
     "id": "pexels-3157890",
     "key": "coral-reef",
-    "url": "https://images.pexels.com/photos/3157890/pexels-photo-3157890.jpeg?auto=compress&cs=tinysrgb&w=960",
+    "url": "images/pexels-3157890.jpg",
     "originalImageUrl": "https://images.pexels.com/photos/3157890/pexels-photo-3157890.jpeg",
     "sourceUrl": "https://www.pexels.com/photo/scenic-photo-of-coral-reef-3157890/",
     "author": "Francesco Ungaro",
@@ -722,6 +873,15 @@
       "biodiversity",
       "climate"
     ],
-    "checkedAt": "2026-12-08"
+    "checkedAt": "2026-12-08",
+    "remoteImageUrl": "https://images.pexels.com/photos/3157890/pexels-photo-3157890.jpeg?auto=compress&cs=tinysrgb&w=960&fm=jpg",
+    "asset": {
+      "format": "JPEG",
+      "width": 960,
+      "height": 720,
+      "bytes": 207483,
+      "sha256": "20dc08cebbd823e33543e4b626759bd28efcd2136baffa06730f2dc9e81c36cf",
+      "checkedAt": "2026-12-09"
+    }
   }
 ]

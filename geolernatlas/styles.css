@@ -21,3 +21,6 @@ header{min-height:80px}#catalog-page{position:relative}#globe-view{position:rela
 @media(max-width:620px){header{height:118px;min-height:118px;flex-shrink:0}nav{gap:12px}nav button{font-size:13px}#globe-view{height:calc(100dvh - 118px);min-height:620px}.mode-globe .catalog-toolbar{top:109px}.globe-library{bottom:42px}.globe-hint{bottom:15px}}
 .scene-controls{display:flex;flex-direction:column;gap:12px;margin:0 12px 170px 0}
 @media(max-width:620px){.scene-controls{margin:0 4px 165px 0}}
+
+/* Keep the longer school-materials title clear of mobile search controls. */
+@media(max-width:620px){.globe-heading>p:last-child{display:none}}
