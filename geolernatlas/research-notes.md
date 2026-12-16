@@ -1,5 +1,42 @@
 # Esri Worldwide School Materials · Nachrecherche vom 11. Dezember 2026
 
+## Ergänzung Kontobedarf · 16. Dezember 2026
+
+Alle 716 Ressourcen enthalten jetzt einen eigenen Named-User-Status mit Begründung,
+Quellen, Einordnungsdatum und Datum der vorhandenen Lektionsbelege. Der frühere
+Login-Wert bleibt als ursprünglicher Forschungsstand erhalten. Ein Named User ist
+hier ein Organisations-/Schulkonto, nicht jedes kostenlose öffentliche Konto.
+
+161 Ressourcen sind als erforderlich eingeordnet, 304 für den Kernablauf als nicht
+erforderlich, 40 als optional bzw. von einer Erweiterung abhängig und sieben als
+Lehrpersonen-/Administrationsablauf. Bei 204 Ressourcen reichen die Belege nicht
+aus; sie bleiben ausdrücklich unklar. Öffentliche Item-Metadaten belegen nur dann
+einen zugänglichen Kernablauf, wenn die Ressource selbst als Kartenexploration
+erschlossen ist. Bei vollständigen Unterrichtsaufgaben wird aus einem öffentlichen
+StoryMap-/PDF-Link kein fehlender Kontobedarf abgeleitet. Technische Zugriffswarnungen
+zu einzelnen Layern bleiben unabhängig davon sichtbar.
+
+MapMaker funktioniert beim Erkunden, Zeichnen und Bild-/PDF-Export ohne Login;
+interaktive Ergebnisse speichern benötigt ein Konto. Ein kostenloses öffentliches
+Konto kann für berechtigte Erwachsene genügen. Die sieben öffentlichen UK-Survey123-
+Feldressourcen erlauben den beschriebenen öffentlichen Kernablauf ohne Schülerlogin;
+eine eigene Schulversion veröffentlichen benötigt ein Organisationskonto der
+Lehrperson. Eine organisationsintern geteilte Umfrage benötigt auch Schülerkonten.
+
+Die sieben als Lehrpersonenablauf eingeordneten Hilfen behandeln Kontenaktivierung,
+Mitglieder-/Gruppenverwaltung oder das Einrichten von Survey123/Field Maps. Dies ist
+eine gekennzeichnete Ableitung aus dem dokumentierten Zweck, kein neuer Praxistest.
+Die neue Filterung funktioniert in Globus und Liste und wird in Vergleichen sowie
+CSV-/JSON-Exporten übernommen. Lokale Daten-/Funktionsprüfungen erfolgreich;
+visuelle Browserprüfung in dieser Umgebung nicht verfügbar.
+
+Offizielle Dokumentation, geprüft am 16. Dezember 2026:
+
+- https://doc.esri.com/en/arcgis-online/latest/reference/faq.html
+- https://doc.esri.com/en/arcgis-online/latest/get-started/view-maps-mv.html
+- https://doc.esri.com/en/arcgis-survey123/latest/get-started/faqgeneral.html
+- https://www.esri.com/en-us/industries/k-12-education/mapmaker
+
 716 Ressourcenblöcke insgesamt. Neu: 38 Esri-UK-Ressourcen und zwei zusätzliche RGS-Unterrichtsblöcke.
 
 ## Nachrecherche
@@ -229,3 +266,4 @@ Website, Titel und Kurztexte: Deutsch, Englisch, Französisch und Italienisch. K
 320 Materialien haben einen belegbaren Inhaltsort (351 Bezugspunkte), 240 sind weltweit ausgerichtet, 75 bleiben ohne klare Verortung. Herausgeberland und Inhaltsort sind getrennt. Länder und Regionen erhalten ungefähre Bezugspunkte, keine behaupteten genauen Untersuchungsorte. Der Globus verwendet ArcGIS Maps SDK 5.2.10; bei fehlendem WebGL2 erscheint ein interaktiver orthografischer SVG-Ersatzglobus mit frei nutzbaren Natural-Earth-Landflächen.
 
 Die Listenansicht, Suche, Filter, Vergleich und Exporte bleiben erhalten. Linkprüfungen wurden in dieser Gestaltungsrunde nicht erneut vollständig durchgeführt; der Prüfstand bleibt 8. Dezember 2026.
+

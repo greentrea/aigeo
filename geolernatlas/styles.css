@@ -26,3 +26,22 @@ header{min-height:80px}#catalog-page{position:relative}#globe-view{position:rela
 @media(max-width:620px){.globe-heading>p:last-child{display:none}}
 
 .related-versions{margin:24px 0;padding:18px;background:#f0f5f8;border-radius:12px}.related-versions h2{font-size:1rem;margin:0 0 10px}.related-versions .button{white-space:normal;text-align:left}.essential-grid dd small{line-height:1.5}
+
+
+/* Named User requirements */
+.filter-panel #main-filters .filter-control{display:block;flex:1 1 180px;min-width:0}
+.filter-panel #main-filters select{width:100%;max-width:100%}
+.account-badge{display:inline-flex;align-items:baseline;gap:4px;flex-wrap:wrap;max-width:100%;padding:5px 8px;margin:9px 0 5px;border:1px solid #d5dee4;border-radius:5px;font-size:11px;line-height:1.45;font-weight:600;background:#f0f3f5;color:#485d6c}
+.account-badge>span{font-weight:400}
+.account-required{background:#fff3dd;border-color:#e8c58a;color:#68430b}
+.account-not-required{background:#e8f4ee;border-color:#badac9;color:#21553e}
+.account-optional,.account-teacher-only{background:#eaf1fa;border-color:#c3d4eb;color:#254c7e}
+.account-block{margin:22px 0;padding:19px 21px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
+.account-block h2{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 8px;font-size:17px}
+.account-block h2 .account-badge{margin:0}
+.account-block p{font-size:14px;line-height:1.6;margin:8px 0}
+.account-block p.tiny{font-size:12px}
+.account-block summary{cursor:pointer;font-size:12px;margin-top:12px}
+.account-stats{flex-wrap:wrap}
+.mini-resource .account-badge{font-size:10px;margin:6px 0}
+@media(max-width:600px){.filter-panel #main-filters .filter-control{flex-basis:100%}.account-block{padding:15px}.account-block h2{gap:7px}.account-stats>div{min-width:110px}}

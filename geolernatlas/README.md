@@ -1,5 +1,45 @@
 # Esri Worldwide School Materials · GeoLesson Atlas
 
+## Named User requirements (16 December 2026)
+
+All 716 resource blocks receive a `namedUser` annotation from the separate
+`named-user-data.js` metadata script. The original catalogue data stays the source
+for lesson content; `named-user-requirements.json` records the account assessment. The main filter offers
+required, not required, optional/extension, teacher setup only, unclear, and an
+aggregate option for activities without a student Named User. Labels appear on
+list cards, globe shelves/popups, lesson details, comparisons and JSON/CSV exports
+in German, English, French and Italian. Shared URLs preserve this filter.
+
+A Named User means an ArcGIS organizational/school account. Public instructions
+alone do not establish that the lesson workflow works without signing in.
+MapMaker and public-survey notes distinguish anonymous participation from saving
+interactive work and publishing an independent school survey. A free public
+account can support some basic adult authoring workflows and is not treated as
+equivalent to an organizational account.
+
+Current assessment: 161 required, 304 not required for the core activity,
+40 optional/extension, 7 teacher setup only, and 204 unclear. The unclear cases
+remain explicitly filterable. Existing lesson evidence is retained; current Esri
+documentation supports product capabilities, and per-resource records identify
+editorial inferences and evidence dates. This is not a new sign-in or classroom
+execution test of every resource. Access warnings remain separate.
+
+After rebuilding the upstream catalogue, apply the annotations and validate:
+
+```sh
+python3 scripts/update-named-user.py
+node scripts/check-named-user.js
+node --check app.js
+node --check ui.js
+```
+
+`named-user-requirements.json` is the portable annotation/evidence overlay.
+The generator writes this overlay and `named-user-data.js`; it does not rewrite
+the upstream lesson catalogue. Filtered JSON/CSV exports include the merged fields.
+The local VM checks exercise actual filtering, rendering templates, all four
+languages, comparisons, exports, URL state, reset and combined filters. Visual
+browser testing was unavailable in the update environment.
+
 716 GIS teaching resource blocks for Swiss Gymnasium geography and suitable Sek I classes.
 27 active material providers; 51 programmes/institutions researched.
 Initial research: 8–9 December 2026. Targeted UK/RGS/language follow-up: 11 December 2026.
@@ -71,3 +111,4 @@ in this browser. Heavy audit evidence loads on demand. Full JSON and CSV exports
 
 Only `geolernatlas/` in `greentrea/aigeo` is updated; other projects are preserved. The existing
 Sites identity and owner-private audience are retained.
+
