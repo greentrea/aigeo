@@ -142,7 +142,7 @@ export class SceneController {
         gl.getExtension('WEBGL_lose_context')?.loseContext();
         const start = Date.now();
         while (!window.$arcgis) {
-            if (Date.now() - start > 25000)
+            if (Date.now() - start > 55000)
                 throw Error('ArcGIS Maps SDK could not be downloaded. Check the network connection and retry.');
             await new Promise(r => setTimeout(r, 100));
         }
@@ -162,7 +162,7 @@ export class SceneController {
         this.element.popupComponentEnabled = true;
         this.element.map = this.map;
         this.element.environment = { background: { type: 'color', color: [13, 30, 40, 1] }, starsEnabled: false, atmosphereEnabled: true, lighting: { type: 'virtual' } };
-        this.element.camera=new m.Camera({position:new m.Point({longitude:8.385,latitude:46.553,z:6200,spatialReference:{wkid:4326}}),heading:6,tilt:63});
+        this.element.camera=new m.Camera({position:new m.Point({longitude:8.0392,latitude:46.3912,z:6650,spatialReference:{wkid:4326}}),heading:18,tilt:52});
         await this.element.viewOnReady();
         // Native SDK panels own analysis input, settings, results and reset buttons.
         this.element.addEventListener('arcgisPropertyChange',(event:any)=>{
@@ -240,6 +240,10 @@ export class SceneController {
         void this.updateViewImagery().catch(console.warn);this.announce();
     }
     async flyTo(g: Glacier) { if(!this.ready){this.fallback?.focus(g);return;}
+        if(g.id===360){
+            await this.safeGoTo({position:{longitude:8.0392,latitude:46.3912,z:6650,spatialReference:{wkid:4326}},heading:18,tilt:52},{animate:false});
+            return;
+        }
         const area = Number.isFinite(g.area) && g.area! > 0 ? g.area! : 25e6;
         await this.safeGoTo({ target: new this.modules.Point({longitude:g.lon,latitude:g.lat,spatialReference:{wkid:4326}}), scale: Math.max(45000, Math.min(8e6, Math.sqrt(area) * 18)), heading: 0, tilt: 62 });
     }

@@ -14,6 +14,12 @@ npm run build
 
 The build produces `app.js`, its source map, and a content-addressed application bundle. It updates the script and stylesheet versions in `index.html`. Commit the source and build output together. Serve the repository's parent directory locally so that `/aigeo/firn/` resolves correctly.
 
+## Aletsch in the atlas
+
+The homepage opens WGMS glacier 360 in the existing ArcGIS scene. The two Play buttons use fixed views of the terminus (ten SWISSIMAGE flight years from 1950 to 2023) and moving ice upstream (ten individual Sentinel-2 acquisitions from 2017 to 2026). The optional tracks simulate flow with the 2023 ITS_LIVE field held constant. Close playback or press Escape to restore the camera and profile. The timeline menu also contains the original linked playback, with filters for dates through 2014 and from 2015 onward.
+
+Open **Ice loss** or follow `#glacier=360&tab=impact` for annual net balance as an ice cube, and to compare the mass with the estimated eventual global glacier response to a year of consumption CO₂. The difference in geographic and temporal scope matters. No local share of glacier loss is attributed to a person. Previous links to `footprints/` lead to that same profile. See [data sources, methods and limitations](imagery/README.md).
+
 ## Imagery and trails
 
 Imagery playback follows the date range selected in Timeline options. The comparison slider and availability rows share a fixed calendar axis during playback. Measurement and outline dates remain labelled separately from imagery acquisition or publication dates.

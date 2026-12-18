@@ -29,6 +29,10 @@ export function remainingHistory(frames:HistoryFrame[],year:number){
   return frames.slice(index<0||year>=frames.at(-1)!.year?0:index);
 }
 export function rangeHistory(records:number[],imagery:ImageryEpoch[],outlines:OutlineEpoch[],range:string,from?:number,to?:number){
+ if(range==='early'||range==='recent'){
+   imagery=imagery.filter(item=>range==='early'?item.year<=2014:item.year>=2015);
+   range='imagery';
+ }
  const allowed=new Set(range==='imagery'?imagery.map(epoch=>epoch.year):range==='records'?records:range==='outlines'?outlines.map(epoch=>epoch.year):[]);
  return historyFrames(records,imagery,outlines,from,to).filter(frame=>range==='all'||allowed.has(frame.year));
 }
