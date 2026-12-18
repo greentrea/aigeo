@@ -8,5 +8,5 @@ const root=fileURLToPath(new URL('../',import.meta.url)),temp=await mkdtemp(path
 try{
  const outfile=path.join(temp,'regressions.test.mjs');
  await build({entryPoints:[path.join(root,'tests/regressions.test.ts')],bundle:true,platform:'node',format:'esm',target:'node22',outfile});
- const result=spawnSync(process.execPath,['--test',outfile],{stdio:'inherit'});process.exitCode=result.status??1;
+ const result=spawnSync(process.execPath,['--test',outfile,path.join(root,'tests/field.test.mjs')],{stdio:'inherit'});process.exitCode=result.status??1;
 }finally{await rm(temp,{recursive:true,force:true});}
