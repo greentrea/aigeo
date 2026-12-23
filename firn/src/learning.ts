@@ -262,6 +262,10 @@ export class LearningView {
     if (host) this.body.refresh(host);
   }
 
+  sceneReady() {
+    if (this.isExperimentVisible && this.gridPromise) void this.showExperiment();
+  }
+
   private async showExperiment(grid?: DynamicsGrid) {
     if (!this.active || this.glacier?.id !== 359) return;
     this.reference = false;

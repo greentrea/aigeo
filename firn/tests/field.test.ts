@@ -60,3 +60,71 @@ test('Sparse and recent archive filters split at 2014 and never fill missing yea
  assert.deepEqual(frames('recent'),[2017,2025]);
  assert.deepEqual(frames('imagery'),[1950,1980,2014,2017,2025]);
 });
+
+import {iceMesh} from '../src/ice-volume';
+import {countryShare,footprint,reduction} from '../src/ice-comparison';
+import {zoomPosition} from '../src/scene';
+import {sequenceCamera} from '../src/scene-sequence';
+
+test('Group sizes, whole populations and income percentiles preserve the CO₂ denominators',()=>{
+ const swiss=footprint('CHE','1000'),top=footprint('top','1000');
+ assert.equal(swiss.co2,13259);
+ assert.ok(Math.abs(swiss.ice.tonnes-196233.2)<1e-6);
+ assert.equal((top.co2/swiss.co2).toFixed(2),'5.83');
+ assert.equal(footprint('CHE','all').people,8870564);
+ assert.equal(footprint('CHE','all').co2,117616000);
+ assert.ok(Math.abs(footprint('top','all').co2/37641139815.3604-.16549954271160727)<1e-12);
+ assert.ok(Math.abs(footprint('half','all').co2/37641139815.3604-.08419959966084065)<1e-12);
+ assert.equal(footprint('custom','1000',3.7).co2,3700);
+ assert.throws(()=>footprint('unknown','1'));
+});
+test('Historical and trade-adjusted annual emissions have different denominators',()=>{
+ assert.equal(countryShare('CHE',true)!.toFixed(3),'0.171');
+ assert.equal(countryShare('CHE',false)!.toFixed(3),'0.308');
+ assert.equal(countryShare('USA',true)!.toFixed(3),'23.734');
+ assert.equal(countryShare('AFG',false),null);
+ assert.ok(countryShare('AFG',true)!>0);
+});
+test('Cuts change only the modelled commitment for a single year',()=>{
+ const f=footprint('CHE','all');
+ assert.equal(reduction(f.co2,0).ice.tonnes,0);
+ assert.equal(reduction(f.co2,50).ice.tonnes,870358400);
+ assert.equal(reduction(f.co2,100).remaining,0);
+ assert.throws(()=>reduction(f.co2,-1));
+ assert.throws(()=>reduction(f.co2,101));
+});
+
+// Integrate the triangulated solid with tetrahedra. Choosing the cut plane
+// for the origin closes the gold cap at no additional signed volume.
+function solid(mesh:ReturnType<typeof iceMesh>,indices:Uint32Array,origin=[0,0,0]){
+ const pt=(i:number)=>[0,1,2].map(k=>mesh.position[3*indices[i]+k]-origin[k]);
+ let sum=0;
+ for(let i=0;i<indices.length;i+=3){
+  const [x,y,z]=pt(i),[a,b,c]=pt(i+1),[u,v,w]=pt(i+2);
+  sum+=(x*(b*w-c*v)+y*(c*u-a*w)+z*(a*v-b*u))/6;
+ }
+ return sum;
+}
+test('Closed drop and cube have the requested m³ and accurate highlighted fractions',()=>{
+ for(const shape of ['drop','cube'] as const)for(const f of [0,.001,.25,.5,.75,1]){
+  const m=iceMesh(3000,f,shape);
+  assert.ok(Math.abs(solid(m,m.faces)+solid(m,m.gold)-3000)<1e-6);
+  if(!f){assert.equal(m.gold.length,0);continue}
+  const part=m.height*Math.cbrt(f);
+  const plane=shape==='drop'?[0,0,Math.min(...Array.from(m.gold,i=>m.position[3*i+2]))]
+     :[part-m.height/2,part-m.height/2,m.height-part];
+  assert.ok(Math.abs(solid(m,m.gold,plane)-3000*f)<1e-6);
+ }
+ assert.throws(()=>iceMesh(0,0,'drop'));
+});
+test('Oblique playback and terrain-centred zoom retain their 3D targets',()=>{
+ for(const kind of ['retreat','flow'] as const)for(const [w,h] of [[390,600],[1440,820]]){
+  const c=sequenceCamera(kind,w,h);
+  assert.ok(c.tilt>35&&c.tilt<80&&c.position.z>2000);
+ }
+ const a={longitude:8.05,latitude:46.4,z:4500},b={longitude:8.065,latitude:46.45,z:2200};
+ const closer=zoomPosition(a,b,.7)!;
+ const back=zoomPosition(closer,b,1/.7)!;
+ assert.ok(Math.abs(back.latitude-a.latitude)<1e-9&&Math.abs(back.z-a.z)<1e-6);
+ assert.equal(zoomPosition(a,b,-1),null);
+});

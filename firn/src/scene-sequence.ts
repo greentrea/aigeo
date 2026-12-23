@@ -9,6 +9,19 @@ const bounds={
  flow:[892444.1402,5847745.1429,904644.1402,5859945.1429]
 };
 type Kind=keyof typeof bounds;
+// The optical axis points up the valley. Keep the dated frame registered
+// on the terrain and allow users to steer the same 3D camera at any time.
+export function sequenceCamera(kind:Kind,width:number,height:number){
+ const w=Math.max(width,120),h=Math.max(height,120),diagonal=Math.hypot(w,h);
+ const [lon,lat,elevation,heading,tilt,fov,distance]=kind==='retreat'
+   ?[8.039,46.4034,1640,w<h?37:7,50,34,Math.min(5100*diagonal/w,2350*diagonal/h,5100)]
+   :[8.0745,46.452,2290,358,56,37,Math.min(6600*diagonal/w,4800*diagonal/h,7000)];
+ const deg=Math.PI/180,ground=distance*Math.sin(tilt*deg);
+ return {heading,tilt,fov,position:{
+  longitude:lon-ground*Math.sin(heading*deg)/(111320*Math.cos(lat*deg)),
+  latitude:lat-ground*Math.cos(heading*deg)/111150,z:elevation+distance*Math.cos(tilt*deg),spatialReference:{wkid:4326}
+ }};
+}
 export function captureDate(id:string){
  return id.length===4?id:id.slice(0,4)+'-'+id.slice(4,6)+'-'+id.slice(6);
 }
@@ -54,6 +67,8 @@ export class SceneSequence {
  async start(kind:Kind){
   if(this.active||!this.scene.ready)return;
   const {view}=this.scene;
+  view.animation?.stop();
+  this.scene.sequenceActive=true;
   const layers=[this.scene.points,this.scene.stakes,this.scene.selected,this.scene.outline].filter(Boolean);
   this.before={camera:view.camera.clone(),padding:{...view.padding},visibility:layers.map(layer=>[layer,layer.visible])};
   for(const layer of layers)layer.visible=false;
@@ -82,21 +97,19 @@ export class SceneSequence {
    ]) as Promise<any[]>,signal);
    this.sdk={MediaLayer,ImageElement,ExtentAndRotationGeoreference,Extent};
    await tick();await tick();signal.throwIfAborted();
-   // Set an explicit camera. A scale-only goTo may be interrupted by
-   // pending terrain updates during initial scene startup.
-   const pad=view.padding||{},w=Math.max(160,view.clientWidth-(pad.left||0)-(pad.right||0));
-   const h=Math.max(160,view.clientHeight-(pad.top||0)-(pad.bottom||0));
-   const diag=Math.hypot(w,h);
-   const [lon,lat,elevation,tilt,height]=kind==='retreat'
-     ?[8.0362,46.4051,1640,10,Math.min(4100*diag/w,2310*diag/h)]
-     :[8.0755,46.4535,2290,14,Math.min(4600,3900*diag/w)];
-   const m=this.scene.modules;
-   view.view?.animation?.stop?.();
-   view.camera=new m.Camera({position:new m.Point({longitude:lon,latitude:lat-height*Math.tan(tilt*Math.PI/180)/111150,z:elevation+height,spatialReference:{wkid:4326}}),heading:0,tilt,fov:53.13});
-   await tick();signal.throwIfAborted();
-   this.scene.lockHistoryView();
+   this.frameCamera();
+   const handle=this.scene.modules.reactiveUtils.watch(()=>view.interacting,(active:boolean)=>{
+    if(active&&this.running&&this.index>=0)this.toggle();
+   });
+   signal.addEventListener('abort',()=>handle.remove(),{once:true});
    await this.paint(0);
   }catch(e:any){if(!signal.aborted)this.error(e)}
+ }
+ frameCamera(){
+  const {view,modules}=this.scene,pad=view.padding;
+  const w=view.width-pad.left-pad.right,h=view.height-pad.top-pad.bottom;
+  view.animation?.stop();
+  view.camera=new modules.Camera(sequenceCamera(this.kind,w,h));
  }
  private controls(){
   const ready=this.index>=0;
@@ -208,13 +221,14 @@ export class SceneSequence {
   this.controller.abort();this.controller=null;
   for(const i of this.steps.keys())this.drop(i);
   if(this.trail){this.scene.map.remove(this.trail);this.trail.destroy();this.trail=null}
-  this.scene.unlockHistoryView();
-  this.scene.view.view?.animation?.stop?.();
+  this.scene.view.animation?.stop();
+  this.scene.sequenceActive=false;
   get('scene-sequence').hidden=true;
   document.body.classList.remove('sequence-on');
   for(const [layer,visible] of this.before.visibility)layer.visible=visible;
   this.scene.view.padding=this.before.padding;
   this.scene.view.camera=this.before.camera;
+  void this.scene.updateViewImagery().catch(console.warn);
   this.playingChanged(false);
   if(document.activeElement===document.body||get('scene-sequence').contains(document.activeElement))get('play-'+this.kind).focus({preventScroll:true});
   this.before=null;this.layout();

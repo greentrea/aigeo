@@ -11,9 +11,9 @@ const checked=(id:string)=>document.querySelector<HTMLInputElement>('#layer-'+id
 const stableId=(index:number)=>'firn_'+index;
 
 export async function sceneSnapshot(scene:SceneController,name:string,year:number):Promise<SceneSnapshot>{
- const view=scene.view,fallback=scene.fallback,context=scene.getImageryContext();
- const center:[number,number]=[view?.center?.longitude??fallback?.lon??8.4,view?.center?.latitude??fallback?.lat??46.62];
- const zoom=view?.zoom??fallback?.level??12,span=360/2**zoom;
+ const view=scene.view,context=scene.getImageryContext();
+ const center:[number,number]=[view?.center?.longitude??scene.glacier?.lon??8.4,view?.center?.latitude??scene.glacier?.lat??46.62];
+ const zoom=view?.zoom??12,span=360/2**zoom;
  let bounds:[number,number,number,number]=[center[0]-span,Math.max(-85,center[1]-span/2),center[0]+span,Math.min(85,center[1]+span/2)];
  if(view?.extent){const e=view.extent,a=geographicPosition([e.xmin,e.ymin],e.spatialReference?.wkid),b=geographicPosition([e.xmax,e.ymax],e.spatialReference?.wkid);bounds=[Math.max(-180,a[0]),Math.max(-85,a[1]),Math.min(180,b[0]),Math.min(85,b[1])];}
  const layers:ExportLayer[]=[],notes=['Services require an internet connection. Interactive FIRN models and mesh geometry remain in FIRN.'];
@@ -30,10 +30,7 @@ export async function sceneSnapshot(scene:SceneController,name:string,year:numbe
   const source=(await scene.imageryNavigation.sources(epoch?[epoch]:[]))[0];
   if(source)layers.push({id:stableId(layers.length),name:source.title,kind:'xyz',tiles:source.urlTemplate,url:source.urlTemplate,visible:checked('imagery'),opacity:1,credit:source.copyright,maxZoom:source.maxLevel??19});
   layers.push({id:stableId(layers.length),name:'WGMS monitoring locations',kind:'feature',url:WGMS,visible:checked('points'),opacity:1,credit:'WGMS FoG'});
-  if(fallback?.epochs.length)layers.push({id:stableId(layers.length),name:'GLIMS outline · '+fallback.outlineDate,kind:'geojson',geojson:{type:'FeatureCollection',features:fallback.epochs},visible:checked('outline'),opacity:1,credit:'GLIMS / NSIDC'});
-  const points=fallback?.observations||[];
-  if(points.length)layers.push({id:stableId(layers.length),name:'WGMS measured points · '+year,kind:'geojson',geojson:{type:'FeatureCollection',features:points.map(point=>({type:'Feature',properties:point,geometry:{type:'Point',coordinates:[point.longitude,point.latitude]}}))},visible:checked('points'),opacity:1,credit:'WGMS FoG'});
-  if(fallback?.hiking)layers.push({id:stableId(layers.length),name:'Swiss hiking trails',kind:'xyz',tiles:HIKING_URL,url:HIKING_URL,maxZoom:18,visible:true,opacity:1,credit:'© swisstopo · current network'});
+
  }
  const elevation=scene.map?.ground?.layers?.getItemAt(0);
  layers.push({id:stableId(layers.length),name:'World Terrain 3D',kind:'elevation',url:elevation?.url||ELEVATION,visible:true,opacity:1,credit:elevation?.copyright||'Esri World Elevation · multiple dates'});
